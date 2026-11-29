@@ -14,9 +14,18 @@ onMounted(() => {
 
 <template>
   <section :class="[$style.ContentPage, 'container']">
-    <h1 :class="$style.title">
-      Kanji
-    </h1>
+    <header :class="$style.header">
+      <h1 :class="$style.title">
+        Kanji
+      </h1>
+
+      <UiTag
+        v-if="kanjiStore.items.length"
+        size="small"
+      >
+        {{ kanjiStore.items.length }}
+      </UiTag>
+    </header>
 
     <LayoutLoader
       :status="kanjiStore.status"
@@ -29,7 +38,6 @@ onMounted(() => {
         :status="kanjiStore.status"
         :cards="kanjiStore.items"
       />
-      Loaded records: {{ kanjiStore.items.length }}.
     </LayoutLoader>
   </section>
 </template>
@@ -48,6 +56,12 @@ onMounted(() => {
     padding-top: 2.4rem;
     padding-bottom: 2.4rem;
   }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
 }
 
 .title {
