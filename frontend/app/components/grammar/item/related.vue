@@ -44,7 +44,10 @@ function relationLabel(value: string): string {
           </UiTag>
         </div>
 
-        <p v-if="item.meaningEn" :class="$style.meaning">
+        <p
+          v-if="item.meaningEn"
+          :class="$style.meaning"
+        >
           {{ item.meaningEn }}
         </p>
 

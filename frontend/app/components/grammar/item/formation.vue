@@ -21,7 +21,7 @@ function isNearDuplicate(first: string | null | undefined, second: string | null
   }
 
   const total = firstTokens.size + secondTokens.size - shared
-  return total > 0 && shared / total >= .78
+  return total > 0 && shared / total >= 0.78
 }
 
 const casualFormation = computed(() =>
@@ -81,14 +81,20 @@ function isDistinctRule(rule: string | null, connection: GrammarConnectionData):
     </h2>
 
     <div :class="$style.formList">
-      <div v-if="casualFormation" :class="$style.formCard">
+      <div
+        v-if="casualFormation"
+        :class="$style.formCard"
+      >
         <span :class="$style.formLabel">{{ casualLabel }}</span>
         <p :class="$style.formText">
           {{ casualFormation }}
         </p>
       </div>
 
-      <div v-if="politeFormation" :class="$style.formCard">
+      <div
+        v-if="politeFormation"
+        :class="$style.formCard"
+      >
         <span :class="$style.formLabel">Polite</span>
         <p :class="$style.formText">
           {{ politeFormation }}
@@ -96,7 +102,10 @@ function isDistinctRule(rule: string | null, connection: GrammarConnectionData):
       </div>
     </div>
 
-    <p v-if="distinctSummary" :class="$style.summary">
+    <p
+      v-if="distinctSummary"
+      :class="$style.summary"
+    >
       {{ distinctSummary }}
     </p>
 
@@ -132,7 +141,12 @@ function isDistinctRule(rule: string | null, connection: GrammarConnectionData):
           >
             →
           </span>
-          <span v-if="connection.resultPattern" lang="ja">{{ connection.resultPattern }}</span>
+          <span
+            v-if="connection.resultPattern"
+            lang="ja"
+          >
+            {{ connection.resultPattern }}
+          </span>
         </div>
 
         <p

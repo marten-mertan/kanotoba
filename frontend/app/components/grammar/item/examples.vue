@@ -38,7 +38,10 @@ function registerLabel(example: GrammarExampleData): string {
             <span :class="$style.exampleNumber">
               {{ String(index + 1).padStart(2, '0') }}
             </span>
-            <UiTag v-if="registerLabel(example)" size="small">
+            <UiTag
+              v-if="registerLabel(example)"
+              size="small"
+            >
               {{ registerLabel(example) }}
             </UiTag>
           </div>

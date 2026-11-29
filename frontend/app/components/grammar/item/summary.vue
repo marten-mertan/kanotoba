@@ -67,23 +67,44 @@ function formatStatus(value: string): string {
             v-if="readingLabel || item.romaji"
             :class="$style.reading"
           >
-            <span v-if="readingLabel" lang="ja">{{ readingLabel }}</span>
-            <span v-if="readingLabel && item.romaji" :class="$style.readingSeparator">·</span>
-            <span v-if="item.romaji">{{ item.romaji }}</span>
+            <span
+              v-if="readingLabel"
+              lang="ja"
+            >
+              {{ readingLabel }}
+            </span>
+            <span
+              v-if="readingLabel && item.romaji"
+              :class="$style.readingSeparator"
+            >
+              ·
+            </span>
+            <span v-if="item.romaji">
+              {{ item.romaji }}
+            </span>
           </div>
         </div>
 
         <div :class="$style.primaryTags">
-          <UiTag v-if="item.jlptLevel" size="small">
+          <UiTag
+            v-if="item.jlptLevel"
+            size="small"
+          >
             JLPT {{ item.jlptLevel }}
           </UiTag>
-          <UiTag v-if="item.isCore" size="small">
+          <UiTag
+            v-if="item.isCore"
+            size="small"
+          >
             Core grammar
           </UiTag>
         </div>
       </div>
 
-      <p v-if="jlptBasisLabel" :class="$style.jlptBasis">
+      <p
+        v-if="jlptBasisLabel"
+        :class="$style.jlptBasis"
+      >
         {{ jlptBasisLabel }}
       </p>
 
@@ -98,12 +119,18 @@ function formatStatus(value: string): string {
         v-if="item.category?.nameEn || item.registerLabelEn"
         :class="$style.details"
       >
-        <div v-if="item.category?.nameEn" :class="$style.detailItem">
+        <div
+          v-if="item.category?.nameEn"
+          :class="$style.detailItem"
+        >
           <span :class="$style.detailLabel">Category</span>
           <span :class="$style.detailValue">{{ item.category.nameEn }}</span>
         </div>
 
-        <div v-if="item.registerLabelEn" :class="$style.detailItem">
+        <div
+          v-if="item.registerLabelEn"
+          :class="$style.detailItem"
+        >
           <span :class="$style.detailLabel">Register</span>
           <span :class="$style.detailValue">{{ item.registerLabelEn }}</span>
         </div>
