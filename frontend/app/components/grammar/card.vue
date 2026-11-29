@@ -24,7 +24,10 @@ const readingLabel = computed(() => {
 </script>
 
 <template>
-  <UiCard :class="$style.GrammarCard">
+  <UiCard
+    :to="`/grammar/${item.id}/`"
+    :class="$style.GrammarCard"
+  >
     <div :class="$style.header">
       <div :class="$style.patternInfo">
         <h2
