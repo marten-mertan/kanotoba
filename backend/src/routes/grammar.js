@@ -2,21 +2,36 @@ import { json, parsePathInteger } from "../lib/http.js";
 import { getPaginationParams, createPagination } from "../lib/pagination.js";
 import { resolvePreviewMode } from "../lib/preview-access.js";
 
-function parseJsonArray(value) {
-  try {
-    const parsed = JSON.parse(value || "[]");
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
 function visibilityWhere(alias, preview) {
   return preview
     ? `${alias}.publication_status <> 'archived'`
     : `${alias}.publication_status = 'published'
        AND ${alias}.content_tier = 'free'
        AND ${alias}.editorial_review_status IN ('editorially_reviewed', 'native_reviewed')`;
+}
+
+const FORMALITY_LEVELS = ["very_casual", "casual", "neutral", "polite", "formal"];
+
+function mapTagRows(rows) {
+  const byGrammar = new Map();
+  for (const row of rows || []) {
+    if (!byGrammar.has(row.grammar_id)) byGrammar.set(row.grammar_id, []);
+    byGrammar.get(row.grammar_id).push({ slug: row.slug, labelEn: row.label_en, labelRu: row.label_ru });
+  }
+  return byGrammar;
+}
+
+async function readTagsFor(db, ids) {
+  if (!ids.length) return new Map();
+  const placeholders = ids.map(() => "?").join(", ");
+  const result = await db.prepare(`
+    SELECT pt.grammar_id, t.slug, t.label_en, t.label_ru
+    FROM grammar_pattern_tags pt
+    JOIN grammar_tags t ON t.id = pt.tag_id
+    WHERE pt.grammar_id IN (${placeholders})
+    ORDER BY pt.grammar_id, pt.sort_order, t.slug
+  `).bind(...ids).all();
+  return mapTagRows(result.results);
 }
 
 async function readGrammar(db, id, preview) {
@@ -36,31 +51,36 @@ async function readGrammar(db, id, preview) {
     : "content_tier = 'free' AND editorial_review_status IN ('editorially_reviewed', 'native_reviewed')";
   const relationVisibility = visibilityWhere("p", preview);
 
-  const [examples, relations, senses, connections, sources] = await Promise.all([
+  const [examples, relations, senses, forms, tags, sources] = await Promise.all([
     db.prepare(`
-      SELECT japanese, romaji, translation_en, translation_ru, register,
-             context_note_en, context_note_ru, register_label_en, register_label_ru, sort_order
-      FROM grammar_examples
-      WHERE grammar_id = ? AND ${exampleVisibility}
-      ORDER BY sort_order
+      SELECT e.content_key, e.japanese, e.furigana, e.translation_en, e.translation_ru, e.formality,
+             e.context_note_en, e.context_note_ru, e.sort_order, e.content_tier,
+             f.form_key, s.sort_order AS sense_order
+      FROM grammar_examples e
+      LEFT JOIN grammar_forms f ON f.id = e.form_id
+      LEFT JOIN grammar_senses s ON s.id = e.sense_id
+      WHERE e.grammar_id = ? AND ${exampleVisibility}
+      ORDER BY e.sort_order
     `).bind(id).all(),
     db.prepare(`
       SELECT p.id, p.slug, p.pattern, p.meaning_en, p.meaning_ru,
              r.relation_type, r.note_en, r.note_ru
       FROM grammar_relations r
-      JOIN grammar_patterns p ON p.id = r.related_grammar_id
-      WHERE r.grammar_id = ? AND ${relationVisibility}
-      ORDER BY p.learning_priority, p.id
-    `).bind(id).all(),
+      JOIN grammar_patterns p
+        ON p.id = CASE WHEN r.grammar_id = ? THEN r.related_grammar_id ELSE r.grammar_id END
+      WHERE (r.grammar_id = ? OR r.related_grammar_id = ?) AND ${relationVisibility}
+      ORDER BY COALESCE(p.learning_priority, 9999), p.id
+    `).bind(id, id, id).all(),
     db.prepare(`
       SELECT meaning_en, meaning_ru, nuance_en, nuance_ru, sort_order
       FROM grammar_senses WHERE grammar_id = ? ORDER BY sort_order
     `).bind(id).all(),
     db.prepare(`
-      SELECT target_type, preceding_form_en, preceding_form_ru, result_pattern,
-             rule_en, rule_ru, sort_order
-      FROM grammar_connections WHERE grammar_id = ? ORDER BY sort_order
+      SELECT form_key, formality, structure, attaches_to_en, attaches_to_ru,
+             rule_en, rule_ru, note_en, note_ru, sort_order
+      FROM grammar_forms WHERE grammar_id = ? ORDER BY sort_order
     `).bind(id).all(),
+    readTagsFor(db, [id]),
     db.prepare(`
       SELECT s.source_name, s.source_version, s.source_url,
              s.license_identifier, s.license_url, s.attribution_text,
@@ -73,31 +93,26 @@ async function readGrammar(db, id, preview) {
     `).bind(pattern.slug).all(),
   ]);
 
+  const patternTags = tags.get(pattern.id) || [];
+
   return {
     id: pattern.id,
     slug: pattern.slug,
     pattern: pattern.pattern,
-    reading: pattern.reading,
+    reading: pattern.reading ?? pattern.pattern,
     romaji: pattern.romaji,
     meaningEn: pattern.meaning_en,
     meaningRu: pattern.meaning_ru,
     jlptLevel: pattern.jlpt_level,
-    jlptLevelBasis: pattern.jlpt_level_basis,
-    register: parseJsonArray(pattern.register),
-    registerLabelEn: pattern.register_label_en,
-    registerLabelRu: pattern.register_label_ru,
+    formality: pattern.formality,
+    registerNoteEn: pattern.register_note_en,
+    registerNoteRu: pattern.register_note_ru,
     explanationEn: pattern.explanation_en,
     explanationRu: pattern.explanation_ru,
-    formationCasualEn: pattern.formation_casual_en,
-    formationCasualRu: pattern.formation_casual_ru,
-    formationPoliteEn: pattern.formation_polite_en,
-    formationPoliteRu: pattern.formation_polite_ru,
-    connectionSummaryEn: pattern.connection_summary_en,
-    connectionSummaryRu: pattern.connection_summary_ru,
     notesEn: pattern.notes_en,
     notesRu: pattern.notes_ru,
-    tags: parseJsonArray(pattern.tags_json),
-    tagLabels: parseJsonArray(pattern.tag_labels_json),
+    tags: patternTags.map((tag) => tag.slug),
+    tagLabels: patternTags,
     learningPriority: pattern.learning_priority,
     isCore: Boolean(pattern.is_core),
     contentTier: pattern.content_tier,
@@ -116,25 +131,30 @@ async function readGrammar(db, id, preview) {
       nuanceRu: item.nuance_ru,
       order: item.sort_order,
     })),
-    connections: (connections.results || []).map((item) => ({
-      targetType: item.target_type,
-      precedingFormEn: item.preceding_form_en,
-      precedingFormRu: item.preceding_form_ru,
-      resultPattern: item.result_pattern,
+    forms: (forms.results || []).map((item) => ({
+      key: item.form_key,
+      formality: item.formality,
+      structure: item.structure,
+      attachesToEn: item.attaches_to_en,
+      attachesToRu: item.attaches_to_ru,
       ruleEn: item.rule_en,
       ruleRu: item.rule_ru,
+      noteEn: item.note_en,
+      noteRu: item.note_ru,
       order: item.sort_order,
     })),
     examples: (examples.results || []).map((item) => ({
+      key: item.content_key,
+      formKey: item.form_key ?? null,
+      senseOrder: item.sense_order ?? null,
       japanese: item.japanese,
-      romaji: item.romaji,
+      furigana: item.furigana,
       translationEn: item.translation_en,
       translationRu: item.translation_ru,
-      register: item.register,
-      registerLabelEn: item.register_label_en,
-      registerLabelRu: item.register_label_ru,
+      formality: item.formality,
       contextNoteEn: item.context_note_en,
       contextNoteRu: item.context_note_ru,
+      contentTier: item.content_tier,
       order: item.sort_order,
     })),
     related: (relations.results || []).map((item) => ({
@@ -183,11 +203,11 @@ async function listGrammar(db, url, preview) {
   const categoryFilter = readOptionalFilter(url, "category");
   const levelFilter = readOptionalFilter(url, "level", 2);
   const tagFilter = readOptionalFilter(url, "tag");
-  const registerFilter = readOptionalFilter(url, "register", 40);
+  const formalityFilter = readOptionalFilter(url, "formality", 20);
   const coreFilter = readOptionalFilter(url, "core", 5);
   const { limit, offset } = getPaginationParams(url, { defaultLimit: 50 });
 
-  for (const filter of [queryFilter, categoryFilter, levelFilter, tagFilter, registerFilter, coreFilter]) {
+  for (const filter of [queryFilter, categoryFilter, levelFilter, tagFilter, formalityFilter, coreFilter]) {
     if (filter.error) return filter;
   }
 
@@ -195,7 +215,7 @@ async function listGrammar(db, url, preview) {
   const category = categoryFilter.value;
   const level = levelFilter.value?.toUpperCase() ?? null;
   const tag = tagFilter.value;
-  const register = registerFilter.value;
+  const formality = formalityFilter.value?.toLowerCase() ?? null;
   const core = coreFilter.value?.toLowerCase() ?? null;
 
   if (category && !isSlug(category)) {
@@ -207,8 +227,8 @@ async function listGrammar(db, url, preview) {
   if (level && !["N1", "N2", "N3", "N4", "N5"].includes(level)) {
     return { error: "invalid_level", status: 400 };
   }
-  if (register && !/^[a-z][a-z0-9_-]*$/u.test(register)) {
-    return { error: "invalid_register", status: 400 };
+  if (formality && !FORMALITY_LEVELS.includes(formality)) {
+    return { error: "invalid_formality", status: 400 };
   }
 
   let coreValue = null;
@@ -239,23 +259,16 @@ async function listGrammar(db, url, preview) {
   if (tag) {
     conditions.push(`EXISTS (
       SELECT 1
-      FROM json_each(
-        CASE WHEN json_valid(p.tags_json) THEN p.tags_json ELSE '[]' END
-      ) AS grammar_tag
-      WHERE grammar_tag.value = ?
+      FROM grammar_pattern_tags pt
+      JOIN grammar_tags t ON t.id = pt.tag_id
+      WHERE pt.grammar_id = p.id AND t.slug = ?
     )`);
     params.push(tag);
   }
 
-  if (register) {
-    conditions.push(`EXISTS (
-      SELECT 1
-      FROM json_each(
-        CASE WHEN json_valid(p.register) THEN p.register ELSE '[]' END
-      ) AS grammar_register
-      WHERE grammar_register.value = ?
-    )`);
-    params.push(register);
+  if (formality) {
+    conditions.push("p.formality = ?");
+    params.push(formality);
   }
 
   if (query) {
@@ -268,18 +281,27 @@ async function listGrammar(db, url, preview) {
       "p.meaning_ru",
       "p.explanation_en",
       "p.explanation_ru",
-      "p.register_label_en",
-      "p.register_label_ru",
-      "p.tags_json",
-      "p.tag_labels_json",
+      "p.register_note_en",
+      "p.register_note_ru",
       "c.name_en",
       "c.name_ru",
     ];
 
-    conditions.push(`(${searchableColumns
-      .map((column) => `instr(lower(COALESCE(${column}, '')), lower(?)) > 0`)
-      .join(" OR ")})`);
-    params.push(...searchableColumns.map(() => query));
+    const tagSearch = `EXISTS (
+      SELECT 1
+      FROM grammar_pattern_tags pt
+      JOIN grammar_tags t ON t.id = pt.tag_id
+      WHERE pt.grammar_id = p.id
+        AND (instr(lower(t.slug), lower(?)) > 0
+          OR instr(lower(t.label_en), lower(?)) > 0
+          OR instr(lower(t.label_ru), lower(?)) > 0)
+    )`;
+
+    conditions.push(`(${[
+      ...searchableColumns.map((column) => `instr(lower(COALESCE(${column}, '')), lower(?)) > 0`),
+      tagSearch,
+    ].join(" OR ")})`);
+    params.push(...searchableColumns.map(() => query), query, query, query);
   }
 
   const fromWhere = `
@@ -291,10 +313,10 @@ async function listGrammar(db, url, preview) {
   const [result, countResult] = await Promise.all([
     db.prepare(`
       SELECT p.id, p.slug, p.pattern, p.reading, p.romaji, p.meaning_en, p.meaning_ru,
-             p.explanation_en, p.explanation_ru, p.jlpt_level, p.jlpt_level_basis,
-             p.register, p.register_label_en, p.register_label_ru,
+             p.explanation_en, p.explanation_ru, p.jlpt_level,
+             p.formality, p.register_note_en, p.register_note_ru,
              p.learning_priority, p.is_core, p.content_tier, p.publication_status,
-             p.editorial_review_status, p.tags_json, p.tag_labels_json,
+             p.editorial_review_status,
              c.slug AS category_slug, c.name_en AS category_name_en, c.name_ru AS category_name_ru
       ${fromWhere}
       ORDER BY COALESCE(p.learning_priority, 9999), COALESCE(c.sort_order, 999), p.id
@@ -306,28 +328,30 @@ async function listGrammar(db, url, preview) {
     `).bind(...params).first(),
   ]);
 
-  const items = (result.results || []).map((row) => ({
+  const rows = result.results || [];
+  const tagsByGrammar = await readTagsFor(db, rows.map((row) => row.id));
+
+  const items = rows.map((row) => ({
     id: row.id,
     slug: row.slug,
     pattern: row.pattern,
-    reading: row.reading,
+    reading: row.reading ?? row.pattern,
     romaji: row.romaji,
     meaningEn: row.meaning_en,
     meaningRu: row.meaning_ru,
     explanationEn: row.explanation_en,
     explanationRu: row.explanation_ru,
     jlptLevel: row.jlpt_level,
-    jlptLevelBasis: row.jlpt_level_basis,
-    register: parseJsonArray(row.register),
-    registerLabelEn: row.register_label_en,
-    registerLabelRu: row.register_label_ru,
+    formality: row.formality,
+    registerNoteEn: row.register_note_en,
+    registerNoteRu: row.register_note_ru,
     learningPriority: row.learning_priority,
     isCore: Boolean(row.is_core),
     contentTier: row.content_tier,
     publicationStatus: row.publication_status,
     editorialReviewStatus: row.editorial_review_status,
-    tags: parseJsonArray(row.tags_json),
-    tagLabels: parseJsonArray(row.tag_labels_json),
+    tags: (tagsByGrammar.get(row.id) || []).map((tag) => tag.slug),
+    tagLabels: tagsByGrammar.get(row.id) || [],
     category: row.category_slug ? {
       slug: row.category_slug,
       nameEn: row.category_name_en,

@@ -1,6 +1,19 @@
 import { json, parsePositiveInteger, parsePathInteger } from "../lib/http.js";
 import { resolvePreviewMode } from "../lib/preview-access.js";
 
+// A question belongs to exactly one subject: a visible grammar pattern or an existing kanji.
+function subjectVisibility(alias, preview) {
+  return `(
+    (${alias}.grammar_id IS NOT NULL AND EXISTS (
+      SELECT 1 FROM grammar_patterns gp
+      WHERE gp.id = ${alias}.grammar_id AND ${visibilityWhere("gp", preview)}
+    ))
+    OR (${alias}.kanji_id IS NOT NULL AND EXISTS (
+      SELECT 1 FROM kanji k WHERE k.id = ${alias}.kanji_id
+    ))
+  )`;
+}
+
 function visibilityWhere(alias, preview) {
   return preview
     ? `${alias}.publication_status <> 'archived'`
@@ -11,17 +24,15 @@ function visibilityWhere(alias, preview) {
 
 async function listQuiz(db, url, preview) {
   const grammarIdValue = url.searchParams.get("grammarId");
+  const kanjiIdValue = url.searchParams.get("kanjiId");
   const limit = parsePositiveInteger(url.searchParams.get("limit"), 10, 30);
   let sql = `
-    SELECT q.id, q.grammar_id, q.question_type, q.prompt_ru, q.prompt_en, q.prompt_ja,
+    SELECT q.id, q.grammar_id, q.kanji_id, q.question_type, q.prompt_ru, q.prompt_en, q.prompt_ja,
            q.explanation_ru, q.explanation_en, q.difficulty, q.editorial_review_status,
            q.publication_status, q.content_tier
     FROM quiz_questions q
-    WHERE q.is_active = 1 AND ${visibilityWhere("q", preview)}
-      AND (q.grammar_id IS NULL OR EXISTS (
-        SELECT 1 FROM grammar_patterns gp
-        WHERE gp.id = q.grammar_id AND ${visibilityWhere("gp", preview)}
-      ))
+    WHERE ${visibilityWhere("q", preview)}
+      AND ${subjectVisibility("q", preview)}
   `;
   const params = [];
 
@@ -30,6 +41,13 @@ async function listQuiz(db, url, preview) {
     if (!grammarId) return { error: "invalid_grammar_id", status: 400 };
     sql += " AND q.grammar_id = ?";
     params.push(grammarId);
+  }
+
+  if (kanjiIdValue !== null) {
+    const kanjiId = parsePathInteger(kanjiIdValue);
+    if (!kanjiId) return { error: "invalid_kanji_id", status: 400 };
+    sql += " AND q.kanji_id = ?";
+    params.push(kanjiId);
   }
 
   sql += " ORDER BY RANDOM() LIMIT ?";
@@ -42,8 +60,7 @@ async function listQuiz(db, url, preview) {
   const questionIds = questions.map((question) => question.id);
   const placeholders = questionIds.map(() => "?").join(", ");
   const optionsResult = await db.prepare(`
-    SELECT id, question_id, COALESCE(option_text_ja, option_text) AS option_text_ja,
-           is_correct, explanation_en, explanation_ru, sort_order
+    SELECT id, question_id, option_text, is_correct, explanation_en, explanation_ru, sort_order
     FROM quiz_options
     WHERE question_id IN (${placeholders})
     ORDER BY question_id, sort_order
@@ -52,7 +69,7 @@ async function listQuiz(db, url, preview) {
   const optionsByQuestion = new Map();
   for (const option of optionsResult.results || []) {
     const options = optionsByQuestion.get(option.question_id) || [];
-    const publicOption = { id: option.id, textJa: option.option_text_ja, order: option.sort_order };
+    const publicOption = { id: option.id, text: option.option_text, order: option.sort_order };
     if (preview) {
       publicOption.isCorrect = Boolean(option.is_correct);
       publicOption.explanationEn = option.explanation_en;
@@ -66,6 +83,7 @@ async function listQuiz(db, url, preview) {
     const item = {
       id: question.id,
       grammarId: question.grammar_id,
+      kanjiId: question.kanji_id,
       questionType: question.question_type,
       promptEn: question.prompt_en,
       promptRu: question.prompt_ru,
@@ -111,11 +129,8 @@ async function checkAnswer(request, db, questionId, preview) {
   const question = await db.prepare(`
     SELECT id, explanation_en, explanation_ru
     FROM quiz_questions q
-    WHERE id = ? AND is_active = 1 AND ${visibilityWhere("q", preview)}
-      AND (grammar_id IS NULL OR EXISTS (
-        SELECT 1 FROM grammar_patterns gp
-        WHERE gp.id = q.grammar_id AND ${visibilityWhere("gp", preview)}
-      ))
+    WHERE id = ? AND ${visibilityWhere("q", preview)}
+      AND ${subjectVisibility("q", preview)}
     LIMIT 1
   `).bind(questionId).first();
   if (!question) return { error: "question_not_found", status: 404 };

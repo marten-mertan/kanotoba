@@ -311,12 +311,12 @@ async function loadQuizQuestions({ grammarId = null, ids = null, pendingOnly = f
            p.editorial_review_status AS parent_editorial_review_status,
            p.content_tier AS parent_content_tier,
            COALESCE(q.prompt_en, q.prompt_ru, q.prompt_ja) AS prompt,
-           q.is_active, q.content_tier, q.editorial_review_status,
+           q.kanji_id, q.content_tier, q.editorial_review_status,
            q.publication_status, q.question_type
     FROM quiz_questions q
     LEFT JOIN grammar_patterns p ON p.id = q.grammar_id
     ${where}
-    ORDER BY q.grammar_id, q.id
+    ORDER BY q.grammar_id, q.kanji_id, q.id
   `);
 }
 
@@ -328,29 +328,33 @@ async function loadGrammarDetail(grammarId) {
     FROM grammar_patterns WHERE id = ${Number(grammarId)} LIMIT 1
   `);
   const examples = await executeSql(`
-    SELECT id, japanese, translation_en, translation_ru,
-           content_tier, editorial_review_status, sort_order
-    FROM grammar_examples WHERE grammar_id = ${Number(grammarId)}
-    ORDER BY sort_order, id
+    SELECT e.id, e.japanese, e.translation_en, e.translation_ru, e.formality,
+           f.form_key, e.content_tier, e.editorial_review_status, e.sort_order
+    FROM grammar_examples e
+    LEFT JOIN grammar_forms f ON f.id = e.form_id
+    WHERE e.grammar_id = ${Number(grammarId)}
+    ORDER BY e.sort_order, e.id
   `);
   const senses = await executeSql(`
     SELECT id, sense_key, meaning_en, meaning_ru, nuance_en, nuance_ru, sort_order
     FROM grammar_senses WHERE grammar_id = ${Number(grammarId)}
     ORDER BY sort_order, id
   `);
-  const connections = await executeSql(`
-    SELECT id, connection_key, target_type, preceding_form,
-           preceding_form_en, preceding_form_ru, result_pattern,
-           rule_en, rule_ru, sort_order
-    FROM grammar_connections WHERE grammar_id = ${Number(grammarId)}
-    ORDER BY sort_order, id
+  const forms = await executeSql(`
+    SELECT f.id, f.form_key, f.formality, f.structure, f.attaches_to_en,
+           f.rule_en, f.rule_ru, f.note_en, f.sort_order,
+           (SELECT COUNT(*) FROM grammar_examples e WHERE e.form_id = f.id) AS example_count
+    FROM grammar_forms f WHERE f.grammar_id = ${Number(grammarId)}
+    ORDER BY f.sort_order, f.id
   `);
   const relations = await executeSql(`
-    SELECT r.id, r.related_grammar_id, p.pattern AS related_pattern,
-           r.relation_type, r.note_en, r.note_ru
+    SELECT r.id,
+           CASE WHEN r.grammar_id = ${Number(grammarId)} THEN r.related_grammar_id ELSE r.grammar_id END AS related_grammar_id,
+           p.pattern AS related_pattern, r.relation_type, r.note_en, r.note_ru
     FROM grammar_relations r
-    JOIN grammar_patterns p ON p.id = r.related_grammar_id
-    WHERE r.grammar_id = ${Number(grammarId)}
+    JOIN grammar_patterns p
+      ON p.id = CASE WHEN r.grammar_id = ${Number(grammarId)} THEN r.related_grammar_id ELSE r.grammar_id END
+    WHERE r.grammar_id = ${Number(grammarId)} OR r.related_grammar_id = ${Number(grammarId)}
     ORDER BY p.id, r.id
   `);
   const questions = await loadQuizQuestions({ grammarId });
@@ -359,7 +363,7 @@ async function loadGrammarDetail(grammarId) {
     pattern: patterns[0] || null,
     examples,
     senses,
-    connections,
+    forms,
     relations,
     questions,
   };
@@ -372,14 +376,14 @@ async function loadQuestionDetail(questionId) {
            p.editorial_review_status AS parent_editorial_review_status,
            p.content_tier AS parent_content_tier,
            COALESCE(q.prompt_en, q.prompt_ru, q.prompt_ja) AS prompt,
-           q.content_tier, q.editorial_review_status, q.publication_status,
-           q.is_active, q.question_type
+           q.kanji_id, q.content_tier, q.editorial_review_status, q.publication_status,
+           q.question_type
     FROM quiz_questions q
     LEFT JOIN grammar_patterns p ON p.id = q.grammar_id
     WHERE q.id = ${Number(questionId)} LIMIT 1
   `);
   const options = await executeSql(`
-    SELECT id, COALESCE(option_text_ja, option_text) AS option_text,
+    SELECT id, option_text,
            is_correct, explanation_en, explanation_ru, sort_order
     FROM quiz_options WHERE question_id = ${Number(questionId)}
     ORDER BY sort_order, id
@@ -388,7 +392,7 @@ async function loadQuestionDetail(questionId) {
 }
 
 function printGrammarDetail(detail) {
-  const { pattern, examples, senses, connections, relations, questions } = detail;
+  const { pattern, examples, senses, forms, relations, questions } = detail;
   if (!pattern) {
     console.log('Grammar pattern not found.');
     return;
@@ -401,6 +405,7 @@ function printGrammarDetail(detail) {
   console.log('\nExamples');
   printTable(examples, [
     ['ID', 'id'], ['Japanese', 'japanese'], ['Translation (EN)', 'translation_en'],
+    ['Formality', 'formality'], ['Form', 'form_key'],
     ['Tier', 'content_tier'], ['Editorial', 'editorial_review_status'],
   ]);
 
@@ -410,14 +415,14 @@ function printGrammarDetail(detail) {
     ['Meaning (RU)', 'meaning_ru'], ['Nuance (EN)', 'nuance_en'], ['Nuance (RU)', 'nuance_ru'],
   ]);
 
-  console.log('\nConnections (no individual review status)');
-  printTable(connections, [
-    ['ID', 'id'], ['Key', 'connection_key'], ['Target', 'target_type'],
-    ['Preceding form', 'preceding_form'], ['Preceding (EN)', 'preceding_form_en'],
-    ['Result', 'result_pattern'], ['Rule (EN)', 'rule_en'], ['Rule (RU)', 'rule_ru'],
+  console.log('\nForms (no individual review status; examples point at a form)');
+  printTable(forms, [
+    ['ID', 'id'], ['Key', 'form_key'], ['Formality', 'formality'], ['Structure', 'structure'],
+    ['Attaches to (EN)', 'attaches_to_en'], ['Rule (EN)', 'rule_en'], ['Rule (RU)', 'rule_ru'],
+    ['Examples', 'example_count'],
   ]);
 
-  console.log('\nRelations (no individual review status)');
+  console.log('\nRelations (symmetric, no individual review status)');
   printTable(relations, [
     ['ID', 'id'], ['Related grammar ID', 'related_grammar_id'],
     ['Related pattern', 'related_pattern'], ['Type', 'relation_type'],
@@ -426,7 +431,7 @@ function printGrammarDetail(detail) {
 
   console.log('\nQuiz questions');
   printTable(questions, [
-    ['ID', 'id'], ['Prompt', 'prompt'], ['Active', 'is_active'],
+    ['ID', 'id'], ['Prompt', 'prompt'],
     ['Tier', 'content_tier'], ['Publication', 'publication_status'], ['Editorial', 'editorial_review_status'],
   ]);
 }
@@ -499,7 +504,6 @@ async function updateStatusRows({ entityLabel, rows, idField = 'id', editorial =
       parentEditorial: row.parent_editorial_review_status,
       parentTier: row.parent_content_tier,
       grammarId: row.grammar_id,
-      isActive: row.is_active,
     });
   }
 
@@ -537,8 +541,7 @@ async function updateStatusRows({ entityLabel, rows, idField = 'id', editorial =
 
     if (publicationStatus !== 'published') return false;
     if (entityLabel === 'quiz question') {
-      if (change.isActive !== 1) return false;
-      if (change.grammarId === null) return true;
+      if (change.grammarId === null) return true; // kanji subject: no parent publication state
       return change.parentPublication === 'published'
         && change.parentTier === 'free'
         && isReviewed(change.parentEditorial);
@@ -550,7 +553,7 @@ async function updateStatusRows({ entityLabel, rows, idField = 'id', editorial =
     isPubliclyVisible(change, false) && !isPubliclyVisible(change, true),
   );
   if (becomingHidden.length && entityLabel === 'grammar pattern') {
-    console.log('Visibility impact: these grammar patterns will disappear from the public API until the publication and review conditions are met again. Their examples, senses, connections and related Quiz questions will no longer be returned through those grammar patterns.');
+    console.log('Visibility impact: these grammar patterns will disappear from the public API until the publication and review conditions are met again. Their examples, senses, forms and related Quiz questions will no longer be returned through those grammar patterns.');
   } else if (becomingHidden.length && entityLabel === 'grammar example') {
     console.log('Visibility impact: only these examples will disappear from the public grammar detail response. The grammar pattern itself remains visible.');
   } else if (becomingHidden.length && entityLabel === 'quiz question') {
@@ -561,12 +564,6 @@ async function updateStatusRows({ entityLabel, rows, idField = 'id', editorial =
     const premium = changes.filter((change) => change.contentTier === 'premium');
     if (premium.length) {
       console.log(`Warning: ${premium.length} record(s) are premium and will not appear in the current free public API.`);
-    }
-    if (entityLabel === 'quiz question') {
-      const inactive = changes.filter((change) => change.isActive !== 1);
-      if (inactive.length) {
-        console.log(`Warning: ${inactive.length} Quiz question(s) are inactive and will not be returned by the public Quiz API.`);
-      }
     }
     const hiddenParents = changes.filter((change) =>
       change.parentPublication && (
@@ -709,7 +706,7 @@ async function manageQuestion(questionId) {
       console.log(`Parent availability: ${question.parent_publication_status} / ${question.parent_editorial_review_status} / ${question.parent_content_tier}`);
     }
     console.log(`Prompt: ${question.prompt}`);
-    console.log(`Active: ${question.is_active} | Tier: ${question.content_tier}`);
+    console.log(`Tier: ${question.content_tier}`);
     console.log(`Publication: ${question.publication_status} | Editorial: ${question.editorial_review_status}`);
     console.log('\nOptions');
     printTable(options, [
@@ -746,7 +743,7 @@ async function managePattern(patternId) {
     console.log('\n1. Change grammar pattern statuses');
     console.log('2. Change example review status');
     console.log('3. Change a Quiz question status');
-    console.log('4. Mark grammar pattern for review (after editing senses, connections or relations)');
+    console.log('4. Mark grammar pattern for review (after editing senses, forms or relations)');
     console.log('Q. Back');
 
     const choice = (await ask('Select: ')).toLowerCase();
@@ -788,7 +785,7 @@ async function managePattern(patternId) {
       }
       await manageQuestion(ids[0]);
     } else if (choice === '4') {
-      await markGrammarForReview([patternId], 'grammar senses, connections or relations were edited');
+      await markGrammarForReview([patternId], 'grammar senses, forms or relations were edited');
     } else {
       console.log('Unknown selection.');
     }
@@ -835,7 +832,7 @@ async function quizQuestionsMenu() {
     const rows = await loadQuizQuestions();
     printTable(rows, [
       ['ID', 'id'], ['Grammar ID', 'grammar_id'], ['Grammar', 'grammar_pattern'],
-      ['Prompt', 'prompt'], ['Active', 'is_active'], ['Tier', 'content_tier'],
+      ['Prompt', 'prompt'], ['Tier', 'content_tier'],
       ['Publication', 'publication_status'], ['Editorial', 'editorial_review_status'],
       ['Parent publication', 'parent_publication_status'], ['Parent editorial', 'parent_editorial_review_status'],
       ['Parent tier', 'parent_content_tier'],

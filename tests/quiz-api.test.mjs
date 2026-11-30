@@ -21,7 +21,7 @@ function makeQuizEnv() {
           async all() {
             if (sql.includes("FROM quiz_questions q") && sql.includes("ORDER BY RANDOM()")) {
               return { results: [{
-                id: 7, grammar_id: 1, question_type: "multiple_choice",
+                id: 7, grammar_id: 1, kanji_id: null, question_type: "multiple_choice",
                 prompt_ru: "Выберите подходящую конструкцию.", prompt_en: "Choose the suitable pattern.",
                 prompt_ja: "明日は雨が ______。", difficulty: "beginner",
                 editorial_review_status: sql.includes("<> 'archived'") ? "ai_drafted" : "native_reviewed",
@@ -36,8 +36,8 @@ function makeQuizEnv() {
             }
             if (sql.includes("FROM quiz_options") && sql.includes("IN (")) {
               return { results: [
-                { id: 21, question_id: 7, option_text_ja: "降るかもしれない", is_correct: 1, explanation_en: "Correct.", explanation_ru: "Верно.", sort_order: 1 },
-                { id: 22, question_id: 7, option_text_ja: "降りたい", is_correct: 0, explanation_en: "Desire, not possibility.", explanation_ru: "Желание, а не возможность.", sort_order: 2 },
+                { id: 21, question_id: 7, option_text: "降るかもしれない", is_correct: 1, explanation_en: "Correct.", explanation_ru: "Верно.", sort_order: 1 },
+                { id: 22, question_id: 7, option_text: "降りたい", is_correct: 0, explanation_en: "Desire, not possibility.", explanation_ru: "Желание, а не возможность.", sort_order: 2 },
               ] };
             }
             throw new Error(`Unexpected all() SQL: ${sql}`);
@@ -55,6 +55,8 @@ test("public quiz GET does not expose correctness or option feedback", async () 
   assert.equal(body.items[0].promptEn, "Choose the suitable pattern.");
   assert.equal(body.items[0].promptRu, "Выберите подходящую конструкцию.");
   assert.equal(body.items[0].options.length, 2);
+  assert.equal(body.items[0].options[0].text, "降るかもしれない");
+  assert.equal(body.items[0].kanjiId, null);
   assert.equal("isCorrect" in body.items[0].options[0], false);
   assert.equal("explanationEn" in body.items[0].options[0], false);
   assert.equal("explanationRu" in body.items[0].options[0], false);

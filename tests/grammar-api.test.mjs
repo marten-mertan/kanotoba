@@ -6,16 +6,11 @@ const previewKey = "local-preview-key-0123456789abcdef0123456789";
 
 function makeGrammarEnv() {
   const basePattern = {
-    id: 1, slug: "kamo-shirenai", pattern: "〜かもしれない", reading: "〜かもしれない",
+    id: 1, slug: "kamo-shirenai", pattern: "〜かもしれない", reading: null,
     romaji: "kamo shirenai", meaning_en: "might; maybe", meaning_ru: "возможно; может быть",
-    jlpt_level: "N4", jlpt_level_basis: "community_estimate_not_official", register: '["neutral"]',
-    register_label_en: "Neutral / conversational", register_label_ru: "Нейтральный / разговорный",
+    jlpt_level: "N4", formality: "neutral", register_note_en: null, register_note_ru: null,
     explanation_ru: "Выражает возможность.", explanation_en: "Expresses possibility.",
-    formation_casual_en: "Plain form + かもしれない", formation_casual_ru: "Обычная форма + かもしれない",
-    formation_polite_en: "Plain form + かもしれません", formation_polite_ru: "Обычная форма + かもしれません",
-    connection_summary_en: "Plain clause + かもしれない", connection_summary_ru: "Обычная форма + かもしれない",
     notes_en: "A possibility, not a certainty.", notes_ru: "Возможность, а не уверенность.",
-    tags_json: '["uncertainty"]', tag_labels_json: '[{"slug":"uncertainty","label_en":"Uncertainty","label_ru":"Неуверенность"}]',
     learning_priority: 1, is_core: 1, content_tier: "free", publication_status: "published", editorial_review_status: "native_reviewed",
     category_slug: "possibility-opinion", category_name_en: "Possibility & opinions", category_name_ru: "Возможность и мнения",
   };
@@ -38,20 +33,28 @@ function makeGrammarEnv() {
             throw new Error(`Unexpected first() SQL: ${sql}`);
           },
           async all() {
+            if (sql.includes("FROM grammar_pattern_tags pt")) return { results: [
+              { grammar_id: 1, slug: "uncertainty", label_en: "Uncertainty", label_ru: "Неуверенность" },
+            ] };
             if (sql.includes("FROM grammar_patterns p") && sql.includes("LEFT JOIN grammar_categories")) {
               return { results: [{ ...basePattern, publication_status: sql.includes("<> 'archived'") ? "draft" : "published" }] };
             }
-            if (sql.includes("FROM grammar_examples")) return { results: [{
-              japanese: "明日は少し遅れるかもしれない。", romaji: null,
+            if (sql.includes("FROM grammar_examples e")) return { results: [{
+              content_key: "kamo-shirenai-example-1", japanese: "明日は少し遅れるかもしれない。", furigana: null,
               translation_en: "I might be a little late tomorrow.", translation_ru: "Возможно, завтра я немного опоздаю.",
-              register: "casual", context_note_en: "A cautious prediction.", context_note_ru: "Осторожное предположение.",
-              register_label_en: "Casual", register_label_ru: "Неформальный", sort_order: 1,
+              formality: "casual", context_note_en: "A cautious prediction.", context_note_ru: "Осторожное предположение.",
+              content_tier: "free", sort_order: 1, form_key: "kamo-shirenai-form-1", sense_order: null,
             }] };
-            if (sql.includes("FROM grammar_relations")) return { results: [] };
+            if (sql.includes("FROM grammar_relations r")) return { results: [{
+              id: 30, slug: "deshou-darou", pattern: "〜でしょう / 〜だろう", meaning_en: "probably", meaning_ru: "наверное",
+              relation_type: "contrast", note_en: "More probable.", note_ru: "Более вероятно.",
+            }] };
             if (sql.includes("FROM grammar_senses")) return { results: [{ meaning_en: "might", meaning_ru: "возможно", nuance_en: "Uncertain possibility.", nuance_ru: "Неуверенная возможность.", sort_order: 1 }] };
-            if (sql.includes("FROM grammar_connections")) return { results: [{
-              target_type: "clause_or_verb", preceding_form_en: "Plain form", preceding_form_ru: "Обычная форма",
-              result_pattern: "〜かもしれない", rule_ru: "Обычная форма + かもしれない", rule_en: "Plain form + かもしれない", sort_order: 1,
+            if (sql.includes("FROM grammar_forms")) return { results: [{
+              form_key: "kamo-shirenai-form-1", formality: "casual", structure: "〜かもしれない",
+              attaches_to_en: "Plain form", attaches_to_ru: "Обычная форма",
+              rule_ru: "Обычная форма + かもしれない", rule_en: "Plain form + かもしれない",
+              note_en: null, note_ru: null, sort_order: 1,
             }] };
             if (sql.includes("FROM content_provenance")) return { results: [{
               source_name: "Kanotoba Editorial Content", source_version: "2.0.0", source_url: null,
@@ -77,6 +80,11 @@ test("public grammar list returns localized fields and editorial status", async 
   assert.equal(body.items[0].category.nameEn, "Possibility & opinions");
   assert.equal(body.items[0].category.nameRu, "Возможность и мнения");
   assert.deepEqual(body.items[0].tags, ["uncertainty"]);
+  assert.deepEqual(body.items[0].tagLabels, [{ slug: "uncertainty", labelEn: "Uncertainty", labelRu: "Неуверенность" }]);
+  assert.equal(body.items[0].reading, "〜かもしれない", "reading falls back to the pattern when it is not stored");
+  assert.equal(body.items[0].formality, "neutral");
+  assert.equal("registerLabelEn" in body.items[0], false);
+  assert.equal("jlptLevelBasis" in body.items[0], false);
   assert.deepEqual(body.pagination, {
     limit: 50,
     offset: 0,
@@ -96,10 +104,14 @@ test("grammar detail returns bilingual nested fields and source attribution", as
   assert.equal(body.pattern, "〜かもしれない");
   assert.equal(body.senses[0].nuanceEn, "Uncertain possibility.");
   assert.equal(body.senses[0].nuanceRu, "Неуверенная возможность.");
-  assert.equal(body.connections[0].precedingFormEn, "Plain form");
-  assert.equal(body.connections[0].precedingFormRu, "Обычная форма");
+  assert.equal(body.forms[0].attachesToEn, "Plain form");
+  assert.equal(body.forms[0].attachesToRu, "Обычная форма");
+  assert.equal(body.forms[0].structure, "〜かもしれない");
+  assert.equal("connections" in body, false);
+  assert.equal(body.examples[0].formKey, body.forms[0].key, "examples point at the form they illustrate");
   assert.equal(body.examples[0].contextNoteEn, "A cautious prediction.");
   assert.equal(body.examples[0].contextNoteRu, "Осторожное предположение.");
+  assert.equal(body.related[0].slug, "deshou-darou");
   assert.equal(body.sources[0].relationship, "original");
 });
 

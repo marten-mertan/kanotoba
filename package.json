@@ -19,7 +19,7 @@
     "db:import:local": "npm run import:kanji && npm run db:seed:local",
     "db:import:remote": "npm run import:kanji && npm run db:seed:remote",
     "test:api": "node scripts/test-api.mjs",
-    "test": "node --test tests/worker.test.mjs tests/grammar-api.test.mjs tests/quiz-api.test.mjs tests/grammar-content.test.mjs tests/preview-access.test.mjs",
+    "test": "node --test tests/worker.test.mjs tests/grammar-db.test.mjs tests/grammar-api.test.mjs tests/quiz-api.test.mjs tests/grammar-content.test.mjs tests/preview-access.test.mjs",
     "import:grammar": "node scripts/import-grammar.mjs",
     "db:seed:grammar:local": "node scripts/wrangler.mjs d1 execute kanotoba-db --local --file=database/seeds/grammar-seed.sql",
     "db:seed:grammar:remote": "node scripts/wrangler.mjs d1 execute kanotoba-db --remote --file=database/seeds/grammar-seed.sql",
@@ -30,7 +30,9 @@
     "db:export:remote": "node scripts/wrangler.mjs d1 export kanotoba-db --remote --output=database/production.sql",
     "db:restore:local": "node scripts/wrangler.mjs d1 execute kanotoba-db --local --file=database/production.sql",
     "grammar:manage": "node scripts/manage-grammar.mjs --local",
-    "grammar:manage:remote": "node scripts/manage-grammar.mjs --remote"
+    "grammar:manage:remote": "node scripts/manage-grammar.mjs --remote",
+    "export:grammar": "node scripts/export-grammar.mjs --local",
+    "export:grammar:remote": "node scripts/export-grammar.mjs --remote"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"
