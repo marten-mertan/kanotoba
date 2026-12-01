@@ -3,17 +3,11 @@ const props = defineProps<{
   item: GrammarDetailData
 }>()
 
+const JLPT_BASIS_LABEL = 'Community estimate · not an official JLPT classification'
+
 const readingLabel = computed(() => {
   if (props.item.reading && props.item.reading !== props.item.pattern) {
     return props.item.reading
-  }
-
-  return ''
-})
-
-const jlptBasisLabel = computed(() => {
-  if (props.item.jlptLevelBasis === 'community_estimate_not_official') {
-    return 'Community estimate · not an official JLPT classification'
   }
 
   return ''
@@ -101,11 +95,8 @@ function formatStatus(value: string): string {
         </div>
       </div>
 
-      <p
-        v-if="jlptBasisLabel"
-        :class="$style.jlptBasis"
-      >
-        {{ jlptBasisLabel }}
+      <p :class="$style.jlptBasis">
+        {{ JLPT_BASIS_LABEL }}
       </p>
 
       <div :class="$style.meaningBlock">
@@ -116,7 +107,7 @@ function formatStatus(value: string): string {
       </div>
 
       <div
-        v-if="item.category?.nameEn || item.registerLabelEn"
+        v-if="item.category?.nameEn || item.registerNoteEn"
         :class="$style.details"
       >
         <div
@@ -128,11 +119,11 @@ function formatStatus(value: string): string {
         </div>
 
         <div
-          v-if="item.registerLabelEn"
+          v-if="item.registerNoteEn"
           :class="$style.detailItem"
         >
           <span :class="$style.detailLabel">Register</span>
-          <span :class="$style.detailValue">{{ item.registerLabelEn }}</span>
+          <span :class="$style.detailValue">{{ item.registerNoteEn }}</span>
         </div>
       </div>
 
@@ -146,7 +137,7 @@ function formatStatus(value: string): string {
           :key="tag.slug"
           size="small"
         >
-          {{ tag.label_en }}
+          {{ tag.labelEn }}
         </UiTag>
       </div>
     </UiCard>

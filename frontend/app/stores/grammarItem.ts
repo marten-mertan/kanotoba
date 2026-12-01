@@ -2,27 +2,9 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { useApi } from '~/composables/useApi'
 import { API_ENDPOINTS } from '~/utils/api-endpoints'
-import type { Status } from '~/types/store'
 
 function getErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Cannot load grammar pattern from API.'
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null
-}
-
-function isGrammarDetail(value: unknown): value is GrammarDetailData {
-  return (
-    isRecord(value)
-    && typeof value.id === 'number'
-    && typeof value.pattern === 'string'
-    && Array.isArray(value.senses)
-    && Array.isArray(value.connections)
-    && Array.isArray(value.examples)
-    && Array.isArray(value.related)
-    && Array.isArray(value.sources)
-  )
 }
 
 export const useGrammarItemStore = defineStore('grammarItem', () => {
@@ -72,13 +54,9 @@ export const useGrammarItemStore = defineStore('grammarItem', () => {
         throw new Error('Invalid grammar ID.')
       }
 
-      const payload = await api.get<unknown>(API_ENDPOINTS.grammarItem(grammarId))
+      const payload = await api.get<GrammarDetailData>(API_ENDPOINTS.grammarItem(grammarId))
 
       if (currentRequestId !== requestId) return
-
-      if (!isGrammarDetail(payload)) {
-        throw new Error('Unexpected response format from grammar detail endpoint.')
-      }
 
       item.value = payload
       status.value = 'success'

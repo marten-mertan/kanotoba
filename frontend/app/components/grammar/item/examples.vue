@@ -1,16 +1,47 @@
 <script setup lang="ts">
-defineProps<{
+import { FORMALITY_LABELS } from '~/utils/grammar'
+
+const props = defineProps<{
   examples: GrammarExampleData[]
+  forms?: GrammarFormData[]
 }>()
 
-function registerLabel(example: GrammarExampleData): string {
-  if (example.registerLabelEn) return example.registerLabelEn
-  if (!example.register) return ''
-
-  return example.register
-    .replaceAll('_', ' ')
-    .replace(/\b\w/gu, letter => letter.toLocaleUpperCase())
+type Segment = {
+  text: string
+  reading?: string
 }
+
+// Furigana format: «漢字[かんじ]», the okurigana remains outside the brackets
+const RUBY_PATTERN = /([\u4e00-\u9fff々〆ヶ]+)\[([^\]]+)\]/gu
+
+function parseFurigana(value: string): Segment[] {
+  const segments: Segment[] = []
+  let lastIndex = 0
+
+  for (const match of value.matchAll(RUBY_PATTERN)) {
+    const [matched, text, reading] = match
+    if (!text || !reading) continue
+
+    const start = match.index ?? 0
+
+    if (start > lastIndex) {
+      segments.push({ text: value.slice(lastIndex, start) })
+    }
+
+    segments.push({ text, reading })
+    lastIndex = start + matched.length
+  }
+
+  if (lastIndex < value.length) {
+    segments.push({ text: value.slice(lastIndex) })
+  }
+
+  return segments
+}
+
+const formStructures = computed(() =>
+  new Map((props.forms ?? []).map(form => [form.key, form.structure])),
+)
 </script>
 
 <template>
@@ -30,7 +61,7 @@ function registerLabel(example: GrammarExampleData): string {
     <ol :class="$style.list">
       <li
         v-for="(example, index) in examples"
-        :key="example.order"
+        :key="example.key"
         :class="$style.listItem"
       >
         <UiCard :class="$style.card">
@@ -38,12 +69,20 @@ function registerLabel(example: GrammarExampleData): string {
             <span :class="$style.exampleNumber">
               {{ String(index + 1).padStart(2, '0') }}
             </span>
-            <UiTag
-              v-if="registerLabel(example)"
-              size="small"
-            >
-              {{ registerLabel(example) }}
-            </UiTag>
+
+            <div :class="$style.tags">
+              <UiTag
+                v-if="example.formKey && formStructures.get(example.formKey)"
+                size="small"
+                lang="ja"
+              >
+                {{ formStructures.get(example.formKey) }}
+              </UiTag>
+
+              <UiTag size="small">
+                {{ FORMALITY_LABELS[example.formality] }}
+              </UiTag>
+            </div>
           </div>
 
           <div :class="$style.exampleMain">
@@ -51,20 +90,20 @@ function registerLabel(example: GrammarExampleData): string {
               :class="$style.japanese"
               lang="ja"
             >
-              {{ example.japanese }}
+              <template
+                v-for="(segment, segmentIndex) in parseFurigana(example.furigana ?? example.japanese)"
+                :key="segmentIndex"
+              >
+                <ruby v-if="segment.reading">
+                  {{ segment.text }}<rt>{{ segment.reading }}</rt>
+                </ruby>
+                <template v-else>
+                  {{ segment.text }}
+                </template>
+              </template>
             </p>
 
-            <p
-              v-if="example.romaji"
-              :class="$style.romaji"
-            >
-              {{ example.romaji }}
-            </p>
-
-            <p
-              v-if="example.translationEn"
-              :class="$style.translation"
-            >
+            <p :class="$style.translation">
               {{ example.translationEn }}
             </p>
           </div>
@@ -133,6 +172,13 @@ function registerLabel(example: GrammarExampleData): string {
   font-variant-numeric: tabular-nums;
 }
 
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .6rem;
+}
+
 .exampleMain {
   display: flex;
   flex-direction: column;
@@ -143,18 +189,18 @@ function registerLabel(example: GrammarExampleData): string {
 .japanese {
   font-size: 2rem;
   font-weight: 600;
-  line-height: 1.65;
+  line-height: 2;
   overflow-wrap: anywhere;
+
+  rt {
+    color: $text-muted;
+    font-size: .5em;
+    font-weight: 400;
+  }
 
   @include respond-to(mobile) {
     font-size: 1.8rem;
   }
-}
-
-.romaji {
-  color: $text-muted;
-  font-size: 1.3rem;
-  line-height: 1.5;
 }
 
 .translation {

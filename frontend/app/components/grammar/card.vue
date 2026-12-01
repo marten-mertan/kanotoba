@@ -61,11 +61,14 @@ const readingLabel = computed(() => {
     </div>
 
     <div :class="$style.metadata">
-      <span :class="$style.register">
-        {{ item.registerLabelEn }}
+      <span :class="$style.formality">
+        {{ item.formality }}
       </span>
 
-      <span :class="$style.category">
+      <span
+        v-if="item.category && item.category.nameEn"
+        :class="$style.category"
+      >
         {{ item.category.nameEn }}
       </span>
     </div>
@@ -79,7 +82,7 @@ const readingLabel = computed(() => {
         :key="tag.slug"
         size="small"
       >
-        {{ tag.label_en }}
+        {{ tag.labelEn }}
       </UiTag>
     </div>
   </UiCard>
@@ -150,7 +153,7 @@ const readingLabel = computed(() => {
   border-top: .1rem solid $border;
 }
 
-.register {
+.formality {
   font-size: 1.3rem;
   font-weight: 600;
 }

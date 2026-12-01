@@ -11,8 +11,11 @@ defineProps<{
     <div :class="$style.contentGrid">
       <div :class="$style.mainColumn">
         <GrammarItemExplanation :item="item" />
-        <GrammarItemFormation :item="item" />
-        <GrammarItemExamples :examples="item.examples" />
+        <GrammarItemFormation :forms="item.forms" />
+        <GrammarItemExamples
+          :examples="item.examples"
+          :forms="item.forms"
+        />
       </div>
 
       <aside :class="$style.sideColumn">

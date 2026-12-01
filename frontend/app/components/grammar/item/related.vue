@@ -29,7 +29,7 @@ function relationLabel(value: string): string {
       <UiCard
         v-for="item in items"
         :key="item.id"
-        :to="`/grammar/${item.id}`"
+        :to="`/grammar/${item.id}/`"
         :class="$style.card"
       >
         <div :class="$style.cardHeader">
