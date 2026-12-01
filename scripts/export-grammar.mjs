@@ -23,7 +23,9 @@ const argValue = (name) => {
 const dbFile = argValue("--db-file");
 const isRemote = args.includes("--remote");
 const outputPath = resolve(root, argValue("--output") || "database/content/grammar-daily-core-v3-bilingual.json");
-const metadataSourcePath = resolve(root, argValue("--metadata") || "database/content/grammar-daily-core-v2-bilingual.json");
+const metadataSourcePaths = argValue("--metadata")
+  ? [resolve(root, argValue("--metadata"))]
+  : [resolve(root, "database/content/grammar-daily-core-v3-bilingual.json"), resolve(root, "database/content/grammar-daily-core-v2-bilingual.json")];
 const databaseName = "kanotoba-db";
 
 // ---------------------------------------------------------------------------
@@ -119,11 +121,15 @@ const questionsByGrammar = group(questions, "grammar_id");
 const optionsByQuestion = group(options, "question_id");
 
 let datasetMeta = {};
-try {
-  datasetMeta = JSON.parse(await readFile(metadataSourcePath, "utf8")).dataset || {};
-} catch {
-  console.warn(`Metadata source ${metadataSourcePath} not found; using minimal dataset metadata.`);
+for (const candidate of metadataSourcePaths) {
+  try {
+    datasetMeta = JSON.parse(await readFile(candidate, "utf8")).dataset || {};
+    break;
+  } catch {
+    // try the next candidate
+  }
 }
+if (!Object.keys(datasetMeta).length) console.warn("No dataset metadata source found; using minimal dataset metadata.");
 
 const output = {
   dataset: {

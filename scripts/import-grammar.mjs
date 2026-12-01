@@ -454,7 +454,13 @@ for (const pattern of dataset.patterns) {
   }
 }
 
-if (prune) lines.push("DELETE FROM grammar_relations;");
+if (prune) {
+  // Tags that are no longer in the dataset (their links were rebuilt per pattern above).
+  const tagList = (dataset.tags || []).map((tag) => tag.slug);
+  lines.push(`DELETE FROM grammar_tags WHERE slug NOT IN (${inList(tagList)});`);
+  lines.push(`DELETE FROM content_provenance WHERE content_type='grammar_tag' AND content_key NOT IN (${inList(tagList)});`);
+  lines.push("DELETE FROM grammar_relations;");
+}
 
 // Relations are symmetric: stored once, lower id first (validated above).
 for (const relation of dataset.relations || []) {

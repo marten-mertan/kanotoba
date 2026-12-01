@@ -127,3 +127,24 @@ test("senses, quizzes and relations are bilingual", () => {
     nonEmpty(relation.note_ru, `${label}.note_ru`);
   }
 });
+
+test("every example has furigana that matches its sentence, and every form has an example", () => {
+  const strip = (value) => value.replace(/\[[^\]]*\]/gu, "");
+  for (const pattern of dataset.patterns) {
+    for (const example of pattern.examples) {
+      nonEmpty(example.furigana, `${example.example_key}.furigana`);
+      assert.equal(strip(example.furigana), example.japanese, `${example.example_key}: furigana must match the sentence once readings are removed`);
+      assert.ok(example.form_key, `${example.example_key}: example must point at a form`);
+    }
+    for (const form of pattern.forms) {
+      assert.ok(pattern.examples.some((example) => example.form_key === form.form_key), `${form.form_key}: form has no example`);
+    }
+  }
+});
+
+test("every pattern has at least one relation and terminology is consistent", () => {
+  const related = new Set(dataset.relations.flatMap((relation) => [relation.from, relation.to]));
+  for (const pattern of dataset.patterns) assert.ok(related.has(pattern.slug), `${pattern.slug}: no relation`);
+  const text = JSON.stringify(dataset);
+  assert.equal(/обычн(ая|ой|ую|ые) форм/iu.test(text), false, "use «простая форма», not «обычная форма»");
+});
