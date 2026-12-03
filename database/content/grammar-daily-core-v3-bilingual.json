@@ -537,7 +537,7 @@
         {
           "example_key": "kamo-shirenai-example-1",
           "form_key": "kamo-shirenai-form-1",
-          "sense_key": null,
+          "sense_key": "kamo-shirenai-sense-1",
           "japanese": "明日は少し遅れるかもしれない。",
           "furigana": "明日[あした]は少[すこ]し遅[おく]れるかもしれない。",
           "translation_en": "I might be a little late tomorrow.",
@@ -552,7 +552,7 @@
         {
           "example_key": "kamo-shirenai-example-2",
           "form_key": "kamo-shirenai-form-2",
-          "sense_key": null,
+          "sense_key": "kamo-shirenai-sense-1",
           "japanese": "午後から雨が降るかもしれません。",
           "furigana": "午後[ごご]から雨[あめ]が降[ふ]るかもしれません。",
           "translation_en": "It might rain this afternoon.",
@@ -567,7 +567,7 @@
         {
           "example_key": "kamo-shirenai-example-3",
           "form_key": "kamo-shirenai-form-1",
-          "sense_key": null,
+          "sense_key": "kamo-shirenai-sense-1",
           "japanese": "彼は今日来ないかもしれない。",
           "furigana": "彼[かれ]は今日[きょう]来[こ]ないかもしれない。",
           "translation_en": "He might not come today.",
@@ -582,7 +582,7 @@
         {
           "example_key": "kamo-shirenai-example-4",
           "form_key": "kamo-shirenai-form-1",
-          "sense_key": null,
+          "sense_key": "kamo-shirenai-sense-1",
           "japanese": "財布を家に忘れたかもしれない。",
           "furigana": "財布[さいふ]を家[いえ]に忘[わす]れたかもしれない。",
           "translation_en": "I may have left my wallet at home.",
@@ -597,7 +597,7 @@
         {
           "example_key": "kamo-shirenai-example-5",
           "form_key": "kamo-shirenai-form-1",
-          "sense_key": null,
+          "sense_key": "kamo-shirenai-sense-1",
           "japanese": "彼は病気かもしれない。",
           "furigana": "彼[かれ]は病気[びょうき]かもしれない。",
           "translation_en": "He might be ill.",
@@ -612,7 +612,7 @@
         {
           "example_key": "kamo-shirenai-example-6",
           "form_key": "kamo-shirenai-form-2",
-          "sense_key": null,
+          "sense_key": "kamo-shirenai-sense-1",
           "japanese": "この問題は少し難しいかもしれません。",
           "furigana": "この問題[もんだい]は少[すこ]し難[むずか]しいかもしれません。",
           "translation_en": "This problem might be a little difficult.",
@@ -627,7 +627,7 @@
         {
           "example_key": "kamo-shirenai-example-7",
           "form_key": "kamo-shirenai-form-3",
-          "sense_key": null,
+          "sense_key": "kamo-shirenai-sense-1",
           "japanese": "今週末は行けないかも。",
           "furigana": "今週末[こんしゅうまつ]は行[い]けないかも。",
           "translation_en": "I might not be able to make it this weekend.",
@@ -698,8 +698,8 @@
       "romaji": "to omou",
       "meaning_en": "I think; I believe; I feel that",
       "meaning_ru": "я думаю; мне кажется; по-моему",
-      "explanation_en": "Expresses the speaker’s own thought or opinion: a clause in the plain form + と + 思う. It presents the statement as a personal judgment and often softens it. For another person’s thoughts, use 〜と思っている instead.",
-      "explanation_ru": "Выражает мысль или мнение самого говорящего: предложение в простой форме + と + 思う. Подаёт утверждение как личное суждение и часто смягчает его. О мыслях другого человека говорят иначе: 〜と思っている.",
+      "explanation_en": "Expresses the speaker’s own thought or opinion: a clause in the plain form + と + 思う. It presents the statement as a personal judgment and often softens it. For another person’s thoughts, the non-past 〜と思う is not used; use 〜と思っている instead.",
+      "explanation_ru": "Выражает мысль или мнение самого говорящего: предложение в простой форме + と + 思う. Подаёт утверждение как личное суждение и часто смягчает его. О мыслях другого человека 〜と思う в настоящем времени не используется; нужно 〜と思っている.",
       "notes_en": "With nouns and な-adjectives in affirmative non-past clauses, だ normally remains before と: 便利だと思います. Do not put ます before と.",
       "notes_ru": "Для существительных и な-прилагательных в утвердительном настоящем перед と обычно сохраняется だ: 便利だと思います. Не ставьте ます перед と.",
       "jlpt_level": "N4",
@@ -759,8 +759,8 @@
           "structure": "〜と思っている",
           "attaches_to_en": "A clause in the plain form",
           "attaches_to_ru": "Предложение в простой форме",
-          "rule_en": "Plain-form clause + と思っている (polite: 思っています). It is used for the thoughts of another person, or for an opinion that the speaker has held for some time.",
-          "rule_ru": "Предложение в простой форме + と思っている (вежливо: 思っています). Используется для мыслей другого человека или для мнения, которого говорящий придерживается уже некоторое время.",
+          "rule_en": "Plain-form clause + と思っている (polite: 思っています). It is the normal way to report another person’s thoughts, and it also describes an opinion the speaker has held for some time. It emphasizes the state of holding the thought rather than the moment of thinking.",
+          "rule_ru": "Предложение в простой форме + と思っている (вежливо: 思っています). Это обычный способ передать мысли другого человека; также описывает мнение, которого говорящий придерживается уже некоторое время. Акцент делается на состоянии «придерживаться мнения», а не на моменте возникновения мысли.",
           "note_en": null,
           "note_ru": null,
           "sort_order": 3
@@ -770,7 +770,7 @@
         {
           "example_key": "to-omou-example-1",
           "form_key": "to-omou-form-1",
-          "sense_key": null,
+          "sense_key": "to-omou-sense-1",
           "japanese": "この店にはまた来たいと思う。",
           "furigana": "この店[みせ]にはまた来[き]たいと思[おも]う。",
           "translation_en": "I think I would like to come to this place again.",
@@ -785,7 +785,7 @@
         {
           "example_key": "to-omou-example-2",
           "form_key": "to-omou-form-2",
-          "sense_key": null,
+          "sense_key": "to-omou-sense-1",
           "japanese": "この方法が一番いいと思います。",
           "furigana": "この方法[ほうほう]が一番[いちばん]いいと思[おも]います。",
           "translation_en": "I think this method is the best.",
@@ -800,9 +800,9 @@
         {
           "example_key": "to-omou-example-3",
           "form_key": "to-omou-form-1",
-          "sense_key": null,
-          "japanese": "明日は雨は降らないと思う。",
-          "furigana": "明日[あした]は雨[あめ]は降[ふ]らないと思[おも]う。",
+          "sense_key": "to-omou-sense-1",
+          "japanese": "明日は雨が降らないと思う。",
+          "furigana": "明日[あした]は雨[あめ]が降[ふ]らないと思[おも]う。",
           "translation_en": "I don’t think it will rain tomorrow.",
           "translation_ru": "Думаю, завтра дождя не будет.",
           "formality": "casual",
@@ -815,7 +815,7 @@
         {
           "example_key": "to-omou-example-4",
           "form_key": "to-omou-form-2",
-          "sense_key": null,
+          "sense_key": "to-omou-sense-1",
           "japanese": "このアプリは便利だと思います。",
           "furigana": "このアプリは便利[べんり]だと思[おも]います。",
           "translation_en": "I think this app is useful.",
@@ -830,9 +830,9 @@
         {
           "example_key": "to-omou-example-5",
           "form_key": "to-omou-form-3",
-          "sense_key": null,
-          "japanese": "彼はこの計画は無理だと思っている。",
-          "furigana": "彼[かれ]はこの計画[けいかく]は無理[むり]だと思[おも]っている。",
+          "sense_key": "to-omou-sense-1",
+          "japanese": "彼はこの計画が無理だと思っている。",
+          "furigana": "彼[かれ]はこの計画[けいかく]が無理[むり]だと思[おも]っている。",
           "translation_en": "He thinks this plan is impossible.",
           "translation_ru": "Он считает, что этот план невыполним.",
           "formality": "neutral",
@@ -972,7 +972,7 @@
         {
           "example_key": "n-desu-example-1",
           "form_key": "n-desu-form-1",
-          "sense_key": null,
+          "sense_key": "n-desu-sense-1",
           "japanese": "ちょっと聞きたいんだ。",
           "furigana": "ちょっと聞[き]きたいんだ。",
           "translation_en": "I’d like to ask you something.",
@@ -987,7 +987,7 @@
         {
           "example_key": "n-desu-example-2",
           "form_key": "n-desu-form-2",
-          "sense_key": null,
+          "sense_key": "n-desu-sense-1",
           "japanese": "道に迷ったんです。",
           "furigana": "道[みち]に迷[まよ]ったんです。",
           "translation_en": "The thing is, I got lost.",
@@ -1002,7 +1002,7 @@
         {
           "example_key": "n-desu-example-3",
           "form_key": "n-desu-form-1",
-          "sense_key": null,
+          "sense_key": "n-desu-sense-1",
           "japanese": "明日は休みなんだ。",
           "furigana": "明日[あした]は休[やす]みなんだ。",
           "translation_en": "Tomorrow is my day off, you see.",
@@ -1017,7 +1017,7 @@
         {
           "example_key": "n-desu-example-4",
           "form_key": "n-desu-form-2",
-          "sense_key": null,
+          "sense_key": "n-desu-sense-1",
           "japanese": "どうしたんですか。",
           "furigana": "どうしたんですか。",
           "translation_en": "What happened? / What’s the matter?",
@@ -1032,7 +1032,7 @@
         {
           "example_key": "n-desu-example-5",
           "form_key": "n-desu-form-3",
-          "sense_key": null,
+          "sense_key": "n-desu-sense-1",
           "japanese": "実は、私が間違っていたのです。",
           "furigana": "実[じつ]は、私[わたし]が間違[まちが]っていたのです。",
           "translation_en": "The fact is, I was the one who was wrong.",
@@ -1175,7 +1175,7 @@
         {
           "example_key": "te-iru-example-1",
           "form_key": "te-iru-form-1",
-          "sense_key": null,
+          "sense_key": "te-iru-sense-1",
           "japanese": "今、駅に向かっている。",
           "furigana": "今[いま]、駅[えき]に向[む]かっている。",
           "translation_en": "I am heading to the station now.",
@@ -1190,7 +1190,7 @@
         {
           "example_key": "te-iru-example-2",
           "form_key": "te-iru-form-2",
-          "sense_key": null,
+          "sense_key": "te-iru-sense-1",
           "japanese": "毎朝、コーヒーを飲んでいます。",
           "furigana": "毎朝[まいあさ]、コーヒーを飲[の]んでいます。",
           "translation_en": "I drink coffee every morning.",
@@ -1205,7 +1205,7 @@
         {
           "example_key": "te-iru-example-3",
           "form_key": "te-iru-form-1",
-          "sense_key": null,
+          "sense_key": "te-iru-sense-1",
           "japanese": "窓が開いている。",
           "furigana": "窓[まど]が開[あ]いている。",
           "translation_en": "The window is open.",
@@ -1220,7 +1220,7 @@
         {
           "example_key": "te-iru-example-4",
           "form_key": "te-iru-form-2",
-          "sense_key": null,
+          "sense_key": "te-iru-sense-1",
           "japanese": "田中さんは結婚しています。",
           "furigana": "田中[たなか]さんは結婚[けっこん]しています。",
           "translation_en": "Mr. / Ms. Tanaka is married.",
@@ -1235,7 +1235,7 @@
         {
           "example_key": "te-iru-example-5",
           "form_key": "te-iru-form-3",
-          "sense_key": null,
+          "sense_key": "te-iru-sense-1",
           "japanese": "今、何してるの？",
           "furigana": "今[いま]、何[なに]してるの？",
           "translation_en": "What are you doing now?",
@@ -1364,7 +1364,7 @@
         {
           "example_key": "tai-example-1",
           "form_key": "tai-form-1",
-          "sense_key": null,
+          "sense_key": "tai-sense-1",
           "japanese": "今日は早く帰りたい。",
           "furigana": "今日[きょう]は早[はや]く帰[かえ]りたい。",
           "translation_en": "I want to go home early today.",
@@ -1379,7 +1379,7 @@
         {
           "example_key": "tai-example-2",
           "form_key": "tai-form-2",
-          "sense_key": null,
+          "sense_key": "tai-sense-1",
           "japanese": "週末はゆっくり休みたいです。",
           "furigana": "週末[しゅうまつ]はゆっくり休[やす]みたいです。",
           "translation_en": "I want to relax this weekend.",
@@ -1394,7 +1394,7 @@
         {
           "example_key": "tai-example-3",
           "form_key": "tai-form-1",
-          "sense_key": null,
+          "sense_key": "tai-sense-1",
           "japanese": "今日は何も食べたくない。",
           "furigana": "今日[きょう]は何[なに]も食[た]べたくない。",
           "translation_en": "I don’t want to eat anything today.",
@@ -1409,7 +1409,7 @@
         {
           "example_key": "tai-example-4",
           "form_key": "tai-form-1",
-          "sense_key": null,
+          "sense_key": "tai-sense-1",
           "japanese": "子どものころ、宇宙飛行士になりたかった。",
           "furigana": "子[こ]どものころ、宇宙飛行士[うちゅうひこうし]になりたかった。",
           "translation_en": "When I was a child, I wanted to become an astronaut.",
@@ -1424,7 +1424,7 @@
         {
           "example_key": "tai-example-5",
           "form_key": "tai-form-2",
-          "sense_key": null,
+          "sense_key": "tai-sense-1",
           "japanese": "何が食べたいですか。",
           "furigana": "何[なに]が食[た]べたいですか。",
           "translation_en": "What would you like to eat?",
@@ -1566,7 +1566,7 @@
         {
           "example_key": "te-miru-example-1",
           "form_key": "te-miru-form-1",
-          "sense_key": null,
+          "sense_key": "te-miru-sense-1",
           "japanese": "このアプリを使ってみる。",
           "furigana": "このアプリを使[つか]ってみる。",
           "translation_en": "I’ll try using this app.",
@@ -1581,7 +1581,7 @@
         {
           "example_key": "te-miru-example-2",
           "form_key": "te-miru-form-2",
-          "sense_key": null,
+          "sense_key": "te-miru-sense-1",
           "japanese": "このケーキを食べてみます。",
           "furigana": "このケーキを食[た]べてみます。",
           "translation_en": "I’ll try this cake.",
@@ -1596,11 +1596,11 @@
         {
           "example_key": "te-miru-example-3",
           "form_key": "te-miru-form-2",
-          "sense_key": null,
+          "sense_key": "te-miru-sense-1",
           "japanese": "試しに使ってみました。",
           "furigana": "試[ため]しに使[つか]ってみました。",
-          "translation_en": "I tried using it as a test.",
-          "translation_ru": "Я попробовал воспользоваться этим для пробы.",
+          "translation_en": "I tried it out.",
+          "translation_ru": "Я попробовал это на практике.",
           "formality": "polite",
           "context_note_en": "The polite past of 〜てみる; 試しに means “as a trial”.",
           "context_note_ru": "Вежливое прошедшее время от 〜てみる; 試しに значит «для пробы».",
@@ -1611,7 +1611,7 @@
         {
           "example_key": "te-miru-example-4",
           "form_key": "te-miru-form-3",
-          "sense_key": null,
+          "sense_key": "te-miru-sense-1",
           "japanese": "昨日、初めて着物を着てみた。",
           "furigana": "昨日[きのう]、初[はじ]めて着物[きもの]を着[き]てみた。",
           "translation_en": "Yesterday I tried wearing a kimono for the first time.",
@@ -1754,7 +1754,7 @@
         {
           "example_key": "te-shimau-example-1",
           "form_key": "te-shimau-form-1",
-          "sense_key": null,
+          "sense_key": "te-shimau-sense-1",
           "japanese": "財布を家に忘れてしまった。",
           "furigana": "財布[さいふ]を家[いえ]に忘[わす]れてしまった。",
           "translation_en": "I ended up leaving my wallet at home.",
@@ -1769,7 +1769,7 @@
         {
           "example_key": "te-shimau-example-2",
           "form_key": "te-shimau-form-2",
-          "sense_key": null,
+          "sense_key": "te-shimau-sense-1",
           "japanese": "資料を全部読んでしまいました。",
           "furigana": "資料[しりょう]を全部[ぜんぶ]読[よ]んでしまいました。",
           "translation_en": "I finished reading all the materials.",
@@ -1784,7 +1784,7 @@
         {
           "example_key": "te-shimau-example-3",
           "form_key": "te-shimau-form-1",
-          "sense_key": null,
+          "sense_key": "te-shimau-sense-1",
           "japanese": "終電に乗り遅れてしまった。",
           "furigana": "終電[しゅうでん]に乗[の]り遅[おく]れてしまった。",
           "translation_en": "I missed the last train.",
@@ -1799,7 +1799,7 @@
         {
           "example_key": "te-shimau-example-4",
           "form_key": "te-shimau-form-3",
-          "sense_key": null,
+          "sense_key": "te-shimau-sense-1",
           "japanese": "宿題はもう全部やっちゃった。",
           "furigana": "宿題[しゅくだい]はもう全部[ぜんぶ]やっちゃった。",
           "translation_en": "I’ve already finished all my homework.",
@@ -1941,7 +1941,7 @@
         {
           "example_key": "te-oku-example-1",
           "form_key": "te-oku-form-1",
-          "sense_key": null,
+          "sense_key": "te-oku-sense-1",
           "japanese": "出かける前に予約しておく。",
           "furigana": "出[で]かける前[まえ]に予約[よやく]しておく。",
           "translation_en": "I will make a reservation before going out.",
@@ -1956,7 +1956,7 @@
         {
           "example_key": "te-oku-example-2",
           "form_key": "te-oku-form-2",
-          "sense_key": null,
+          "sense_key": "te-oku-sense-1",
           "japanese": "必要な書類をコピーしておきます。",
           "furigana": "必要[ひつよう]な書類[しょるい]をコピーしておきます。",
           "translation_en": "I will make copies of the necessary documents in advance.",
@@ -1971,7 +1971,7 @@
         {
           "example_key": "te-oku-example-3",
           "form_key": "te-oku-form-2",
-          "sense_key": null,
+          "sense_key": "te-oku-sense-1",
           "japanese": "暑いので、窓を開けておきます。",
           "furigana": "暑[あつ]いので、窓[まど]を開[あ]けておきます。",
           "translation_en": "It’s hot, so I’ll leave the window open.",
@@ -1986,7 +1986,7 @@
         {
           "example_key": "te-oku-example-4",
           "form_key": "te-oku-form-3",
-          "sense_key": null,
+          "sense_key": "te-oku-sense-1",
           "japanese": "先に買っとくね。",
           "furigana": "先[さき]に買[か]っとくね。",
           "translation_en": "I’ll buy it beforehand, OK?",
@@ -2115,7 +2115,7 @@
         {
           "example_key": "ta-koto-ga-aru-example-1",
           "form_key": "ta-koto-ga-aru-form-1",
-          "sense_key": null,
+          "sense_key": "ta-koto-ga-aru-sense-1",
           "japanese": "この店で食べたことがある？",
           "furigana": "この店[みせ]で食[た]べたことがある？",
           "translation_en": "Have you eaten at this restaurant before?",
@@ -2130,7 +2130,7 @@
         {
           "example_key": "ta-koto-ga-aru-example-2",
           "form_key": "ta-koto-ga-aru-form-2",
-          "sense_key": null,
+          "sense_key": "ta-koto-ga-aru-sense-1",
           "japanese": "日本に行ったことがあります。",
           "furigana": "日本[にほん]に行[い]ったことがあります。",
           "translation_en": "I have been to Japan.",
@@ -2145,7 +2145,7 @@
         {
           "example_key": "ta-koto-ga-aru-example-3",
           "form_key": "ta-koto-ga-aru-form-1",
-          "sense_key": null,
+          "sense_key": "ta-koto-ga-aru-sense-1",
           "japanese": "納豆は食べたことがない。",
           "furigana": "納豆[なっとう]は食[た]べたことがない。",
           "translation_en": "I have never eaten natto.",
@@ -2160,7 +2160,7 @@
         {
           "example_key": "ta-koto-ga-aru-example-4",
           "form_key": "ta-koto-ga-aru-form-2",
-          "sense_key": null,
+          "sense_key": "ta-koto-ga-aru-sense-1",
           "japanese": "富士山に登ったことはありません。",
           "furigana": "富士山[ふじさん]に登[のぼ]ったことはありません。",
           "translation_en": "I have never climbed Mt. Fuji.",
@@ -2290,7 +2290,7 @@
         {
           "example_key": "tari-tari-suru-example-1",
           "form_key": "tari-tari-suru-form-1",
-          "sense_key": null,
+          "sense_key": "tari-tari-suru-sense-1",
           "japanese": "週末は映画を見たり、買い物をしたりする。",
           "furigana": "週末[しゅうまつ]は映画[えいが]を見[み]たり、買[か]い物[もの]をしたりする。",
           "translation_en": "On weekends, I do things like watch movies and go shopping.",
@@ -2305,7 +2305,7 @@
         {
           "example_key": "tari-tari-suru-example-2",
           "form_key": "tari-tari-suru-form-2",
-          "sense_key": null,
+          "sense_key": "tari-tari-suru-sense-1",
           "japanese": "休みの日は料理をしたり、友達に会ったりします。",
           "furigana": "休[やす]みの日[ひ]は料理[りょうり]をしたり、友達[ともだち]に会[あ]ったりします。",
           "translation_en": "On days off I do things like cook and meet friends.",
@@ -2320,7 +2320,7 @@
         {
           "example_key": "tari-tari-suru-example-3",
           "form_key": "tari-tari-suru-form-1",
-          "sense_key": null,
+          "sense_key": "tari-tari-suru-sense-1",
           "japanese": "雨が降ったりやんだりしている。",
           "furigana": "雨[あめ]が降[ふ]ったりやんだりしている。",
           "translation_en": "It keeps raining on and off.",
@@ -2335,7 +2335,7 @@
         {
           "example_key": "tari-tari-suru-example-4",
           "form_key": "tari-tari-suru-form-2",
-          "sense_key": null,
+          "sense_key": "tari-tari-suru-sense-1",
           "japanese": "昨日は本を読んだり、テレビを見たりしました。",
           "furigana": "昨日[きのう]は本[ほん]を読[よ]んだり、テレビを見[み]たりしました。",
           "translation_en": "Yesterday I read a book, watched TV and so on.",
@@ -2464,7 +2464,7 @@
         {
           "example_key": "temo-ii-example-1",
           "form_key": "temo-ii-form-1",
-          "sense_key": null,
+          "sense_key": "temo-ii-sense-1",
           "japanese": "ここに座ってもいい？",
           "furigana": "ここに座[すわ]ってもいい？",
           "translation_en": "May I sit here?",
@@ -2479,7 +2479,7 @@
         {
           "example_key": "temo-ii-example-2",
           "form_key": "temo-ii-form-2",
-          "sense_key": null,
+          "sense_key": "temo-ii-sense-1",
           "japanese": "窓を開けてもいいですか。",
           "furigana": "窓[まど]を開[あ]けてもいいですか。",
           "translation_en": "May I open the window?",
@@ -2494,7 +2494,7 @@
         {
           "example_key": "temo-ii-example-3",
           "form_key": "temo-ii-form-1",
-          "sense_key": null,
+          "sense_key": "temo-ii-sense-1",
           "japanese": "これ、食べてもいいよ。",
           "furigana": "これ、食[た]べてもいいよ。",
           "translation_en": "You can eat this, if you like.",
@@ -2509,7 +2509,7 @@
         {
           "example_key": "temo-ii-example-4",
           "form_key": "temo-ii-form-2",
-          "sense_key": null,
+          "sense_key": "temo-ii-sense-1",
           "japanese": "ここで写真を撮ってもいいですよ。",
           "furigana": "ここで写真[しゃしん]を撮[と]ってもいいですよ。",
           "translation_en": "You may take pictures here.",
@@ -2650,7 +2650,7 @@
         {
           "example_key": "te-wa-ikenai-example-1",
           "form_key": "te-wa-ikenai-form-1",
-          "sense_key": null,
+          "sense_key": "te-wa-ikenai-sense-1",
           "japanese": "ここで写真を撮ってはいけない。",
           "furigana": "ここで写真[しゃしん]を撮[と]ってはいけない。",
           "translation_en": "You must not take pictures here.",
@@ -2665,7 +2665,7 @@
         {
           "example_key": "te-wa-ikenai-example-2",
           "form_key": "te-wa-ikenai-form-2",
-          "sense_key": null,
+          "sense_key": "te-wa-ikenai-sense-1",
           "japanese": "この部屋に入ってはいけません。",
           "furigana": "この部屋[へや]に入[はい]ってはいけません。",
           "translation_en": "You must not enter this room.",
@@ -2680,7 +2680,7 @@
         {
           "example_key": "te-wa-ikenai-example-3",
           "form_key": "te-wa-ikenai-form-3",
-          "sense_key": null,
+          "sense_key": "te-wa-ikenai-sense-1",
           "japanese": "ここで遊んじゃだめだよ。",
           "furigana": "ここで遊[あそ]んじゃだめだよ。",
           "translation_en": "You mustn’t play here.",
@@ -2786,8 +2786,8 @@
           "structure": "〜なくてもいい",
           "attaches_to_en": "Verb in the negative ない-form",
           "attaches_to_ru": "Глагол в отрицательной форме на ない",
-          "rule_en": "ない-form: ない → なくてもいい: 行かない → 行かなくてもいい. For い-adjectives and nouns: 高くなくてもいい, 学生でなくてもいい.",
-          "rule_ru": "Отрицательная форма на ない: ない → なくてもいい: 行かない → 行かなくてもいい. Для い-прилагательных и существительных: 高くなくてもいい, 学生でなくてもいい.",
+          "rule_en": "ない-form: ない → なくてもいい: 行かない → 行かなくてもいい. For い-adjectives: 高い → 高くなくてもいい. For な-adjectives and nouns, use でなくてもいい: 静かでなくてもいい, 学生でなくてもいい.",
+          "rule_ru": "Отрицательная форма на ない: ない → なくてもいい: 行かない → 行かなくてもいい. Для い-прилагательных: 高い → 高くなくてもいい. После な-прилагательных и существительных используется でなくてもいい: 静かでなくてもいい, 学生でなくてもいい.",
           "note_en": null,
           "note_ru": null,
           "sort_order": 1
@@ -2809,7 +2809,7 @@
         {
           "example_key": "nakute-mo-ii-example-1",
           "form_key": "nakute-mo-ii-form-1",
-          "sense_key": null,
+          "sense_key": "nakute-mo-ii-sense-1",
           "japanese": "今日は急がなくてもいい。",
           "furigana": "今日[きょう]は急[いそ]がなくてもいい。",
           "translation_en": "You do not have to hurry today.",
@@ -2824,7 +2824,7 @@
         {
           "example_key": "nakute-mo-ii-example-2",
           "form_key": "nakute-mo-ii-form-2",
-          "sense_key": null,
+          "sense_key": "nakute-mo-ii-sense-1",
           "japanese": "全部食べなくてもいいですよ。",
           "furigana": "全部[ぜんぶ]食[た]べなくてもいいですよ。",
           "translation_en": "You do not have to eat all of it.",
@@ -2839,7 +2839,7 @@
         {
           "example_key": "nakute-mo-ii-example-3",
           "form_key": "nakute-mo-ii-form-1",
-          "sense_key": null,
+          "sense_key": "nakute-mo-ii-sense-1",
           "japanese": "明日は来なくていいよ。",
           "furigana": "明日[あした]は来[こ]なくていいよ。",
           "translation_en": "You don’t have to come tomorrow.",
@@ -2854,7 +2854,7 @@
         {
           "example_key": "nakute-mo-ii-example-4",
           "form_key": "nakute-mo-ii-form-2",
-          "sense_key": null,
+          "sense_key": "nakute-mo-ii-sense-1",
           "japanese": "応募するのは学生でなくてもいいです。",
           "furigana": "応募[おうぼ]するのは学生[がくせい]でなくてもいいです。",
           "translation_en": "You don’t have to be a student to apply.",
@@ -2996,7 +2996,7 @@
         {
           "example_key": "nakereba-naranai-example-1",
           "form_key": "nakereba-naranai-form-3",
-          "sense_key": null,
+          "sense_key": "nakereba-naranai-sense-1",
           "japanese": "明日までにこの書類を出さなきゃ。",
           "furigana": "明日[あした]までにこの書類[しょるい]を出[だ]さなきゃ。",
           "translation_en": "I have to submit these documents by tomorrow.",
@@ -3011,7 +3011,7 @@
         {
           "example_key": "nakereba-naranai-example-2",
           "form_key": "nakereba-naranai-form-2",
-          "sense_key": null,
+          "sense_key": "nakereba-naranai-sense-1",
           "japanese": "薬を毎日飲まなければなりません。",
           "furigana": "薬[くすり]を毎日[まいにち]飲[の]まなければなりません。",
           "translation_en": "I have to take this medicine every day.",
@@ -3026,7 +3026,7 @@
         {
           "example_key": "nakereba-naranai-example-3",
           "form_key": "nakereba-naranai-form-1",
-          "sense_key": null,
+          "sense_key": "nakereba-naranai-sense-1",
           "japanese": "もう帰らなければならない。",
           "furigana": "もう帰[かえ]らなければならない。",
           "translation_en": "I have to go home now.",
@@ -3120,8 +3120,8 @@
           "sense_key": "te-kudasai-sense-1",
           "meaning_en": "please do",
           "meaning_ru": "пожалуйста, сделайте",
-          "nuance_en": "A polite but direct request or instruction; it does not leave much room to refuse.",
-          "nuance_ru": "Вежливая, но прямая просьба или указание; оставляет мало возможностей для отказа.",
+          "nuance_en": "A polite but relatively direct request or instruction. It is less deferential than indirect request forms such as 〜ていただけますか.",
+          "nuance_ru": "Вежливая, но достаточно прямая просьба или инструкция. Она менее почтительна, чем косвенные формы просьбы, например 〜ていただけますか.",
           "sort_order": 1
         }
       ],
@@ -3155,7 +3155,7 @@
         {
           "example_key": "te-kudasai-example-1",
           "form_key": "te-kudasai-form-1",
-          "sense_key": null,
+          "sense_key": "te-kudasai-sense-1",
           "japanese": "ちょっと待ってね。",
           "furigana": "ちょっと待[ま]ってね。",
           "translation_en": "Wait a moment, okay?",
@@ -3170,7 +3170,7 @@
         {
           "example_key": "te-kudasai-example-2",
           "form_key": "te-kudasai-form-2",
-          "sense_key": null,
+          "sense_key": "te-kudasai-sense-1",
           "japanese": "少し待ってください。",
           "furigana": "少[すこ]し待[ま]ってください。",
           "translation_en": "Please wait a moment.",
@@ -3185,7 +3185,7 @@
         {
           "example_key": "te-kudasai-example-3",
           "form_key": "te-kudasai-form-1",
-          "sense_key": null,
+          "sense_key": "te-kudasai-sense-1",
           "japanese": "これ、ちょっと見て。",
           "furigana": "これ、ちょっと見[み]て。",
           "translation_en": "Take a look at this.",
@@ -3200,7 +3200,7 @@
         {
           "example_key": "te-kudasai-example-4",
           "form_key": "te-kudasai-form-2",
-          "sense_key": null,
+          "sense_key": "te-kudasai-sense-1",
           "japanese": "ここに名前を書いてください。",
           "furigana": "ここに名前[なまえ]を書[か]いてください。",
           "translation_en": "Please write your name here.",
@@ -3330,7 +3330,7 @@
         {
           "example_key": "te-moraemasu-ka-example-1",
           "form_key": "te-moraemasu-ka-form-1",
-          "sense_key": null,
+          "sense_key": "te-moraemasu-ka-sense-1",
           "japanese": "もう一度説明してもらえる？",
           "furigana": "もう一度[いちど]説明[せつめい]してもらえる？",
           "translation_en": "Can you explain it one more time?",
@@ -3345,7 +3345,7 @@
         {
           "example_key": "te-moraemasu-ka-example-2",
           "form_key": "te-moraemasu-ka-form-2",
-          "sense_key": null,
+          "sense_key": "te-moraemasu-ka-sense-1",
           "japanese": "もう一度説明してもらえますか。",
           "furigana": "もう一度[いちど]説明[せつめい]してもらえますか。",
           "translation_en": "Could you explain it one more time?",
@@ -3360,7 +3360,7 @@
         {
           "example_key": "te-moraemasu-ka-example-3",
           "form_key": "te-moraemasu-ka-form-2",
-          "sense_key": null,
+          "sense_key": "te-moraemasu-ka-sense-1",
           "japanese": "この書類にサインしてもらえませんか。",
           "furigana": "この書類[しょるい]にサインしてもらえませんか。",
           "translation_en": "Would you mind signing this document?",
@@ -3490,7 +3490,7 @@
         {
           "example_key": "te-kureru-example-1",
           "form_key": "te-kureru-form-1",
-          "sense_key": null,
+          "sense_key": "te-kureru-sense-1",
           "japanese": "駅まで送ってくれる？",
           "furigana": "駅[えき]まで送[おく]ってくれる？",
           "translation_en": "Could you take me to the station?",
@@ -3505,7 +3505,7 @@
         {
           "example_key": "te-kureru-example-2",
           "form_key": "te-kureru-form-2",
-          "sense_key": null,
+          "sense_key": "te-kureru-sense-1",
           "japanese": "友達が荷物を運んでくれました。",
           "furigana": "友達[ともだち]が荷物[にもつ]を運[はこ]んでくれました。",
           "translation_en": "My friend carried the luggage for me.",
@@ -3520,7 +3520,7 @@
         {
           "example_key": "te-kureru-example-3",
           "form_key": "te-kureru-form-1",
-          "sense_key": null,
+          "sense_key": "te-kureru-sense-1",
           "japanese": "友達が駅まで迎えに来てくれた。",
           "furigana": "友達[ともだち]が駅[えき]まで迎[むか]えに来[き]てくれた。",
           "translation_en": "A friend came to pick me up at the station.",
@@ -3638,8 +3638,8 @@
           "structure": "〜ませんか",
           "attaches_to_en": "Verb stem used before ます (the ます-stem)",
           "attaches_to_ru": "Основа глагола перед ます (ます-основа)",
-          "rule_en": "ます-stem + ませんか: 食べる → 食べませんか.",
-          "rule_ru": "ます-основа + ませんか: 食べる → 食べませんか.",
+          "rule_en": "ます-stem (the ます-form without ます) + ませんか: 食べ + ませんか, 行き + ませんか. This is a polite invitation.",
+          "rule_ru": "ます-основа (ます-форма без ます) + ませんか: 食べ + ませんか, 行き + ませんか. Это вежливая форма приглашения.",
           "note_en": null,
           "note_ru": null,
           "sort_order": 2
@@ -3649,7 +3649,7 @@
         {
           "example_key": "masen-ka-example-1",
           "form_key": "masen-ka-form-1",
-          "sense_key": null,
+          "sense_key": "masen-ka-sense-1",
           "japanese": "今度、一緒に映画を見ない？",
           "furigana": "今度[こんど]、一緒[いっしょ]に映画[えいが]を見[み]ない？",
           "translation_en": "Want to watch a movie together sometime?",
@@ -3664,7 +3664,7 @@
         {
           "example_key": "masen-ka-example-2",
           "form_key": "masen-ka-form-2",
-          "sense_key": null,
+          "sense_key": "masen-ka-sense-1",
           "japanese": "一緒に昼ご飯を食べませんか。",
           "furigana": "一緒[いっしょ]に昼[ひる]ご飯[はん]を食[た]べませんか。",
           "translation_en": "Would you like to have lunch together?",
@@ -3679,7 +3679,7 @@
         {
           "example_key": "masen-ka-example-3",
           "form_key": "masen-ka-form-1",
-          "sense_key": null,
+          "sense_key": "masen-ka-sense-1",
           "japanese": "明日、一緒に帰らない？",
           "furigana": "明日[あした]、一緒[いっしょ]に帰[かえ]らない？",
           "translation_en": "Want to go home together tomorrow?",
@@ -3694,7 +3694,7 @@
         {
           "example_key": "masen-ka-example-4",
           "form_key": "masen-ka-form-2",
-          "sense_key": null,
+          "sense_key": "masen-ka-sense-1",
           "japanese": "今度の日曜日、一緒に買い物に行きませんか。",
           "furigana": "今度[こんど]の日曜日[にちようび]、一緒[いっしょ]に買[か]い物[もの]に行[い]きませんか。",
           "translation_en": "Would you like to go shopping together this Sunday?",
@@ -3813,8 +3813,8 @@
           "structure": "〜ましょう",
           "attaches_to_en": "Verb stem used before ます (the ます-stem)",
           "attaches_to_ru": "Основа глагола перед ます (ます-основа)",
-          "rule_en": "ます-stem + ましょう: 始める → 始めましょう.",
-          "rule_ru": "ます-основа + ましょう: 始める → 始めましょう.",
+          "rule_en": "ます-stem (the ます-form without ます) + ましょう: 始め + ましょう, 行き + ましょう.",
+          "rule_ru": "ます-основа (ます-форма без ます) + ましょう: 始め + ましょう, 行き + ましょう.",
           "note_en": null,
           "note_ru": null,
           "sort_order": 2
@@ -3825,8 +3825,8 @@
           "structure": "〜ましょうか",
           "attaches_to_en": "Verb stem used before ます (the ます-stem)",
           "attaches_to_ru": "Основа глагола перед ます (ます-основа)",
-          "rule_en": "ます-stem + ましょうか: “Shall we…?” or “Shall I…?” (an offer): 持ちましょうか.",
-          "rule_ru": "ます-основа + ましょうか: «Давайте…?» или «Может, я…?» (предложение помощи): 持ちましょうか.",
+          "rule_en": "ます-stem + ましょうか: 持ち + ましょうか. Depending on context, it can mean “Shall we…?” or “Shall I…?” (an offer).",
+          "rule_ru": "ます-основа + ましょうか: 持ち + ましょうか. В зависимости от контекста означает «Давайте…?» или «Может, я…?» (предложение помощи).",
           "note_en": null,
           "note_ru": null,
           "sort_order": 3
@@ -3836,7 +3836,7 @@
         {
           "example_key": "mashou-you-example-1",
           "form_key": "mashou-you-form-1",
-          "sense_key": null,
+          "sense_key": "mashou-you-sense-1",
           "japanese": "そろそろ帰ろう。",
           "furigana": "そろそろ帰[かえ]ろう。",
           "translation_en": "Let's head home soon.",
@@ -3851,7 +3851,7 @@
         {
           "example_key": "mashou-you-example-2",
           "form_key": "mashou-you-form-2",
-          "sense_key": null,
+          "sense_key": "mashou-you-sense-1",
           "japanese": "そろそろ始めましょう。",
           "furigana": "そろそろ始[はじ]めましょう。",
           "translation_en": "Let's get started soon.",
@@ -3866,7 +3866,7 @@
         {
           "example_key": "mashou-you-example-3",
           "form_key": "mashou-you-form-1",
-          "sense_key": null,
+          "sense_key": "mashou-you-sense-1",
           "japanese": "一緒に行こう！",
           "furigana": "一緒[いっしょ]に行[い]こう！",
           "translation_en": "Let’s go together!",
@@ -3881,7 +3881,7 @@
         {
           "example_key": "mashou-you-example-4",
           "form_key": "mashou-you-form-1",
-          "sense_key": null,
+          "sense_key": "mashou-you-sense-1",
           "japanese": "今日は早く寝よう。",
           "furigana": "今日[きょう]は早[はや]く寝[ね]よう。",
           "translation_en": "I’ll go to bed early today.",
@@ -3896,7 +3896,7 @@
         {
           "example_key": "mashou-you-example-5",
           "form_key": "mashou-you-form-3",
-          "sense_key": null,
+          "sense_key": "mashou-you-sense-1",
           "japanese": "荷物を持ちましょうか。",
           "furigana": "荷物[にもつ]を持[も]ちましょうか。",
           "translation_en": "Shall I carry your luggage?",
@@ -4026,7 +4026,7 @@
         {
           "example_key": "tsumori-example-1",
           "form_key": "tsumori-form-1",
-          "sense_key": null,
+          "sense_key": "tsumori-sense-1",
           "japanese": "週末は家でゆっくりするつもりだ。",
           "furigana": "週末[しゅうまつ]は家[いえ]でゆっくりするつもりだ。",
           "translation_en": "I intend to take it easy at home this weekend.",
@@ -4041,7 +4041,7 @@
         {
           "example_key": "tsumori-example-2",
           "form_key": "tsumori-form-2",
-          "sense_key": null,
+          "sense_key": "tsumori-sense-1",
           "japanese": "来年、日本語の試験を受けるつもりです。",
           "furigana": "来年[らいねん]、日本語[にほんご]の試験[しけん]を受[う]けるつもりです。",
           "translation_en": "I intend to take a Japanese exam next year.",
@@ -4056,7 +4056,7 @@
         {
           "example_key": "tsumori-example-3",
           "form_key": "tsumori-form-1",
-          "sense_key": null,
+          "sense_key": "tsumori-sense-1",
           "japanese": "もうお酒は飲まないつもりだ。",
           "furigana": "もうお酒[さけ]は飲[の]まないつもりだ。",
           "translation_en": "I don’t intend to drink alcohol any more.",
@@ -4071,7 +4071,7 @@
         {
           "example_key": "tsumori-example-4",
           "form_key": "tsumori-form-2",
-          "sense_key": null,
+          "sense_key": "tsumori-sense-1",
           "japanese": "本当は行くつもりでしたが、仕事で行けませんでした。",
           "furigana": "本当[ほんとう]は行[い]くつもりでしたが、仕事[しごと]で行[い]けませんでした。",
           "translation_en": "I had actually intended to go, but I couldn’t because of work.",
@@ -4142,8 +4142,8 @@
       "romaji": "yotei da",
       "meaning_en": "be scheduled/planned to",
       "meaning_ru": "быть запланированным; планироваться",
-      "explanation_en": "Describes a scheduled or arranged event. It commonly follows the dictionary form of a verb; nouns connect with の: 出張の予定だ. The negative is 予定はない / 予定ではない, and the past is 予定だった.",
-      "explanation_ru": "Описывает запланированное или согласованное событие. С глаголом обычно используется словарная форма; с существительным — の: 出張の予定だ. Отрицание: 予定はない / 予定ではない, прошедшее время: 予定だった.",
+      "explanation_en": "Describes a scheduled or arranged event. It commonly follows the dictionary form of a verb; nouns connect with の: 出張の予定だ. To say that an action is not planned, use the negative plain form before 予定だ / 予定です: 行かない予定です. 予定はない / 予定はありません means “there are no plans,” which is a different statement. The past is 予定だった.",
+      "explanation_ru": "Описывает запланированное или согласованное событие. С глаголом обычно используется словарная форма; с существительным — の: 出張の予定だ. Чтобы сказать, что действие не запланировано, перед 予定だ / 予定です используется отрицательная простая форма: 行かない予定です. 予定はない / 予定はありません означает «планов нет» — это другое высказывание. Прошедшая форма: 予定だった.",
       "notes_en": "Unlike つもり, 予定 more often refers to an arranged schedule or an objective plan, and it can describe events that are not the speaker’s own intention (for example, a meeting starting at three).",
       "notes_ru": "В отличие от つもり, 予定 чаще обозначает согласованный график или объективный план и может описывать события, не зависящие от намерения говорящего (например, начало собрания в три часа).",
       "jlpt_level": "N4",
@@ -4189,8 +4189,8 @@
           "structure": "〜予定です",
           "attaches_to_en": "Verb in the dictionary form; noun + の",
           "attaches_to_ru": "Глагол в словарной форме; существительное + の",
-          "rule_en": "Dictionary form + 予定です; noun + の予定です. Negative: 予定はありません.",
-          "rule_ru": "Словарная форма + 予定です; существительное + の予定です. Отрицание: 予定はありません.",
+          "rule_en": "Dictionary form + 予定です; noun + の予定です. To say an action is not planned, use the ない-form + 予定です: 行かない予定です. 予定はありません means “there are no plans.”",
+          "rule_ru": "Словарная форма + 予定です; существительное + の予定です. Чтобы сказать, что действие не запланировано, используется ない-форма + 予定です: 行かない予定です. 予定はありません означает «планов нет».",
           "note_en": null,
           "note_ru": null,
           "sort_order": 2
@@ -4200,7 +4200,7 @@
         {
           "example_key": "yotei-da-example-1",
           "form_key": "yotei-da-form-1",
-          "sense_key": null,
+          "sense_key": "yotei-da-sense-1",
           "japanese": "来週、友達に会う予定だ。",
           "furigana": "来週[らいしゅう]、友達[ともだち]に会[あ]う予定[よてい]だ。",
           "translation_en": "I am planning to meet a friend next week.",
@@ -4215,7 +4215,7 @@
         {
           "example_key": "yotei-da-example-2",
           "form_key": "yotei-da-form-2",
-          "sense_key": null,
+          "sense_key": "yotei-da-sense-1",
           "japanese": "会議は午後三時に始まる予定です。",
           "furigana": "会議[かいぎ]は午後[ごご]三時[さんじ]に始[はじ]まる予定[よてい]です。",
           "translation_en": "The meeting is scheduled to start at 3 p.m.",
@@ -4230,7 +4230,7 @@
         {
           "example_key": "yotei-da-example-3",
           "form_key": "yotei-da-form-2",
-          "sense_key": null,
+          "sense_key": "yotei-da-sense-1",
           "japanese": "週末は出張の予定です。",
           "furigana": "週末[しゅうまつ]は出張[しゅっちょう]の予定[よてい]です。",
           "translation_en": "I have a business trip planned for the weekend.",
@@ -4245,17 +4245,32 @@
         {
           "example_key": "yotei-da-example-4",
           "form_key": "yotei-da-form-2",
-          "sense_key": null,
+          "sense_key": "yotei-da-sense-1",
+          "japanese": "来週は旅行に行かない予定です。",
+          "furigana": "来週[らいしゅう]は旅行[りょこう]に行[い]かない予定[よてい]です。",
+          "translation_en": "I am not planning to travel next week.",
+          "translation_ru": "На следующей неделе я не планирую путешествовать.",
+          "formality": "polite",
+          "context_note_en": "A negative plan: ない-form + 予定です.",
+          "context_note_ru": "Отрицательный план: ない-форма + 予定です.",
+          "content_tier": "free",
+          "editorial_review_status": "ai_drafted",
+          "sort_order": 4
+        },
+        {
+          "example_key": "yotei-da-example-5",
+          "form_key": "yotei-da-form-2",
+          "sense_key": "yotei-da-sense-1",
           "japanese": "今のところ、予定はありません。",
           "furigana": "今[いま]のところ、予定[よてい]はありません。",
           "translation_en": "I have no plans for now.",
           "translation_ru": "Пока у меня ничего не запланировано.",
           "formality": "polite",
-          "context_note_en": "The negative: 予定はありません.",
-          "context_note_ru": "Отрицание: 予定はありません.",
+          "context_note_en": "予定はありません means “there are no plans”, which is different from ない予定です.",
+          "context_note_ru": "予定はありません означает «планов нет», это не то же самое, что ない予定です.",
           "content_tier": "free",
           "editorial_review_status": "ai_drafted",
-          "sort_order": 4
+          "sort_order": 5
         }
       ],
       "quizzes": [
@@ -4374,7 +4389,7 @@
         {
           "example_key": "koto-ni-suru-example-1",
           "form_key": "koto-ni-suru-form-1",
-          "sense_key": null,
+          "sense_key": "koto-ni-suru-sense-1",
           "japanese": "今日はタクシーで帰ることにした。",
           "furigana": "今日[きょう]はタクシーで帰[かえ]ることにした。",
           "translation_en": "I decided to go home by taxi today.",
@@ -4389,11 +4404,11 @@
         {
           "example_key": "koto-ni-suru-example-2",
           "form_key": "koto-ni-suru-form-2",
-          "sense_key": null,
+          "sense_key": "koto-ni-suru-sense-1",
           "japanese": "毎日、少しずつ復習することにします。",
           "furigana": "毎日[まいにち]、少[すこ]しずつ復習[ふくしゅう]することにします。",
           "translation_en": "I’ve decided to review a little every day.",
-          "translation_ru": "Решено: буду повторять понемногу каждый день.",
+          "translation_ru": "Я решил каждый день понемногу повторять материал.",
           "formality": "polite",
           "context_note_en": "A resolution adopted as a rule.",
           "context_note_ru": "Решение, принятое как правило.",
@@ -4404,7 +4419,7 @@
         {
           "example_key": "koto-ni-suru-example-3",
           "form_key": "koto-ni-suru-form-1",
-          "sense_key": null,
+          "sense_key": "koto-ni-suru-sense-1",
           "japanese": "もう夜はコーヒーを飲まないことにした。",
           "furigana": "もう夜[よる]はコーヒーを飲[の]まないことにした。",
           "translation_en": "I decided not to drink coffee at night any more.",
@@ -4419,7 +4434,7 @@
         {
           "example_key": "koto-ni-suru-example-4",
           "form_key": "koto-ni-suru-form-1",
-          "sense_key": null,
+          "sense_key": "koto-ni-suru-sense-1",
           "japanese": "毎朝ジョギングすることにしている。",
           "furigana": "毎朝[まいあさ]ジョギングすることにしている。",
           "translation_en": "I make a point of jogging every morning.",
@@ -4549,7 +4564,7 @@
         {
           "example_key": "koto-ni-naru-example-1",
           "form_key": "koto-ni-naru-form-1",
-          "sense_key": null,
+          "sense_key": "koto-ni-naru-sense-1",
           "japanese": "来月から東京で働くことになった。",
           "furigana": "来月[らいげつ]から東京[とうきょう]で働[はたら]くことになった。",
           "translation_en": "It has been decided that I will work in Tokyo from next month.",
@@ -4564,7 +4579,7 @@
         {
           "example_key": "koto-ni-naru-example-2",
           "form_key": "koto-ni-naru-form-2",
-          "sense_key": null,
+          "sense_key": "koto-ni-naru-sense-1",
           "japanese": "会議はオンラインで行うことになりました。",
           "furigana": "会議[かいぎ]はオンラインで行[おこな]うことになりました。",
           "translation_en": "It has been decided that the meeting will be held online.",
@@ -4579,7 +4594,7 @@
         {
           "example_key": "koto-ni-naru-example-3",
           "form_key": "koto-ni-naru-form-2",
-          "sense_key": null,
+          "sense_key": "koto-ni-naru-sense-1",
           "japanese": "ここでは靴を脱ぐことになっています。",
           "furigana": "ここでは靴[くつ]を脱[ぬ]ぐことになっています。",
           "translation_en": "Here, you are expected to take off your shoes.",
@@ -4650,10 +4665,10 @@
       "romaji": "hou ga ii",
       "meaning_en": "should; had better",
       "meaning_ru": "лучше сделать; стоит",
-      "explanation_en": "Gives advice. Positive advice usually uses the た-form + ほうがいい; negative advice uses the ない-form + ほうがいい. With a noun, Nのほうがいい compares two options (こちらのほうがいい, “this one is better”).",
-      "explanation_ru": "Даёт совет. Для положительного совета обычно используется た-форма + ほうがいい; для отрицательного — ない-форма + ほうがいい. С существительным Nのほうがいい сравнивает два варианта (こちらのほうがいい — «этот лучше»).",
-      "notes_en": "The た-form in affirmative advice does not indicate past tense. Advice with ほうがいい can sound strong, especially toward a superior; softer options are 〜たらどうですか or 〜といいですよ.",
-      "notes_ru": "た-форма в утвердительном совете не означает прошедшее время. Совет с ほうがいい может звучать сильно, особенно по отношению к старшему; мягче сказать 〜たらどうですか или 〜といいですよ.",
+      "explanation_en": "Gives advice or recommends what someone should or should not do. Positive advice usually uses the た-form + ほうがいい; negative advice uses the ない-form + ほうがいい.",
+      "explanation_ru": "Даёт совет или рекомендует, что следует или не следует делать. Для положительного совета обычно используется た-форма + ほうがいい; для отрицательного — ない-форма + ほうがいい.",
+      "notes_en": "The た-form in affirmative advice does not indicate past tense. 〜たほうがいい compares the recommended action with an alternative (often not doing it), so the advice can sound firm depending on context and the relationship between speakers. Softer options include 〜たらどうですか or 〜といいですよ. Distinguish this verb-based advice pattern from the noun comparison Nのほうがいい (“this one is better”), as in こちらのほうがいいです.",
+      "notes_ru": "た-форма в утвердительном совете не означает прошедшее время. 〜たほうがいい предполагает сравнение рекомендуемого действия с альтернативой (часто — с отказом от него), поэтому в зависимости от контекста и отношений между собеседниками совет может звучать категорично. Более мягкие варианты: 〜たらどうですか или 〜といいですよ. Отличайте эту глагольную модель совета от именного сравнения Nのほうがいい («этот вариант лучше»), например こちらのほうがいいです.",
       "jlpt_level": "N4",
       "category_slug": "obligation-advice",
       "formality": "neutral",
@@ -4673,8 +4688,8 @@
           "sense_key": "hou-ga-ii-sense-1",
           "meaning_en": "should; had better",
           "meaning_ru": "лучше сделать; стоит",
-          "nuance_en": "The speaker recommends one option as better than the other(s); it can sound firm if the listener is not close.",
-          "nuance_ru": "Говорящий рекомендует один вариант как более предпочтительный; если собеседник не близкий человек, совет может прозвучать категорично.",
+          "nuance_en": "The advice implies a comparison between the recommended action and an alternative (often not taking that action). Depending on context and the relationship between speakers, it can sound firm.",
+          "nuance_ru": "Совет подразумевает сравнение рекомендуемого действия с альтернативой (часто — с отказом от этого действия). В зависимости от ситуации и отношений между собеседниками он может звучать категорично.",
           "sort_order": 1
         }
       ],
@@ -4708,7 +4723,7 @@
         {
           "example_key": "hou-ga-ii-example-1",
           "form_key": "hou-ga-ii-form-1",
-          "sense_key": null,
+          "sense_key": "hou-ga-ii-sense-1",
           "japanese": "疲れているなら、今日は早く寝たほうがいい。",
           "furigana": "疲[つか]れているなら、今日[きょう]は早[はや]く寝[ね]たほうがいい。",
           "translation_en": "If you are tired, you should go to bed early today.",
@@ -4723,7 +4738,7 @@
         {
           "example_key": "hou-ga-ii-example-2",
           "form_key": "hou-ga-ii-form-2",
-          "sense_key": null,
+          "sense_key": "hou-ga-ii-sense-1",
           "japanese": "熱があるなら、病院に行ったほうがいいです。",
           "furigana": "熱[ねつ]があるなら、病院[びょういん]に行[い]ったほうがいいです。",
           "translation_en": "If you have a fever, you should go to the doctor.",
@@ -4738,9 +4753,9 @@
         {
           "example_key": "hou-ga-ii-example-3",
           "form_key": "hou-ga-ii-form-1",
-          "sense_key": null,
-          "japanese": "夜遅くコーヒーは飲まないほうがいい。",
-          "furigana": "夜[よる]遅[おそ]くコーヒーは飲[の]まないほうがいい。",
+          "sense_key": "hou-ga-ii-sense-1",
+          "japanese": "夜遅くはコーヒーを飲まないほうがいい。",
+          "furigana": "夜[よる]遅[おそ]くはコーヒーを飲[の]まないほうがいい。",
           "translation_en": "You’d better not drink coffee late at night.",
           "translation_ru": "Лучше не пить кофе поздно вечером.",
           "formality": "casual",
@@ -4753,14 +4768,14 @@
         {
           "example_key": "hou-ga-ii-example-4",
           "form_key": "hou-ga-ii-form-2",
-          "sense_key": null,
-          "japanese": "こちらのほうがいいです。",
-          "furigana": "こちらのほうがいいです。",
-          "translation_en": "This one is better.",
-          "translation_ru": "Этот вариант лучше.",
+          "sense_key": "hou-ga-ii-sense-1",
+          "japanese": "よく分からなければ、先生に聞いたほうがいいです。",
+          "furigana": "よく分[わ]からなければ、先生[せんせい]に聞[き]いたほうがいいです。",
+          "translation_en": "If you don’t quite understand, you should ask the teacher.",
+          "translation_ru": "Если вам что-то не до конца понятно, лучше спросить преподавателя.",
           "formality": "polite",
-          "context_note_en": "A noun + のほうがいい compares two options.",
-          "context_note_ru": "Существительное + のほうがいい сравнивает два варианта.",
+          "context_note_en": "A polite recommendation using た-form + ほうがいいです.",
+          "context_note_ru": "Вежливая рекомендация с た-формой + ほうがいいです.",
           "content_tier": "free",
           "editorial_review_status": "ai_drafted",
           "sort_order": 4
@@ -4824,8 +4839,8 @@
       "romaji": "sou da (appearance)",
       "meaning_en": "looks; seems about to",
       "meaning_ru": "выглядит (так); похоже, вот-вот…",
-      "explanation_en": "Describes how something looks or seems, based on what the speaker can see. Verbs use the ます-stem + そう; い-adjectives drop い; な-adjectives drop だ/な (the stem + そう). Irregular: いい → よさそう, ない → なさそう. With a verb it can also mean “looks about to” (泣きそう, “about to cry”).",
-      "explanation_ru": "Описывает, как что-то выглядит или кажется по тому, что говорящий видит. У глаголов — ます-основа + そう; у い-прилагательных убирается い; у な-прилагательных используется основа + そう. Особые формы: いい → よさそう, ない → なさそう. С глаголом может означать «вот-вот» (泣きそう — «вот-вот заплачет»).",
+      "explanation_en": "Describes how something looks or seems based on observable cues or the speaker’s immediate impression. Verbs use the ます-stem + そう; い-adjectives drop い; な-adjectives use the stem + そう. Irregular: いい → よさそう, ない → なさそう. With a verb it can also mean “looks about to” (泣きそう, “about to cry”).",
+      "explanation_ru": "Описывает, как что-либо выглядит или каким кажется на основании наблюдаемых признаков или непосредственного впечатления говорящего. У глаголов используется ます-основа + そう; у い-прилагательных убирается い; у な-прилагательных используется основа + そう. Особые формы: いい → よさそう, ない → なさそう. С глаголом конструкция также может означать «вот-вот» (泣きそう — «вот-вот заплачет»).",
       "notes_en": "This does not report what someone said; for hearsay use the plain form + そうだ (伝聞). Negative appearance: 〜そうにない / 〜そうもない for verbs (降りそうにない) and 〜くなさそう for adjectives (おいしくなさそう).",
       "notes_ru": "Это не передача чужих слов; для услышанной информации используется простая форма + そうだ (伝聞). Отрицательное впечатление: 〜そうにない / 〜そうもない у глаголов (降りそうにない) и 〜くなさそう у прилагательных (おいしくなさそう).",
       "jlpt_level": "N4",
@@ -4883,7 +4898,7 @@
         {
           "example_key": "souda-appearance-example-1",
           "form_key": "souda-appearance-form-1",
-          "sense_key": null,
+          "sense_key": "souda-appearance-sense-1",
           "japanese": "このケーキ、おいしそう。",
           "furigana": "このケーキ、おいしそう。",
           "translation_en": "This cake looks delicious.",
@@ -4898,7 +4913,7 @@
         {
           "example_key": "souda-appearance-example-2",
           "form_key": "souda-appearance-form-2",
-          "sense_key": null,
+          "sense_key": "souda-appearance-sense-1",
           "japanese": "雨が降りそうです。",
           "furigana": "雨[あめ]が降[ふ]りそうです。",
           "translation_en": "It looks like it is going to rain.",
@@ -4913,7 +4928,7 @@
         {
           "example_key": "souda-appearance-example-3",
           "form_key": "souda-appearance-form-1",
-          "sense_key": null,
+          "sense_key": "souda-appearance-sense-1",
           "japanese": "このかばん、丈夫そうだ。",
           "furigana": "このかばん、丈夫[じょうぶ]そうだ。",
           "translation_en": "This bag looks sturdy.",
@@ -4928,7 +4943,7 @@
         {
           "example_key": "souda-appearance-example-4",
           "form_key": "souda-appearance-form-1",
-          "sense_key": null,
+          "sense_key": "souda-appearance-sense-1",
           "japanese": "今日は雨が降りそうにない。",
           "furigana": "今日[きょう]は雨[あめ]が降[ふ]りそうにない。",
           "translation_en": "It doesn’t look like it will rain today.",
@@ -5058,7 +5073,7 @@
         {
           "example_key": "souda-hearsay-example-1",
           "form_key": "souda-hearsay-form-1",
-          "sense_key": null,
+          "sense_key": "souda-hearsay-sense-1",
           "japanese": "田中さんは今日は休むそうだ。",
           "furigana": "田中[たなか]さんは今日[きょう]は休[やす]むそうだ。",
           "translation_en": "I hear Tanaka is taking the day off today.",
@@ -5073,7 +5088,7 @@
         {
           "example_key": "souda-hearsay-example-2",
           "form_key": "souda-hearsay-form-2",
-          "sense_key": null,
+          "sense_key": "souda-hearsay-sense-1",
           "japanese": "この店はとても人気だそうです。",
           "furigana": "この店[みせ]はとても人気[にんき]だそうです。",
           "translation_en": "I hear this restaurant is very popular.",
@@ -5088,7 +5103,7 @@
         {
           "example_key": "souda-hearsay-example-3",
           "form_key": "souda-hearsay-form-2",
-          "sense_key": null,
+          "sense_key": "souda-hearsay-sense-1",
           "japanese": "天気予報によると、明日は雨が降るそうです。",
           "furigana": "天気予報[てんきよほう]によると、明日[あした]は雨[あめ]が降[ふ]るそうです。",
           "translation_en": "According to the weather forecast, it will rain tomorrow.",
@@ -5103,7 +5118,7 @@
         {
           "example_key": "souda-hearsay-example-4",
           "form_key": "souda-hearsay-form-1",
-          "sense_key": null,
+          "sense_key": "souda-hearsay-sense-1",
           "japanese": "彼は昨日の会議に出なかったそうだ。",
           "furigana": "彼[かれ]は昨日[きのう]の会議[かいぎ]に出[で]なかったそうだ。",
           "translation_en": "I hear he didn’t attend yesterday’s meeting.",
@@ -5210,8 +5225,8 @@
           "structure": "〜みたいだ",
           "attaches_to_en": "Plain-form clause; noun / stem of a な-adjective",
           "attaches_to_ru": "Предложение в простой форме; существительное / основа な-прилагательного",
-          "rule_en": "Plain-form clause + みたいだ: 寝ているみたいだ. Noun / な-adjective stem + みたいだ (no だ before it): 雨みたいだ, 元気みたいだ.",
-          "rule_ru": "Предложение в простой форме + みたいだ: 寝ているみたいだ. Существительное / основа な-прилагательного + みたいだ (без だ перед ним): 雨みたいだ, 元気みたいだ.",
+          "rule_en": "Plain-form clause + みたいだ: 寝ているみたいだ. Noun / な-adjective stem + みたいだ (without だ before it): 雨みたいだ, 元気みたいだ. Before a noun use みたいな; before a verb use みたいに: 夢みたいな話, 子どもみたいに笑う.",
+          "rule_ru": "Предложение в простой форме + みたいだ: 寝ているみたいだ. После существительного / основы な-прилагательного используется みたいだ (без だ перед ним): 雨みたいだ, 元気みたいだ. Перед существительным используется みたいな, перед глаголом — みたいに: 夢みたいな話, 子どもみたいに笑う.",
           "note_en": null,
           "note_ru": null,
           "sort_order": 1
@@ -5233,7 +5248,7 @@
         {
           "example_key": "mitai-da-example-1",
           "form_key": "mitai-da-form-1",
-          "sense_key": null,
+          "sense_key": "mitai-da-sense-1",
           "japanese": "外は雨みたい。",
           "furigana": "外[そと]は雨[あめ]みたい。",
           "translation_en": "It looks like it is raining outside.",
@@ -5248,7 +5263,7 @@
         {
           "example_key": "mitai-da-example-2",
           "form_key": "mitai-da-form-2",
-          "sense_key": null,
+          "sense_key": "mitai-da-sense-1",
           "japanese": "彼はもう帰ったみたいです。",
           "furigana": "彼[かれ]はもう帰[かえ]ったみたいです。",
           "translation_en": "It seems he has already gone home.",
@@ -5263,7 +5278,7 @@
         {
           "example_key": "mitai-da-example-3",
           "form_key": "mitai-da-form-1",
-          "sense_key": null,
+          "sense_key": "mitai-da-sense-1",
           "japanese": "彼は子どもみたいに笑う。",
           "furigana": "彼[かれ]は子[こ]どもみたいに笑[わら]う。",
           "translation_en": "He laughs like a child.",
@@ -5278,7 +5293,7 @@
         {
           "example_key": "mitai-da-example-4",
           "form_key": "mitai-da-form-1",
-          "sense_key": null,
+          "sense_key": "mitai-da-sense-1",
           "japanese": "夢みたいな話だね。",
           "furigana": "夢[ゆめ]みたいな話[はなし]だね。",
           "translation_en": "It’s like a dream, isn’t it?",
@@ -5420,7 +5435,7 @@
         {
           "example_key": "rashii-example-1",
           "form_key": "rashii-form-1",
-          "sense_key": null,
+          "sense_key": "rashii-sense-1",
           "japanese": "新しい駅前の店は人気らしい。",
           "furigana": "新[あたら]しい駅前[えきまえ]の店[みせ]は人気[にんき]らしい。",
           "translation_en": "Apparently, the new shop by the station is popular.",
@@ -5435,7 +5450,7 @@
         {
           "example_key": "rashii-example-2",
           "form_key": "rashii-form-3",
-          "sense_key": null,
+          "sense_key": "rashii-sense-1",
           "japanese": "今日は春らしい暖かい日ですね。",
           "furigana": "今日[きょう]は春[はる]らしい暖[あたた]かい日[ひ]ですね。",
           "translation_en": "It is a warm, spring-like day today, isn’t it?",
@@ -5450,7 +5465,7 @@
         {
           "example_key": "rashii-example-3",
           "form_key": "rashii-form-2",
-          "sense_key": null,
+          "sense_key": "rashii-sense-1",
           "japanese": "彼は来月結婚するらしいです。",
           "furigana": "彼[かれ]は来月[らいげつ]結婚[けっこん]するらしいです。",
           "translation_en": "Apparently he is getting married next month.",
@@ -5465,7 +5480,7 @@
         {
           "example_key": "rashii-example-4",
           "form_key": "rashii-form-3",
-          "sense_key": null,
+          "sense_key": "rashii-sense-1",
           "japanese": "それは君らしくないね。",
           "furigana": "それは君[きみ]らしくないね。",
           "translation_en": "That’s not like you.",
@@ -5595,7 +5610,7 @@
         {
           "example_key": "hazu-da-example-1",
           "form_key": "hazu-da-form-1",
-          "sense_key": null,
+          "sense_key": "hazu-da-sense-1",
           "japanese": "田中さんはもう家に着いたはずだ。",
           "furigana": "田中[たなか]さんはもう家[いえ]に着[つ]いたはずだ。",
           "translation_en": "Tanaka should have arrived home by now.",
@@ -5610,7 +5625,7 @@
         {
           "example_key": "hazu-da-example-2",
           "form_key": "hazu-da-form-2",
-          "sense_key": null,
+          "sense_key": "hazu-da-sense-1",
           "japanese": "荷物は今日届くはずです。",
           "furigana": "荷物[にもつ]は今日[きょう]届[とど]くはずです。",
           "translation_en": "The package is expected to arrive today.",
@@ -5625,7 +5640,7 @@
         {
           "example_key": "hazu-da-example-3",
           "form_key": "hazu-da-form-1",
-          "sense_key": null,
+          "sense_key": "hazu-da-sense-1",
           "japanese": "彼がそんなことを言うはずがない。",
           "furigana": "彼[かれ]がそんなことを言[い]うはずがない。",
           "translation_en": "There is no way he would say such a thing.",
@@ -5640,7 +5655,7 @@
         {
           "example_key": "hazu-da-example-4",
           "form_key": "hazu-da-form-2",
-          "sense_key": null,
+          "sense_key": "hazu-da-sense-1",
           "japanese": "昨日届くはずでしたが、まだ来ていません。",
           "furigana": "昨日[きのう]届[とど]くはずでしたが、まだ来[き]ていません。",
           "translation_en": "It was supposed to arrive yesterday, but it hasn’t come yet.",
@@ -5713,8 +5728,8 @@
       "meaning_ru": "вероятно; наверное",
       "explanation_en": "Expresses a supposition or forecast. でしょう is the polite form; だろう is the plain form, more direct and typical of casual speech and writing. With rising intonation, でしょう？ seeks agreement (“…, right?”). They follow plain forms: 降るでしょう, 高いだろう, 学生でしょう.",
       "explanation_ru": "Выражает предположение или прогноз. でしょう — вежливая форма; だろう — простая форма, более прямая, характерная для неформальной речи и письма. С повышающейся интонацией でしょう？ ищет согласия («…, правда?»). Присоединяются к простым формам: 降るでしょう, 高いだろう, 学生でしょう.",
-      "notes_en": "Do not confuse it with に違いない: でしょう is generally less categorical. It is not natural for the speaker’s own intentions (use つもり instead), and だろう can sound blunt or masculine in speech.",
-      "notes_ru": "Не путайте с に違いない: でしょう обычно менее категорично. Не подходит для собственных намерений говорящего (для них используется つもり), а だろう в речи может звучать резковато или по-мужски.",
+      "notes_en": "Do not confuse it with に違いない: でしょう is generally less categorical. It is not the usual way to express the speaker’s own intention (use つもり instead). だろう is more direct than でしょう; in casual speech it is often perceived as blunt or masculine, although this tendency is weakening.",
+      "notes_ru": "Не путайте с に違いない: でしょう обычно менее категорично. Это не обычный способ выразить собственное намерение говорящего (для этого используется つもり). だろう звучит прямее, чем でしょう; в разговорной речи его часто воспринимают как резкую или «мужскую» форму, хотя эта тенденция ослабевает.",
       "jlpt_level": "N5",
       "category_slug": "appearance-hearsay",
       "formality": "neutral",
@@ -5758,8 +5773,8 @@
           "structure": "〜でしょう",
           "attaches_to_en": "Plain-form verb / い-adjective; noun / な-adjective",
           "attaches_to_ru": "Глагол / い-прилагательное в простой форме; существительное / な-прилагательное",
-          "rule_en": "Plain form + でしょう: 降るでしょう, 高いでしょう. Noun / な-adjective + でしょう, without だ: 学生でしょう, 静かでしょう.",
-          "rule_ru": "Простая форма + でしょう: 降るでしょう, 高いでしょう. Существительное / な-прилагательное + でしょう, без だ: 学生でしょう, 静かでしょう.",
+          "rule_en": "Verb / い-adjective in the plain form + でしょう: 降るでしょう, 高いでしょう. In the affirmative non-past, a noun / な-adjective connects without だ: 学生でしょう, 静かでしょう. Past forms keep だった: 学生だったでしょう, 静かだったでしょう.",
+          "rule_ru": "Глагол / い-прилагательное в простой форме + でしょう: 降るでしょう, 高いでしょう. Существительное / な-прилагательное в утвердительном настоящем присоединяется без だ: 学生でしょう, 静かでしょう. В прошедшем времени сохраняется だった: 学生だったでしょう, 静かだったでしょう.",
           "note_en": null,
           "note_ru": null,
           "sort_order": 2
@@ -5769,7 +5784,7 @@
         {
           "example_key": "deshou-darou-example-1",
           "form_key": "deshou-darou-form-1",
-          "sense_key": null,
+          "sense_key": "deshou-darou-sense-1",
           "japanese": "明日はもっと暖かくなるだろう。",
           "furigana": "明日[あした]はもっと暖[あたた]かくなるだろう。",
           "translation_en": "It will probably get warmer tomorrow.",
@@ -5784,7 +5799,7 @@
         {
           "example_key": "deshou-darou-example-2",
           "form_key": "deshou-darou-form-2",
-          "sense_key": null,
+          "sense_key": "deshou-darou-sense-1",
           "japanese": "週末は晴れるでしょう。",
           "furigana": "週末[しゅうまつ]は晴[は]れるでしょう。",
           "translation_en": "It will probably be sunny this weekend.",
@@ -5799,7 +5814,7 @@
         {
           "example_key": "deshou-darou-example-3",
           "form_key": "deshou-darou-form-2",
-          "sense_key": null,
+          "sense_key": "deshou-darou-sense-1",
           "japanese": "あの人は学生でしょう。",
           "furigana": "あの人[ひと]は学生[がくせい]でしょう。",
           "translation_en": "That person is probably a student.",
@@ -5814,7 +5829,7 @@
         {
           "example_key": "deshou-darou-example-4",
           "form_key": "deshou-darou-form-2",
-          "sense_key": null,
+          "sense_key": "deshou-darou-sense-1",
           "japanese": "この映画、おもしろいでしょう？",
           "furigana": "この映画[えいが]、おもしろいでしょう？",
           "translation_en": "This movie is interesting, isn’t it?",
@@ -5887,8 +5902,8 @@
       "meaning_ru": "до; прежде чем",
       "explanation_en": "Marks an action or time that comes before another. Use the dictionary form of a verb before 前に; nouns connect with の.",
       "explanation_ru": "Обозначает действие или момент, предшествующий другому. Перед 前に глагол ставится в словарной форме; существительное соединяется через の.",
-      "notes_en": "Do not use the past form of a verb before 前に: say 食べる前に, not 食べた前に. With a time quantity there is no の: 三日前に (“three days ago”).",
-      "notes_ru": "Перед 前に не используется прошедшая форма глагола: 食べる前に, а не 食べた前に. С количеством времени の не нужен: 三日前に («три дня назад»).",
+      "notes_en": "Do not use the past form of a verb before 前に: say 食べる前に, not 食べた前に. 三日前に (“three days ago”) is a different use: the time is counted back from the present, not from another event.",
+      "notes_ru": "Перед 前に не используется прошедшая форма глагола: 食べる前に, а не 食べた前に. 三日前に («три дня назад») — другое употребление: время отсчитывается назад от настоящего момента, а не от другого события.",
       "jlpt_level": "N5",
       "category_slug": "time-sequence",
       "formality": "neutral",
@@ -5909,8 +5924,8 @@
           "sense_key": "mae-ni-sense-1",
           "meaning_en": "before doing; before",
           "meaning_ru": "до; прежде чем",
-          "nuance_en": "The action in the 前に clause happens later than the main action’s reference point; the verb before 前に stays in the dictionary form even when the whole sentence is in the past.",
-          "nuance_ru": "Действие в части с 前に происходит позже того момента, на который указывает главное предложение; глагол перед 前に остаётся в словарной форме, даже если всё предложение в прошедшем времени.",
+          "nuance_en": "The action in the 前に clause happens after the action in the main clause (寝る前に歯を磨く: the teeth are brushed first). The verb before 前に stays in the dictionary form even when the whole sentence is in the past.",
+          "nuance_ru": "Действие в части с 前に происходит позже действия главной части (寝る前に歯を磨く: сначала чистят зубы). Глагол перед 前に остаётся в словарной форме, даже если всё предложение стоит в прошедшем времени.",
           "sort_order": 1
         }
       ],
@@ -5921,8 +5936,8 @@
           "structure": "〜前に",
           "attaches_to_en": "Verb in the dictionary form; noun + の",
           "attaches_to_ru": "Глагол в словарной форме; существительное + の",
-          "rule_en": "Dictionary form + 前に: 寝る前に. Noun + の前に: 食事の前に. Time quantity + 前に: 三日前に.",
-          "rule_ru": "Словарная форма + 前に: 寝る前に. Существительное + の前に: 食事の前に. Количество времени + 前に: 三日前に.",
+          "rule_en": "Dictionary form + 前に: 寝る前に. Noun + の前に: 食事の前に. A time interval + の + event + 前に: 出発の三十分前に. A duration + 前に (no の) means “… ago”: 三日前に.",
+          "rule_ru": "Словарная форма + 前に: 寝る前に. Существительное + の前に: 食事の前に. Временной интервал + の + событие + 前に: 出発の三十分前に. Промежуток времени + 前に (без の) означает «… назад»: 三日前に.",
           "note_en": null,
           "note_ru": null,
           "sort_order": 1
@@ -5932,7 +5947,7 @@
         {
           "example_key": "mae-ni-example-1",
           "form_key": "mae-ni-form-1",
-          "sense_key": null,
+          "sense_key": "mae-ni-sense-1",
           "japanese": "寝る前に歯を磨く。",
           "furigana": "寝[ね]る前[まえ]に歯[は]を磨[みが]く。",
           "translation_en": "I brush my teeth before going to bed.",
@@ -5947,7 +5962,7 @@
         {
           "example_key": "mae-ni-example-2",
           "form_key": "mae-ni-form-1",
-          "sense_key": null,
+          "sense_key": "mae-ni-sense-1",
           "japanese": "出かける前に、窓を閉めます。",
           "furigana": "出[で]かける前[まえ]に、窓[まど]を閉[し]めます。",
           "translation_en": "I close the windows before going out.",
@@ -5962,7 +5977,7 @@
         {
           "example_key": "mae-ni-example-3",
           "form_key": "mae-ni-form-1",
-          "sense_key": null,
+          "sense_key": "mae-ni-sense-1",
           "japanese": "食事の前に手を洗います。",
           "furigana": "食事[しょくじ]の前[まえ]に手[て]を洗[あら]います。",
           "translation_en": "I wash my hands before meals.",
@@ -5977,17 +5992,32 @@
         {
           "example_key": "mae-ni-example-4",
           "form_key": "mae-ni-form-1",
-          "sense_key": null,
+          "sense_key": "mae-ni-sense-1",
+          "japanese": "出発の三十分前に駅に着きました。",
+          "furigana": "出発[しゅっぱつ]の三十分[さんじゅっぷん]前[まえ]に駅[えき]に着[つ]きました。",
+          "translation_en": "I arrived at the station 30 minutes before departure.",
+          "translation_ru": "Я приехал на станцию за 30 минут до отправления.",
+          "formality": "polite",
+          "context_note_en": "A time interval before a scheduled event: 出発の三十分前.",
+          "context_note_ru": "Временной интервал до запланированного события: 出発の三十分前.",
+          "content_tier": "free",
+          "editorial_review_status": "ai_drafted",
+          "sort_order": 4
+        },
+        {
+          "example_key": "mae-ni-example-5",
+          "form_key": "mae-ni-form-1",
+          "sense_key": "mae-ni-sense-1",
           "japanese": "三日前に、彼に会いました。",
           "furigana": "三日前[みっかまえ]に、彼[かれ]に会[あ]いました。",
           "translation_en": "I met him three days ago.",
           "translation_ru": "Я встретился с ним три дня назад.",
           "formality": "polite",
-          "context_note_en": "A time quantity + 前に has no の.",
-          "context_note_ru": "Количество времени + 前に без の.",
+          "context_note_en": "A duration + 前に (no の) means “ago”.",
+          "context_note_ru": "Промежуток времени + 前に (без の) означает «назад».",
           "content_tier": "free",
           "editorial_review_status": "ai_drafted",
-          "sort_order": 4
+          "sort_order": 5
         }
       ],
       "quizzes": [
@@ -6095,7 +6125,7 @@
         {
           "example_key": "ato-de-example-1",
           "form_key": "ato-de-form-1",
-          "sense_key": null,
+          "sense_key": "ato-de-sense-1",
           "japanese": "仕事が終わった後で電話する。",
           "furigana": "仕事[しごと]が終[お]わった後[あと]で電話[でんわ]する。",
           "translation_en": "I will call after work is finished.",
@@ -6110,7 +6140,7 @@
         {
           "example_key": "ato-de-example-2",
           "form_key": "ato-de-form-1",
-          "sense_key": null,
+          "sense_key": "ato-de-sense-1",
           "japanese": "食事の後で散歩します。",
           "furigana": "食事[しょくじ]の後[あと]で散歩[さんぽ]します。",
           "translation_en": "I take a walk after the meal.",
@@ -6125,14 +6155,14 @@
         {
           "example_key": "ato-de-example-3",
           "form_key": "ato-de-form-1",
-          "sense_key": null,
-          "japanese": "三日後に、また来ます。",
-          "furigana": "三日後[みっかご]に、また来[き]ます。",
-          "translation_en": "I’ll come again in three days.",
-          "translation_ru": "Приду снова через три дня.",
+          "sense_key": "ato-de-sense-1",
+          "japanese": "映画を見た後で、友達と食事をしました。",
+          "furigana": "映画[えいが]を見[み]た後[あと]で、友達[ともだち]と食事[しょくじ]をしました。",
+          "translation_en": "After watching the film, I had a meal with a friend.",
+          "translation_ru": "После просмотра фильма мы с другом поели.",
           "formality": "polite",
-          "context_note_en": "A time quantity + 後に.",
-          "context_note_ru": "Количество времени + 後に.",
+          "context_note_en": "The た-form marks the completion of the first action before the next one.",
+          "context_note_ru": "た-форма обозначает завершение первого действия перед следующим.",
           "content_tier": "free",
           "editorial_review_status": "ai_drafted",
           "sort_order": 3
@@ -6242,7 +6272,7 @@
         {
           "example_key": "nagara-example-1",
           "form_key": "nagara-form-1",
-          "sense_key": null,
+          "sense_key": "nagara-sense-1",
           "japanese": "音楽を聞きながら料理する。",
           "furigana": "音楽[おんがく]を聞[き]きながら料理[りょうり]する。",
           "translation_en": "I cook while listening to music.",
@@ -6257,7 +6287,7 @@
         {
           "example_key": "nagara-example-2",
           "form_key": "nagara-form-1",
-          "sense_key": null,
+          "sense_key": "nagara-sense-1",
           "japanese": "歩きながら電話しないでください。",
           "furigana": "歩[ある]きながら電話[でんわ]しないでください。",
           "translation_en": "Please do not talk on the phone while walking.",
@@ -6272,7 +6302,7 @@
         {
           "example_key": "nagara-example-3",
           "form_key": "nagara-form-1",
-          "sense_key": null,
+          "sense_key": "nagara-sense-1",
           "japanese": "お茶を飲みながら、友達と話した。",
           "furigana": "お茶[ちゃ]を飲[の]みながら、友達[ともだち]と話[はな]した。",
           "translation_en": "I talked with a friend while drinking tea.",
@@ -6345,8 +6375,8 @@
       "meaning_ru": "потому что; так как",
       "explanation_en": "Connects a reason to a result. The reason comes before から. After a noun or な-adjective in the affirmative present, use だから; after the polite form, ですから / ますから.",
       "explanation_ru": "Связывает причину и результат. Причина ставится перед から. После существительного или な-прилагательного в утвердительном настоящем используется だから; после вежливой формы — ですから / ますから.",
-      "notes_en": "から often sounds more direct than ので, and the main clause can be a request, command or suggestion (危ないから、触らないで). It can also start a sentence as だから (“so”) or ですから (more formal).",
-      "notes_ru": "から часто звучит прямее, чем ので, а главная часть может быть просьбой, приказом или предложением (危ないから、触らないで). Оно может стоять и в начале предложения как だから («поэтому») или ですから (формальнее).",
+      "notes_en": "から often sounds more direct than ので and makes the speaker’s stated reason more explicit. The main clause can be a request, command or suggestion (危ないから、触らないで). It can also start a sentence as だから (“so”) or ですから (more formal). The contrast with ので is a tendency, not an absolute rule.",
+      "notes_ru": "から часто звучит прямее, чем ので, и более явно подчёркивает названную говорящим причину. В главной части могут стоять просьба, приказ или предложение (危ないから、触らないで). Конструкция также может начинать предложение в форме だから («поэтому») или ですから (формальнее). Различие с ので — тенденция, а не абсолютное правило.",
       "jlpt_level": "N5",
       "category_slug": "reason-contrast",
       "formality": "neutral",
@@ -6367,8 +6397,8 @@
           "sense_key": "kara-reason-sense-1",
           "meaning_en": "because; since",
           "meaning_ru": "потому что; так как",
-          "nuance_en": "States the reason directly and subjectively; it leaves the speaker’s own judgment in the foreground.",
-          "nuance_ru": "Называет причину прямо и субъективно; на первый план выходит собственная оценка говорящего.",
+          "nuance_en": "It often presents the reason more directly and foregrounds the speaker’s stated rationale. The effect depends on context, intonation and the type of main clause.",
+          "nuance_ru": "Часто выражает причину более прямо и выдвигает на первый план обоснование говорящего. Оттенок зависит от контекста, интонации и типа главной части.",
           "sort_order": 1
         }
       ],
@@ -6402,7 +6432,7 @@
         {
           "example_key": "kara-reason-example-1",
           "form_key": "kara-reason-form-1",
-          "sense_key": null,
+          "sense_key": "kara-reason-sense-1",
           "japanese": "もう遅いから、そろそろ帰る。",
           "furigana": "もう遅[おそ]いから、そろそろ帰[かえ]る。",
           "translation_en": "It's already late, so I'll head home soon.",
@@ -6417,7 +6447,7 @@
         {
           "example_key": "kara-reason-example-2",
           "form_key": "kara-reason-form-1",
-          "sense_key": null,
+          "sense_key": "kara-reason-sense-1",
           "japanese": "電車が遅れているから、少し遅れます。",
           "furigana": "電車[でんしゃ]が遅[おく]れているから、少[すこ]し遅[おく]れます。",
           "translation_en": "The train is delayed, so I will be a little late.",
@@ -6432,7 +6462,7 @@
         {
           "example_key": "kara-reason-example-3",
           "form_key": "kara-reason-form-2",
-          "sense_key": null,
+          "sense_key": "kara-reason-sense-1",
           "japanese": "危ないですから、触らないでください。",
           "furigana": "危[あぶ]ないですから、触[さわ]らないでください。",
           "translation_en": "It’s dangerous, so please don’t touch it.",
@@ -6527,8 +6557,8 @@
           "sense_key": "node-reason-sense-1",
           "meaning_en": "because; since (softer)",
           "meaning_ru": "поскольку; так как (мягче)",
-          "nuance_en": "It presents the reason as an objective, natural cause rather than the speaker’s own claim, which makes it sound gentler than から.",
-          "nuance_ru": "Подаёт причину как объективное, естественное основание, а не как личное утверждение говорящего, поэтому звучит мягче, чем から.",
+          "nuance_en": "It often presents the reason less directly than から and is common in explanations and polite requests. The contrast is a tendency: ので is not limited to objective facts or formal situations.",
+          "nuance_ru": "Часто подаёт причину менее прямолинейно, чем から, и употребляется в объяснениях и вежливых просьбах. Это тенденция, а не жёсткое правило: ので не ограничивается объективными фактами или официальными ситуациями.",
           "sort_order": 1
         }
       ],
@@ -6548,11 +6578,11 @@
         {
           "form_key": "node-reason-form-2",
           "formality": "formal",
-          "structure": "〜ですので",
+          "structure": "〜ですので / 〜ますので",
           "attaches_to_en": "Noun / な-adjective / clause in the polite form",
           "attaches_to_ru": "Существительное / な-прилагательное / предложение в вежливой форме",
-          "rule_en": "Noun / な-adjective / polite clause + ですので: 満席ですので, 危ないですので. It sounds more formal and is common in announcements and service language.",
-          "rule_ru": "Существительное / な-прилагательное / вежливое предложение + ですので: 満席ですので, 危ないですので. Звучит формальнее и часто встречается в объявлениях и в сфере обслуживания.",
+          "rule_en": "Polite verb forms + ので: 遅れていますので, 行きますので. い-adjectives, nouns and な-adjectives + ですので: 危ないですので, 満席ですので, 静かですので. This form sounds formal and is common in announcements and service language.",
+          "rule_ru": "Вежливая форма глагола + ので: 遅れていますので, 行きますので. После い-прилагательных, существительных и な-прилагательных используется ですので: 危ないですので, 満席ですので, 静かですので. Эта форма звучит официально и часто встречается в объявлениях и сфере обслуживания.",
           "note_en": null,
           "note_ru": null,
           "sort_order": 2
@@ -6562,7 +6592,7 @@
         {
           "example_key": "node-reason-example-1",
           "form_key": "node-reason-form-1",
-          "sense_key": null,
+          "sense_key": "node-reason-sense-1",
           "japanese": "電車が遅れているので、少し遅れる。",
           "furigana": "電車[でんしゃ]が遅[おく]れているので、少[すこ]し遅[おく]れる。",
           "translation_en": "The train is delayed, so I will be a little late.",
@@ -6577,7 +6607,7 @@
         {
           "example_key": "node-reason-example-2",
           "form_key": "node-reason-form-1",
-          "sense_key": null,
+          "sense_key": "node-reason-sense-1",
           "japanese": "本日は休業なので、明日お越しください。",
           "furigana": "本日[ほんじつ]は休業[きゅうぎょう]なので、明日[あした]お越[こ]しください。",
           "translation_en": "We are closed today, so please come tomorrow.",
@@ -6592,7 +6622,7 @@
         {
           "example_key": "node-reason-example-3",
           "form_key": "node-reason-form-1",
-          "sense_key": null,
+          "sense_key": "node-reason-sense-1",
           "japanese": "雨が降ったので、試合は中止になった。",
           "furigana": "雨[あめ]が降[ふ]ったので、試合[しあい]は中止[ちゅうし]になった。",
           "translation_en": "Because it rained, the game was cancelled.",
@@ -6607,7 +6637,7 @@
         {
           "example_key": "node-reason-example-4",
           "form_key": "node-reason-form-2",
-          "sense_key": null,
+          "sense_key": "node-reason-sense-1",
           "japanese": "ただいま満席ですので、少々お待ちください。",
           "furigana": "ただいま満席[まんせき]ですので、少々[しょうしょう]お待[ま]ちください。",
           "translation_en": "We are full at the moment, so please wait a little.",
@@ -6737,7 +6767,7 @@
         {
           "example_key": "kedo-example-1",
           "form_key": "kedo-form-1",
-          "sense_key": null,
+          "sense_key": "kedo-sense-1",
           "japanese": "行きたいけど、今日は時間がない。",
           "furigana": "行[い]きたいけど、今日[きょう]は時間[じかん]がない。",
           "translation_en": "I want to go, but I don't have time today.",
@@ -6752,14 +6782,14 @@
         {
           "example_key": "kedo-example-2",
           "form_key": "kedo-form-2",
-          "sense_key": null,
-          "japanese": "ちょっとお願いがあるんですが。",
-          "furigana": "ちょっとお願[ねが]いがあるんですが。",
-          "translation_en": "I have a small favor to ask, if that's okay.",
+          "sense_key": "kedo-sense-1",
+          "japanese": "ちょっとお願いがあるんですけれども。",
+          "furigana": "ちょっとお願[ねが]いがあるんですけれども。",
+          "translation_en": "I have a small favor to ask...",
           "translation_ru": "У меня к вам небольшая просьба…",
           "formality": "polite",
-          "context_note_en": "A softened lead-in using んですが.",
-          "context_note_ru": "Смягчённое вступление с んですが.",
+          "context_note_en": "A polite, softened lead-in using けれども; the main request is left unstated.",
+          "context_note_ru": "Вежливое смягчённое вступление с けれども; сама просьба остаётся недосказанной.",
           "content_tier": "free",
           "editorial_review_status": "ai_drafted",
           "sort_order": 2
@@ -6767,7 +6797,7 @@
         {
           "example_key": "kedo-example-3",
           "form_key": "kedo-form-1",
-          "sense_key": null,
+          "sense_key": "kedo-sense-1",
           "japanese": "この服、かわいいけど、ちょっと高い。",
           "furigana": "この服[ふく]、かわいいけど、ちょっと高[たか]い。",
           "translation_en": "This outfit is cute, but a little expensive.",
@@ -6782,7 +6812,7 @@
         {
           "example_key": "kedo-example-4",
           "form_key": "kedo-form-1",
-          "sense_key": null,
+          "sense_key": "kedo-sense-1",
           "japanese": "手伝ってほしいんだけど…",
           "furigana": "手伝[てつだ]ってほしいんだけど…",
           "translation_en": "I was hoping you could help me…",
@@ -6797,14 +6827,14 @@
         {
           "example_key": "kedo-example-5",
           "form_key": "kedo-form-2",
-          "sense_key": null,
+          "sense_key": "kedo-sense-1",
           "japanese": "すみませんが、駅はどこですか。",
           "furigana": "すみませんが、駅[えき]はどこですか。",
           "translation_en": "Excuse me, but where is the station?",
           "translation_ru": "Извините, не подскажете, где станция?",
           "formality": "polite",
-          "context_note_en": "が as a polite lead-in to a question.",
-          "context_note_ru": "が как вежливое вступление к вопросу.",
+          "context_note_en": "A related polite connective が used as a soft lead-in; it is close in function to けれども, but is not the same form.",
+          "context_note_ru": "Родственная вежливая связка が, смягчающая вступление; по функции она близка к けれども, но это не форма самой конструкции けど.",
           "content_tier": "free",
           "editorial_review_status": "ai_drafted",
           "sort_order": 5
@@ -6870,8 +6900,8 @@
       "meaning_ru": "хотя; несмотря на то что",
       "explanation_en": "Expresses a contrast with an expectation: the result is the opposite of what one would expect. After a noun or a な-adjective, use なのに.",
       "explanation_ru": "Выражает несоответствие ожиданию: результат противоположен тому, чего можно было ожидать. После существительного или な-прилагательного используется なのに.",
-      "notes_en": "It often conveys surprise, frustration or regret, so it is not a neutral equivalent of “but”. The main clause cannot be a command, request or invitation.",
-      "notes_ru": "Часто передаёт удивление, досаду или сожаление, поэтому это не нейтральное «но». Главная часть не может быть приказом, просьбой или приглашением.",
+      "notes_en": "It often conveys surprise, frustration or regret, so it is not a neutral equivalent of “but”. The main clause cannot be a command, request, invitation or an expression of the speaker’s own will; use けど or が in those cases.",
+      "notes_ru": "Часто передаёт удивление, досаду или сожаление, поэтому это не нейтральное «но». Главная часть не может быть приказом, просьбой, приглашением или выражением собственной воли говорящего; в таких случаях используются けど или が.",
       "jlpt_level": "N4",
       "category_slug": "reason-contrast",
       "formality": "neutral",
@@ -6892,8 +6922,8 @@
           "sense_key": "noni-sense-1",
           "meaning_en": "although; even though; despite",
           "meaning_ru": "хотя; несмотря на то что",
-          "nuance_en": "The speaker is emotionally involved: the unexpected result causes surprise, complaint or disappointment.",
-          "nuance_ru": "Говорящий эмоционально вовлечён: неожиданный результат вызывает удивление, упрёк или разочарование.",
+          "nuance_en": "It often conveys the speaker’s surprise, frustration or disappointment at a result that goes against expectations; the emotional strength depends on context.",
+          "nuance_ru": "Часто передаёт удивление, досаду или разочарование говорящего из-за результата, который противоречит ожиданиям; сила эмоциональной окраски зависит от контекста.",
           "sort_order": 1
         }
       ],
@@ -6915,7 +6945,7 @@
         {
           "example_key": "noni-example-1",
           "form_key": "noni-form-1",
-          "sense_key": null,
+          "sense_key": "noni-sense-1",
           "japanese": "早く出たのに、電車に間に合わなかった。",
           "furigana": "早[はや]く出[で]たのに、電車[でんしゃ]に間[ま]に合[あ]わなかった。",
           "translation_en": "Even though I left early, I missed the train.",
@@ -6930,7 +6960,7 @@
         {
           "example_key": "noni-example-2",
           "form_key": "noni-form-1",
-          "sense_key": null,
+          "sense_key": "noni-sense-1",
           "japanese": "予約したのに、席がありませんでした。",
           "furigana": "予約[よやく]したのに、席[せき]がありませんでした。",
           "translation_en": "Even though I made a reservation, there were no seats.",
@@ -6945,7 +6975,7 @@
         {
           "example_key": "noni-example-3",
           "form_key": "noni-form-1",
-          "sense_key": null,
+          "sense_key": "noni-sense-1",
           "japanese": "休みなのに、仕事に行く。",
           "furigana": "休[やす]みなのに、仕事[しごと]に行[い]く。",
           "translation_en": "Even though it’s my day off, I’m going to work.",
@@ -6960,7 +6990,7 @@
         {
           "example_key": "noni-example-4",
           "form_key": "noni-form-1",
-          "sense_key": null,
+          "sense_key": "noni-sense-1",
           "japanese": "せっかく作ったのに…",
           "furigana": "せっかく作[つく]ったのに…",
           "translation_en": "And I went to the trouble of making it…",
@@ -7091,11 +7121,11 @@
         {
           "example_key": "shi-reasons-example-1",
           "form_key": "shi-reasons-form-1",
-          "sense_key": null,
+          "sense_key": "shi-reasons-sense-1",
           "japanese": "この店は安いし、おいしいし、よく来る。",
           "furigana": "この店[みせ]は安[やす]いし、おいしいし、よく来[く]る。",
-          "translation_en": "This place is cheap and tasty, so I come here often.",
-          "translation_ru": "В этом месте и недорого, и вкусно, поэтому я часто сюда прихожу.",
+          "translation_en": "This restaurant is affordable and the food is good, so I come here often.",
+          "translation_ru": "Здесь недорого и вкусно, поэтому я часто сюда захожу.",
           "formality": "casual",
           "context_note_en": "Listing reasons.",
           "context_note_ru": "Перечисление причин.",
@@ -7106,7 +7136,7 @@
         {
           "example_key": "shi-reasons-example-2",
           "form_key": "shi-reasons-form-2",
-          "sense_key": null,
+          "sense_key": "shi-reasons-sense-1",
           "japanese": "駅に近いですし、便利ですよ。",
           "furigana": "駅[えき]に近[ちか]いですし、便利[べんり]ですよ。",
           "translation_en": "It is close to the station, and it is convenient.",
@@ -7121,11 +7151,11 @@
         {
           "example_key": "shi-reasons-example-3",
           "form_key": "shi-reasons-form-1",
-          "sense_key": null,
+          "sense_key": "shi-reasons-sense-1",
           "japanese": "雨も降っているし、今日は家にいよう。",
           "furigana": "雨[あめ]も降[ふ]っているし、今日[きょう]は家[いえ]にいよう。",
-          "translation_en": "It’s raining as well, so let’s stay home today.",
-          "translation_ru": "Да ещё и дождь идёт, так что сегодня останусь дома.",
+          "translation_en": "It’s raining too, so let’s stay home today.",
+          "translation_ru": "К тому же идёт дождь, так что давай сегодня останемся дома.",
           "formality": "casual",
           "context_note_en": "One し with も hints at other reasons.",
           "context_note_ru": "Одно し с も намекает на другие причины.",
@@ -7252,7 +7282,7 @@
         {
           "example_key": "you-ni-naru-example-1",
           "form_key": "you-ni-naru-form-1",
-          "sense_key": null,
+          "sense_key": "you-ni-naru-sense-1",
           "japanese": "最近、早起きできるようになった。",
           "furigana": "最近[さいきん]、早起[はやお]きできるようになった。",
           "translation_en": "Recently, I have become able to get up early.",
@@ -7267,7 +7297,7 @@
         {
           "example_key": "you-ni-naru-example-2",
           "form_key": "you-ni-naru-form-2",
-          "sense_key": null,
+          "sense_key": "you-ni-naru-sense-1",
           "japanese": "毎日、日本語で日記を書くようになりました。",
           "furigana": "毎日[まいにち]、日本語[にほんご]で日記[にっき]を書[か]くようになりました。",
           "translation_en": "I have started writing a diary in Japanese every day.",
@@ -7282,14 +7312,14 @@
         {
           "example_key": "you-ni-naru-example-3",
           "form_key": "you-ni-naru-form-1",
-          "sense_key": null,
-          "japanese": "最近、本を読まなくなった。",
-          "furigana": "最近[さいきん]、本[ほん]を読[よ]まなくなった。",
-          "translation_en": "I’ve stopped reading books recently.",
-          "translation_ru": "В последнее время я перестал читать книги.",
+          "sense_key": "you-ni-naru-sense-1",
+          "japanese": "最近、朝はコーヒーを飲むようになった。",
+          "furigana": "最近[さいきん]、朝[あさ]はコーヒーを飲[の]むようになった。",
+          "translation_en": "Recently, I’ve started drinking coffee in the morning.",
+          "translation_ru": "В последнее время я стал пить кофе по утрам.",
           "formality": "casual",
-          "context_note_en": "〜なくなる means “no longer do”.",
-          "context_note_ru": "〜なくなる значит «больше не делать».",
+          "context_note_en": "A newly adopted habit: dictionary-form verb + ようになる.",
+          "context_note_ru": "Новая привычка: глагол в словарной форме + ようになる.",
           "content_tier": "free",
           "editorial_review_status": "ai_drafted",
           "sort_order": 3
@@ -7297,7 +7327,7 @@
         {
           "example_key": "you-ni-naru-example-4",
           "form_key": "you-ni-naru-form-2",
-          "sense_key": null,
+          "sense_key": "you-ni-naru-sense-1",
           "japanese": "新しいメガネをかけてから、よく見えるようになりました。",
           "furigana": "新[あたら]しいメガネをかけてから、よく見[み]えるようになりました。",
           "translation_en": "Since I started wearing new glasses, I can see well.",
@@ -7368,8 +7398,8 @@
       "romaji": "te iku / te kuru",
       "meaning_en": "go on doing / become (from now on); have been becoming (up to now); do and go / come back",
       "meaning_ru": "продолжать делать / становиться (с этого момента); становиться (до настоящего момента); сделать и пойти / вернуться",
-      "explanation_en": "〜ている describes the state; 〜ていく and 〜てくる add direction. 〜てくる describes a change that has developed up to the present, or movement toward the speaker. 〜ていく describes movement away from the speaker, or a change that continues into the future.",
-      "explanation_ru": "〜ていく и 〜てくる добавляют направление. 〜てくる описывает изменение, которое развивалось до настоящего момента, или движение к говорящему. 〜ていく описывает движение от говорящего или изменение, которое продолжится в будущем.",
+      "explanation_en": "〜ていく and 〜てくる combine a verb’s て-form with a motion verb to add direction or a viewpoint. 〜てくる can describe movement toward the speaker, going somewhere to do something and coming back (買ってくる, “go and buy it, then come back”), or a change that has developed up to the present. 〜ていく can describe movement away from the speaker or a change that continues from the present into the future.",
+      "explanation_ru": "〜ていく и 〜てくる образуются из て-формы глагола и глагола движения, добавляя направление или точку отсчёта. 〜てくる может обозначать движение к говорящему, «сходить, сделать что-то и вернуться» (買ってくる — «пойти купить и вернуться») или изменение, которое развивалось до настоящего момента. 〜ていく может обозначать движение от говорящего или изменение, которое будет продолжаться с настоящего момента в будущее.",
       "notes_en": "Three common uses: movement (傘を持っていく, “take an umbrella along”), “go and do, then come back” (買ってくる), and change over time (寒くなってきた, “it has gotten colder”; 増えていく, “will keep increasing”).",
       "notes_ru": "Три частых употребления: движение (傘を持っていく — «взять с собой зонт»), «сходить, сделать и вернуться» (買ってくる) и изменение со временем (寒くなってきた — «стало холоднее»; 増えていく — «будет расти»).",
       "jlpt_level": "N4",
@@ -7416,8 +7446,8 @@
           "structure": "〜ていきます / 〜てきます",
           "attaches_to_en": "Verb in the て-form",
           "attaches_to_ru": "Глагол в て-форме",
-          "rule_en": "て-form + いきます / きます: 持っていきます, 分かってきました.",
-          "rule_ru": "て-форма + いきます / きます: 持っていきます, 分かってきました.",
+          "rule_en": "て-form + いきます / きます: 持っていきます, 分かってきます. Past: 分かってきました.",
+          "rule_ru": "て-форма + いきます / きます: 持っていきます, 分かってきます. Прошедшее время: 分かってきました.",
           "note_en": null,
           "note_ru": null,
           "sort_order": 2
@@ -7439,7 +7469,7 @@
         {
           "example_key": "te-iku-kuru-example-1",
           "form_key": "te-iku-kuru-form-1",
-          "sense_key": null,
+          "sense_key": "te-iku-kuru-sense-1",
           "japanese": "これから少しずつ寒くなっていく。",
           "furigana": "これから少[すこ]しずつ寒[さむ]くなっていく。",
           "translation_en": "It will gradually get colder from now on.",
@@ -7454,7 +7484,7 @@
         {
           "example_key": "te-iku-kuru-example-2",
           "form_key": "te-iku-kuru-form-2",
-          "sense_key": null,
+          "sense_key": "te-iku-kuru-sense-1",
           "japanese": "日本語が少しずつ分かってきました。",
           "furigana": "日本語[にほんご]が少[すこ]しずつ分[わ]かってきました。",
           "translation_en": "I have gradually started to understand Japanese.",
@@ -7469,7 +7499,7 @@
         {
           "example_key": "te-iku-kuru-example-3",
           "form_key": "te-iku-kuru-form-1",
-          "sense_key": null,
+          "sense_key": "te-iku-kuru-sense-1",
           "japanese": "傘を持っていく。",
           "furigana": "傘[かさ]を持[も]っていく。",
           "translation_en": "I’ll take an umbrella with me.",
@@ -7484,7 +7514,7 @@
         {
           "example_key": "te-iku-kuru-example-4",
           "form_key": "te-iku-kuru-form-3",
-          "sense_key": null,
+          "sense_key": "te-iku-kuru-sense-1",
           "japanese": "コンビニで飲み物を買ってくる。",
           "furigana": "コンビニで飲[の]み物[もの]を買[か]ってくる。",
           "translation_en": "I’ll go and buy a drink at the convenience store (and come back).",
@@ -7499,7 +7529,7 @@
         {
           "example_key": "te-iku-kuru-example-5",
           "form_key": "te-iku-kuru-form-3",
-          "sense_key": null,
+          "sense_key": "te-iku-kuru-sense-1",
           "japanese": "最近、寒くなってきた。",
           "furigana": "最近[さいきん]、寒[さむ]くなってきた。",
           "translation_en": "It has gotten colder lately.",
@@ -7640,10 +7670,10 @@
         {
           "example_key": "tte-quotative-example-1",
           "form_key": "tte-quotative-form-1",
-          "sense_key": null,
+          "sense_key": "tte-quotative-sense-1",
           "japanese": "友達が「あとで行く」って言ってた。",
           "furigana": "友達[ともだち]が「あとで行[い]く」って言[い]ってた。",
-          "translation_en": "My friend said, ‘I'll come later.’",
+          "translation_en": "My friend said, “I’ll come later.”",
           "translation_ru": "Друг сказал: «Я приду позже».",
           "formality": "casual",
           "context_note_en": "Reporting a quote in casual speech.",
@@ -7655,7 +7685,7 @@
         {
           "example_key": "tte-quotative-example-2",
           "form_key": "tte-quotative-form-3",
-          "sense_key": null,
+          "sense_key": "tte-quotative-sense-1",
           "japanese": "田中さんって、優しいよね。",
           "furigana": "田中[たなか]さんって、優[やさ]しいよね。",
           "translation_en": "Tanaka-san is kind, isn’t he?",
@@ -7670,7 +7700,7 @@
         {
           "example_key": "tte-quotative-example-3",
           "form_key": "tte-quotative-form-2",
-          "sense_key": null,
+          "sense_key": "tte-quotative-sense-1",
           "japanese": "明日は雨だって。",
           "furigana": "明日[あした]は雨[あめ]だって。",
           "translation_en": "I hear it’s going to rain tomorrow.",
@@ -7801,7 +7831,7 @@
         {
           "example_key": "kana-example-1",
           "form_key": "kana-form-1",
-          "sense_key": null,
+          "sense_key": "kana-sense-1",
           "japanese": "これで大丈夫かな。",
           "furigana": "これで大丈夫[だいじょうぶ]かな。",
           "translation_en": "I wonder if this will be okay.",
@@ -7816,7 +7846,7 @@
         {
           "example_key": "kana-example-2",
           "form_key": "kana-form-2",
-          "sense_key": null,
+          "sense_key": "kana-sense-1",
           "japanese": "明日は何時に始まるでしょうか。",
           "furigana": "明日[あした]は何時[なんじ]に始[はじ]まるでしょうか。",
           "translation_en": "I wonder what time it starts tomorrow.",
@@ -7831,7 +7861,7 @@
         {
           "example_key": "kana-example-3",
           "form_key": "kana-form-1",
-          "sense_key": null,
+          "sense_key": "kana-sense-1",
           "japanese": "あれは田中さんかな。",
           "furigana": "あれは田中[たなか]さんかな。",
           "translation_en": "I wonder if that’s Tanaka.",
@@ -7846,7 +7876,7 @@
         {
           "example_key": "kana-example-4",
           "form_key": "kana-form-1",
-          "sense_key": null,
+          "sense_key": "kana-sense-1",
           "japanese": "手伝ってくれないかな。",
           "furigana": "手伝[てつだ]ってくれないかな。",
           "translation_en": "I wonder if you could help me.",
@@ -8002,7 +8032,7 @@
         {
           "example_key": "potential-form-example-1",
           "form_key": "potential-form-form-3",
-          "sense_key": null,
+          "sense_key": "potential-form-sense-1",
           "japanese": "この店では新鮮な魚が食べられる。",
           "furigana": "この店[みせ]では新鮮[しんせん]な魚[さかな]が食[た]べられる。",
           "translation_en": "You can eat fresh fish at this restaurant.",
@@ -8017,7 +8047,7 @@
         {
           "example_key": "potential-form-example-2",
           "form_key": "potential-form-form-2",
-          "sense_key": null,
+          "sense_key": "potential-form-sense-1",
           "japanese": "今日は早く帰れますか。",
           "furigana": "今日[きょう]は早[はや]く帰[かえ]れますか。",
           "translation_en": "Can you go home early today?",
@@ -8032,7 +8062,7 @@
         {
           "example_key": "potential-form-example-3",
           "form_key": "potential-form-form-1",
-          "sense_key": null,
+          "sense_key": "potential-form-sense-1",
           "japanese": "ピアノが弾ける。",
           "furigana": "ピアノが弾[ひ]ける。",
           "translation_en": "I can play the piano.",
@@ -8047,7 +8077,7 @@
         {
           "example_key": "potential-form-example-4",
           "form_key": "potential-form-form-4",
-          "sense_key": null,
+          "sense_key": "potential-form-sense-1",
           "japanese": "日本語で説明できる。",
           "furigana": "日本語[にほんご]で説明[せつめい]できる。",
           "translation_en": "I can explain it in Japanese.",
@@ -8062,7 +8092,7 @@
         {
           "example_key": "potential-form-example-5",
           "form_key": "potential-form-form-4",
-          "sense_key": null,
+          "sense_key": "potential-form-sense-1",
           "japanese": "明日、来られる？",
           "furigana": "明日[あした]、来[こ]られる？",
           "translation_en": "Can you come tomorrow?",
@@ -8200,7 +8230,7 @@
         {
           "example_key": "tara-conditional-example-1",
           "form_key": "tara-conditional-form-1",
-          "sense_key": null,
+          "sense_key": "tara-conditional-sense-1",
           "japanese": "時間があったら、一緒に昼ご飯を食べよう。",
           "furigana": "時間[じかん]があったら、一緒[いっしょ]に昼[ひる]ご飯[はん]を食[た]べよう。",
           "translation_en": "If you have time, let’s have lunch together.",
@@ -8215,7 +8245,7 @@
         {
           "example_key": "tara-conditional-example-2",
           "form_key": "tara-conditional-form-1",
-          "sense_key": null,
+          "sense_key": "tara-conditional-sense-2",
           "japanese": "駅に着いたら、メッセージをください。",
           "furigana": "駅[えき]に着[つ]いたら、メッセージをください。",
           "translation_en": "Please message me when you arrive at the station.",
@@ -8230,7 +8260,7 @@
         {
           "example_key": "tara-conditional-example-3",
           "form_key": "tara-conditional-form-1",
-          "sense_key": null,
+          "sense_key": "tara-conditional-sense-2",
           "japanese": "家に帰ったら、荷物が届いていた。",
           "furigana": "家[いえ]に帰[かえ]ったら、荷物[にもつ]が届[とど]いていた。",
           "translation_en": "When I got home, a package had arrived.",
@@ -8245,7 +8275,7 @@
         {
           "example_key": "tara-conditional-example-4",
           "form_key": "tara-conditional-form-2",
-          "sense_key": null,
+          "sense_key": "tara-conditional-sense-1",
           "japanese": "安かったら、買う。",
           "furigana": "安[やす]かったら、買[か]う。",
           "translation_en": "If it’s cheap, I’ll buy it.",
@@ -8260,7 +8290,7 @@
         {
           "example_key": "tara-conditional-example-5",
           "form_key": "tara-conditional-form-2",
-          "sense_key": null,
+          "sense_key": "tara-conditional-sense-1",
           "japanese": "学生だったら、割引があります。",
           "furigana": "学生[がくせい]だったら、割引[わりびき]があります。",
           "translation_en": "If you are a student, there is a discount.",
@@ -8378,11 +8408,11 @@
         {
           "example_key": "toki-when-example-1",
           "form_key": "toki-when-form-1",
-          "sense_key": null,
+          "sense_key": "toki-when-sense-1",
           "japanese": "日本に行くとき、パスポートを確認した。",
           "furigana": "日本[にほん]に行[い]くとき、パスポートを確認[かくにん]した。",
-          "translation_en": "When I was going to Japan, I checked my passport.",
-          "translation_ru": "Когда я собирался ехать в Японию, я проверил паспорт.",
+          "translation_en": "Before I went to Japan, I checked my passport.",
+          "translation_ru": "Перед поездкой в Японию я проверил паспорт.",
           "formality": "casual",
           "context_note_en": "The dictionary form 行く sets the time before or during a trip.",
           "context_note_ru": "Словарная форма 行く задаёт действие до или во время поездки.",
@@ -8393,7 +8423,7 @@
         {
           "example_key": "toki-when-example-2",
           "form_key": "toki-when-form-1",
-          "sense_key": null,
+          "sense_key": "toki-when-sense-1",
           "japanese": "困ったときは、いつでも連絡してください。",
           "furigana": "困[こま]ったときは、いつでも連絡[れんらく]してください。",
           "translation_en": "When you are in trouble, please contact me anytime.",
@@ -8408,10 +8438,10 @@
         {
           "example_key": "toki-when-example-3",
           "form_key": "toki-when-form-1",
-          "sense_key": null,
+          "sense_key": "toki-when-sense-1",
           "japanese": "子どものとき、よく海で遊んだ。",
           "furigana": "子[こ]どものとき、よく海[うみ]で遊[あそ]んだ。",
-          "translation_en": "When I was a child, I often played at the sea.",
+          "translation_en": "When I was a child, I often played by the sea.",
           "translation_ru": "В детстве я часто играл у моря.",
           "formality": "casual",
           "context_note_en": "A noun + のとき.",
@@ -8423,7 +8453,7 @@
         {
           "example_key": "toki-when-example-4",
           "form_key": "toki-when-form-1",
-          "sense_key": null,
+          "sense_key": "toki-when-sense-1",
           "japanese": "暇なとき、本を読みます。",
           "furigana": "暇[ひま]なとき、本[ほん]を読[よ]みます。",
           "translation_en": "When I have free time, I read books.",
@@ -8574,7 +8604,7 @@
         {
           "example_key": "hoshii-want-example-1",
           "form_key": "hoshii-want-form-1",
-          "sense_key": null,
+          "sense_key": "hoshii-want-sense-1",
           "japanese": "新しいパソコンがほしい。",
           "furigana": "新[あたら]しいパソコンがほしい。",
           "translation_en": "I want a new computer.",
@@ -8589,7 +8619,7 @@
         {
           "example_key": "hoshii-want-example-2",
           "form_key": "hoshii-want-form-2",
-          "sense_key": null,
+          "sense_key": "hoshii-want-sense-2",
           "japanese": "もう少しゆっくり話してほしいです。",
           "furigana": "もう少[すこ]しゆっくり話[はな]してほしいです。",
           "translation_en": "I would like you to speak a little more slowly.",
@@ -8604,7 +8634,7 @@
         {
           "example_key": "hoshii-want-example-3",
           "form_key": "hoshii-want-form-2",
-          "sense_key": null,
+          "sense_key": "hoshii-want-sense-2",
           "japanese": "もっと早く来てほしい。",
           "furigana": "もっと早[はや]く来[き]てほしい。",
           "translation_en": "I wish you would come earlier.",
@@ -8619,7 +8649,7 @@
         {
           "example_key": "hoshii-want-example-4",
           "form_key": "hoshii-want-form-2",
-          "sense_key": null,
+          "sense_key": "hoshii-want-sense-2",
           "japanese": "ここでは吸わないでほしい。",
           "furigana": "ここでは吸[す]わないでほしい。",
           "translation_en": "I’d rather you didn’t smoke here.",
@@ -8634,7 +8664,7 @@
         {
           "example_key": "hoshii-want-example-5",
           "form_key": "hoshii-want-form-3",
-          "sense_key": null,
+          "sense_key": "hoshii-want-sense-1",
           "japanese": "新しい自転車がほしいです。",
           "furigana": "新[あたら]しい自転車[じてんしゃ]がほしいです。",
           "translation_en": "I want a new bicycle.",
@@ -8707,8 +8737,8 @@
       "meaning_ru": "не делая; пожалуйста, не делайте",
       "explanation_en": "〜ないで has two common uses: doing something without doing another action, and asking someone not to do something. Add ください for a polite negative request.",
       "explanation_ru": "〜ないで имеет два частых употребления: действие выполняется без другого действия (朝ご飯を食べないで出かけた) или выражается просьба не делать что-либо. Для вежливой просьбы добавляется ください.",
-      "notes_en": "Do not confuse ないで with なくて. ないで indicates doing something without first performing another action, or asks someone to refrain from an action. なくて is used in other connective and causal patterns. In formal writing, 〜ずに is used instead of ないで for “without doing”.",
-      "notes_ru": "Не путайте ないで с なくて. ないで обозначает действие без другого действия или просьбу воздержаться от чего-либо. なくて используется в других связующих и причинных конструкциях. В формальной письменной речи для «не делая» вместо ないで используется 〜ずに.",
+      "notes_en": "Do not confuse ないで with なくて. ないで indicates doing something without performing another action, or asks someone to refrain from an action. なくて is used in other connective and causal patterns. In more formal or written styles, 〜ずに can also be used for the “without doing” meaning; it does not replace the negative request 〜ないでください.",
+      "notes_ru": "Не путайте ないで с なくて. ないで обозначает действие без выполнения другого действия или просьбу воздержаться от действия. なくて используется в других связующих и причинных конструкциях. В более официальной и письменной речи для значения «не делая» также может использоваться 〜ずに; эта форма не заменяет отрицательную просьбу 〜ないでください.",
       "jlpt_level": "N4",
       "category_slug": "permission-requests",
       "formality": "neutral",
@@ -8773,7 +8803,7 @@
         {
           "example_key": "naide-without-or-request-example-1",
           "form_key": "naide-form-1",
-          "sense_key": null,
+          "sense_key": "naide-sense-1",
           "japanese": "朝ご飯を食べないで出かけた。",
           "furigana": "朝[あさ]ご飯[はん]を食[た]べないで出[で]かけた。",
           "translation_en": "I went out without eating breakfast.",
@@ -8788,7 +8818,7 @@
         {
           "example_key": "naide-without-or-request-example-2",
           "form_key": "naide-form-2",
-          "sense_key": null,
+          "sense_key": "naide-sense-2",
           "japanese": "ここでは写真を撮らないでください。",
           "furigana": "ここでは写真[しゃしん]を撮[と]らないでください。",
           "translation_en": "Please do not take photos here.",
@@ -8803,7 +8833,7 @@
         {
           "example_key": "naide-without-or-request-example-3",
           "form_key": "naide-form-1",
-          "sense_key": null,
+          "sense_key": "naide-sense-2",
           "japanese": "心配しないで。",
           "furigana": "心配[しんぱい]しないで。",
           "translation_en": "Don’t worry.",
@@ -8818,7 +8848,7 @@
         {
           "example_key": "naide-without-or-request-example-4",
           "form_key": "naide-form-1",
-          "sense_key": null,
+          "sense_key": "naide-sense-1",
           "japanese": "辞書を見ないで、読んでみた。",
           "furigana": "辞書[じしょ]を見[み]ないで、読[よ]んでみた。",
           "translation_en": "I tried reading it without looking at a dictionary.",
