@@ -1,15 +1,63 @@
 <script setup lang="ts">
+import { computed, watch } from 'vue'
 import { useGrammarStore } from '~/stores/grammar'
 
+const GRAMMAR_PAGE_SIZE = 12
+
 const grammarStore = useGrammarStore()
+const catalogQuery = useCatalogQuery({
+  pageSize: GRAMMAR_PAGE_SIZE,
+  filterKeys: ['q', 'level', 'category', 'tag', 'formality', 'core'] as const,
+})
+const { target: resultsStart, enable: enableResultsScroll } = useCatalogScroll(catalogQuery.queryKey)
+
+const pagination = computed(() => grammarStore.pagination)
+let catalogInitialized = false
+let initialQueryKey: string | null = null
 
 useSeoMeta({
   title: 'Kanotoba / Grammar',
   description: 'Explore Japanese grammar patterns, learn what they mean, and see how they are used.',
 })
 
-onMounted(() => {
-  void grammarStore.fetchAll()
+async function loadGrammar(): Promise<void> {
+  const requestKey = catalogQuery.queryKey.value
+  const request = {
+    ...catalogQuery.request.value,
+    filters: { ...catalogQuery.request.value.filters },
+  }
+
+  await grammarStore.fetchPage(request)
+
+  // A newer route query may have started another request while this one was pending.
+  if (catalogQuery.queryKey.value !== requestKey || grammarStore.status !== 'success') {
+    return
+  }
+
+  await catalogQuery.clampPage(grammarStore.pagination?.totalPages ?? 0)
+}
+
+function handlePageChange(page: number): void {
+  void catalogQuery.setPage(page)
+}
+
+watch(catalogQuery.queryKey, (nextQueryKey) => {
+  // The initial URL normalization is followed by one explicit initial request.
+  // A changed key during that request is different: it can be a server-side page clamp.
+  if (!catalogInitialized && (initialQueryKey === null || nextQueryKey === initialQueryKey)) {
+    return
+  }
+
+  void loadGrammar()
+})
+
+onMounted(async () => {
+  await catalogQuery.normalizeQueryInUrl()
+  initialQueryKey = catalogQuery.queryKey.value
+  await loadGrammar()
+
+  catalogInitialized = true
+  enableResultsScroll()
 })
 </script>
 
@@ -26,29 +74,55 @@ onMounted(() => {
     </header>
 
     <section :class="$style.catalog">
-      <div :class="$style.resultsHeader">
+      <div
+        ref="resultsStart"
+        :class="$style.resultsHeader"
+      >
         <h2 :class="$style.resultsTitle">
           Grammar patterns
         </h2>
 
         <UiTag
-          v-if="grammarStore.items.length"
+          v-if="pagination && pagination.total > 0"
           size="small"
         >
-          {{ grammarStore.items.length }}
+          {{ pagination.total }}
         </UiTag>
       </div>
 
       <LayoutLoader
         :status="grammarStore.status"
-        error-message="An error occurred while loading grammar."
         :is-empty="grammarStore.items.length === 0"
-        empty-message="No grammar patterns found."
+        loading-message="Loading grammar patterns"
+        @retry="loadGrammar"
       >
-        <div
-          v-if="grammarStore.items.length"
-          :class="$style.grid"
-        >
+        <template #loading>
+          <div :class="$style.grid">
+            <GrammarCardSkeleton
+              v-for="item in GRAMMAR_PAGE_SIZE"
+              :key="`skeleton-${item}`"
+            />
+          </div>
+        </template>
+
+        <template #empty>
+          <p>No grammar patterns found.</p>
+        </template>
+
+        <template #error="{ hasContent, retry }">
+          <p>
+            {{ hasContent ? 'Could not update grammar. Showing the previous results.' : 'Could not load grammar.' }}
+          </p>
+          <UiButton
+            tag="button"
+            type="secondary"
+            @click="retry"
+          >
+            Try again
+          </UiButton>
+        </template>
+
+        <div :class="$style.grid">
           <GrammarCard
             v-for="item in grammarStore.items"
             :key="item.id"
@@ -56,6 +130,17 @@ onMounted(() => {
           />
         </div>
       </LayoutLoader>
+
+      <UiPagination
+        v-if="pagination && pagination.totalPages > 1"
+        :current-page="pagination.page"
+        :total-pages="pagination.totalPages"
+        :total-items="pagination.total"
+        :page-size="pagination.limit"
+        :disabled="grammarStore.status === 'loading'"
+        aria-label="Grammar pages"
+        @change="handlePageChange"
+      />
     </section>
   </main>
 </template>
@@ -119,6 +204,11 @@ onMounted(() => {
   align-items: center;
   gap: .8rem;
   margin-bottom: 1.6rem;
+  scroll-margin-top: calc($header-h + 1.6rem);
+
+  @include respond-to(mobile) {
+    scroll-margin-top: calc($header-h-m + 1.2rem);
+  }
 }
 
 .resultsTitle {

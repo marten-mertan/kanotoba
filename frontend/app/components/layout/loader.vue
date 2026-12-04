@@ -2,71 +2,147 @@
 const props = withDefaults(defineProps<{
   status: Status
   errorMessage?: string
-  isEmpty?: boolean
+  isEmpty: boolean
   emptyMessage?: string
+  loadingMessage?: string
 }>(), {
   errorMessage: 'An error occurred.',
-  isEmpty: false,
   emptyMessage: 'No data found.',
+  loadingMessage: 'Loading content',
 })
 
-const showContent = computed(() =>
-  props.status === 'success' && !props.isEmpty,
+const emit = defineEmits<{
+  retry: []
+}>()
+
+const isLoading = computed(() =>
+  props.status === 'idle' || props.status === 'loading',
 )
+
+const isInitialLoading = computed(() =>
+  props.status === 'idle' || (props.status === 'loading' && props.isEmpty),
+)
+
+const isRefreshing = computed(() =>
+  props.status === 'loading' && !props.isEmpty,
+)
+
+const hasContent = computed(() =>
+  !props.isEmpty
+  && (props.status === 'success' || props.status === 'loading' || props.status === 'error'),
+)
+
+function retry(): void {
+  emit('retry')
+}
 </script>
 
 <template>
   <div
-    v-if="!showContent"
-    :class="$style.Loader"
+    :class="$style.LayoutLoader"
+    :aria-busy="isLoading"
   >
     <div
-      v-if="props.status === 'idle' || props.status === 'loading'"
-      :class="$style.animation"
-    />
+      v-if="isInitialLoading"
+      :class="$style.loading"
+      aria-hidden="true"
+    >
+      <slot name="loading" />
+    </div>
 
-    <p
+    <template v-else-if="hasContent">
+      <div :class="$style.content">
+        <slot />
+
+        <UiShimmer
+          v-if="isRefreshing"
+          variant="overlay"
+        />
+      </div>
+
+      <div
+        v-if="props.status === 'error'"
+        :class="$style.feedback"
+        role="alert"
+      >
+        <slot
+          name="error"
+          :has-content="true"
+          :retry="retry"
+        >
+          <p>{{ props.errorMessage }}</p>
+        </slot>
+      </div>
+    </template>
+
+    <div
       v-else-if="props.status === 'error'"
-      class="text"
+      :class="$style.feedback"
+      role="alert"
     >
-      {{ props.errorMessage }}
-    </p>
+      <slot
+        name="error"
+        :has-content="false"
+        :retry="retry"
+      >
+        <p>{{ props.errorMessage }}</p>
+      </slot>
+    </div>
 
-    <p
-      v-else-if="props.isEmpty"
-      class="text"
+    <div
+      v-else-if="props.status === 'success' && props.isEmpty"
+      :class="$style.feedback"
     >
-      {{ props.emptyMessage }}
-    </p>
+      <slot name="empty">
+        <p>{{ props.emptyMessage }}</p>
+      </slot>
+    </div>
+
+    <span
+      v-if="isLoading"
+      :class="$style.visuallyHidden"
+      role="status"
+      aria-live="polite"
+    >
+      {{ props.loadingMessage }}
+    </span>
   </div>
-
-  <slot v-else />
 </template>
 
 <style lang="scss" module>
-  .Loader {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 2rem;
-  }
+.LayoutLoader {
+  width: 100%;
+  min-width: 0;
+}
 
-  .animation {
-    width: 5.5rem;
-    height: 5rem;
-    --g1: conic-gradient(from  90deg at left   .2rem top   .2rem,#0000 90deg, #1f2430 0);
-    --g2: conic-gradient(from -90deg at bottom .2rem right .2rem,#0000 90deg, #1f2430 0);
-    background: var(--g1), var(--g1), var(--g1), var(--g2), var(--g2), var(--g2);
-    background-position: left, center, right;
-    background-repeat: no-repeat;
-    animation: loading 1.2s infinite;
-  }
+.loading,
+.content {
+  position: relative;
+  min-width: 0;
+}
 
-  @keyframes loading {
-    0%   {background-size: 1.5rem 50%, 1.5rem 50%, 1.5rem 50%}
-    25%  {background-size: 1.5rem 100%, 1.5rem 50%, 1.5rem 50%}
-    50%  {background-size: 1.5rem 50%, 1.5rem 100%, 1.5rem 50%}
-    75%  {background-size: 1.5rem 50%, 1.5rem 50%, 1.5rem 100%}
-    100% {background-size: 1.5rem 50%, 1.5rem 50%, 1.5rem 50%}
-  }
+.content {
+  display: flow-root;
+}
+
+.feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+  padding-top: 2rem;
+  color: $text-secondary;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 </style>

@@ -1,44 +1,127 @@
 <script setup lang="ts">
+import { computed, watch } from 'vue'
 import { useKanjiStore } from '~/stores/kanji'
+
+const KANJI_PAGE_SIZE = 24
 
 useSeoMeta({
   title: 'Kanotoba / Kanji',
 })
 
 const kanjiStore = useKanjiStore()
+const catalogQuery = useCatalogQuery({
+  pageSize: KANJI_PAGE_SIZE,
+  filterKeys: ['q', 'grade'] as const,
+})
+const { target: resultsStart, enable: enableResultsScroll } = useCatalogScroll(catalogQuery.queryKey)
 
-onMounted(() => {
-  void kanjiStore.fetchAll()
+const pagination = computed(() => kanjiStore.pagination)
+let catalogInitialized = false
+let initialQueryKey: string | null = null
+
+async function loadKanji(): Promise<void> {
+  const requestKey = catalogQuery.queryKey.value
+  const request = {
+    ...catalogQuery.request.value,
+    filters: { ...catalogQuery.request.value.filters },
+  }
+
+  await kanjiStore.fetchPage(request)
+
+  // Ignore stale completions after a newer query has already taken over.
+  if (catalogQuery.queryKey.value !== requestKey || kanjiStore.status !== 'success') {
+    return
+  }
+
+  await catalogQuery.clampPage(kanjiStore.pagination?.totalPages ?? 0)
+}
+
+function handlePageChange(page: number): void {
+  void catalogQuery.setPage(page)
+}
+
+watch(catalogQuery.queryKey, (nextQueryKey) => {
+  if (!catalogInitialized && (initialQueryKey === null || nextQueryKey === initialQueryKey)) {
+    return
+  }
+
+  void loadKanji()
+})
+
+onMounted(async () => {
+  await catalogQuery.normalizeQueryInUrl()
+  initialQueryKey = catalogQuery.queryKey.value
+  await loadKanji()
+
+  catalogInitialized = true
+  enableResultsScroll()
 })
 </script>
 
 <template>
   <section :class="[$style.ContentPage, 'container']">
-    <header :class="$style.header">
+    <header
+      ref="resultsStart"
+      :class="$style.header"
+    >
       <h1 :class="$style.title">
         Kanji
       </h1>
 
       <UiTag
-        v-if="kanjiStore.items.length"
+        v-if="pagination && pagination.total > 0"
         size="small"
       >
-        {{ kanjiStore.items.length }}
+        {{ pagination.total }}
       </UiTag>
     </header>
 
     <LayoutLoader
       :status="kanjiStore.status"
-      error-message="An error occurred while loading kanji."
       :is-empty="kanjiStore.items.length === 0"
-      empty-message="No kanji found."
+      loading-message="Loading kanji"
+      @retry="loadKanji"
     >
+      <template #loading>
+        <KanjiListSkeleton
+          :class="$style.list"
+          :count="KANJI_PAGE_SIZE"
+        />
+      </template>
+
+      <template #empty>
+        <p>No kanji found.</p>
+      </template>
+
+      <template #error="{ hasContent, retry }">
+        <p>
+          {{ hasContent ? 'Could not update kanji. Showing the previous results.' : 'Could not load kanji.' }}
+        </p>
+        <UiButton
+          tag="button"
+          type="secondary"
+          @click="retry"
+        >
+          Try again
+        </UiButton>
+      </template>
+
       <KanjiList
         :class="$style.list"
-        :status="kanjiStore.status"
         :cards="kanjiStore.items"
       />
     </LayoutLoader>
+
+    <UiPagination
+      v-if="pagination && pagination.totalPages > 1"
+      :current-page="pagination.page"
+      :total-pages="pagination.totalPages"
+      :total-items="pagination.total"
+      :page-size="pagination.limit"
+      :disabled="kanjiStore.status === 'loading'"
+      aria-label="Kanji pages"
+      @change="handlePageChange"
+    />
   </section>
 </template>
 
@@ -62,6 +145,11 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: .8rem;
+  scroll-margin-top: calc($header-h + 1.6rem);
+
+  @include respond-to(mobile) {
+    scroll-margin-top: calc($header-h-m + 1.2rem);
+  }
 }
 
 .title {

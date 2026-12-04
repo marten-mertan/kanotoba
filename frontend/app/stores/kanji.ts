@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { useApi } from '~/composables/useApi'
 import { API_ENDPOINTS } from '~/utils/api-endpoints'
-import { extractCollection } from '~/utils/extract-collection'
+import { withCatalogQuery } from '~/utils/catalog-query'
 
 function getErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Cannot load kanji from API.'
@@ -12,33 +12,39 @@ export const useKanjiStore = defineStore('kanji', () => {
   const api = useApi()
 
   const items = ref<KanjiData[]>([])
+  const pagination = ref<Pagination | null>(null)
   const status = ref<Status>('idle')
   const error = ref<string | null>(null)
 
-  async function fetchAll(force = false): Promise<void> {
-    if (status.value === 'loading') {
-      return
-    }
+  let requestId = 0
 
-    if (!force && status.value === 'success') {
-      return
-    }
+  function reset(): void {
+    requestId++
+    items.value = []
+    pagination.value = null
+    status.value = 'idle'
+    error.value = null
+  }
+
+  async function fetchPage(query: CatalogRequest): Promise<void> {
+    const currentRequestId = ++requestId
 
     status.value = 'loading'
     error.value = null
 
     try {
-      const payload = await api.get<unknown>(API_ENDPOINTS.kanji)
-      const collection = extractCollection<KanjiData>(payload, 'kanji')
+      const endpoint = withCatalogQuery(API_ENDPOINTS.kanji, query)
+      const payload = await api.get<KanjiCollectionResponse>(endpoint)
 
-      if (collection === null) {
-        throw new Error(`Unexpected response format from ${API_ENDPOINTS.kanji}. Expected an array of records.`)
-      }
+      if (currentRequestId !== requestId) return
 
-      items.value = collection
+      items.value = payload.items
+      pagination.value = payload.pagination
       status.value = 'success'
     }
     catch (requestError) {
+      if (currentRequestId !== requestId) return
+
       status.value = 'error'
       error.value = getErrorMessage(requestError)
     }
@@ -46,8 +52,10 @@ export const useKanjiStore = defineStore('kanji', () => {
 
   return {
     items,
+    pagination,
     status,
     error,
-    fetchAll,
+    fetchPage,
+    reset,
   }
 })

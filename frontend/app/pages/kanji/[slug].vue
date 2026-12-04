@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { watch } from 'vue'
 import { useKanjiItemStore } from '~/stores/kanjiItem'
 
 const kanjiItemStore = useKanjiItemStore()
@@ -14,7 +15,7 @@ const slug = computed(() => {
   return Array.isArray(value) ? value[0] : value
 })
 
-function loadKanji() {
+function loadKanji(): void {
   if (!slug.value) return
 
   void kanjiItemStore.fetchItem(slug.value)
@@ -33,10 +34,29 @@ watch(slug, () => {
   <section :class="[$style.ContentPage, 'container']">
     <LayoutLoader
       :status="kanjiItemStore.status"
-      error-message="An error occurred while loading kanji."
       :is-empty="!kanjiItemStore.item"
-      empty-message="No kanji found."
+      loading-message="Loading kanji details"
+      @retry="loadKanji"
     >
+      <template #loading>
+        <KanjiItemSkeleton />
+      </template>
+
+      <template #empty>
+        <p>No kanji found.</p>
+      </template>
+
+      <template #error="{ retry }">
+        <p>An error occurred while loading kanji.</p>
+        <UiButton
+          tag="button"
+          type="secondary"
+          @click="retry"
+        >
+          Try again
+        </UiButton>
+      </template>
+
       <KanjiItem
         v-if="kanjiItemStore.item"
         :item="kanjiItemStore.item"

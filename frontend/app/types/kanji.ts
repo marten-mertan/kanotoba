@@ -6,6 +6,11 @@ export type KanjiData = {
   schoolGrade: number | null
 }
 
+export type KanjiCollectionResponse = {
+  items: KanjiData[]
+  pagination: Pagination
+}
+
 export type AttributionObject = {
   dataset: string
   license: string

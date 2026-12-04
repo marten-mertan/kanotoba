@@ -50,7 +50,7 @@ const kanjiPath = computed(() => {
     padding: 4rem 1.6rem 1.6rem;
     width: 100%;
     min-width: 0;
-    height: 14.4rem;
+    min-height: 14.4rem;
   }
 
   .character {

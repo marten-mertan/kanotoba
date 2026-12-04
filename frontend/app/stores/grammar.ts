@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { useApi } from '~/composables/useApi'
 import { API_ENDPOINTS } from '~/utils/api-endpoints'
+import { withCatalogQuery } from '~/utils/catalog-query'
 
 function getErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Cannot load grammar from API.'
@@ -28,18 +29,15 @@ export const useGrammarStore = defineStore('grammar', () => {
     error.value = null
   }
 
-  async function fetchAll(force = false): Promise<void> {
-    if (!force && (status.value === 'loading' || status.value === 'success')) {
-      return
-    }
-
+  async function fetchPage(query: CatalogRequest): Promise<void> {
     const currentRequestId = ++requestId
 
     status.value = 'loading'
     error.value = null
 
     try {
-      const payload = await api.get<GrammarCollectionResponse>(API_ENDPOINTS.grammar)
+      const endpoint = withCatalogQuery(API_ENDPOINTS.grammar, query)
+      const payload = await api.get<GrammarCollectionResponse>(endpoint)
 
       if (currentRequestId !== requestId) return
 
@@ -51,9 +49,6 @@ export const useGrammarStore = defineStore('grammar', () => {
     catch (requestError) {
       if (currentRequestId !== requestId) return
 
-      items.value = []
-      pagination.value = null
-      previewMode.value = false
       status.value = 'error'
       error.value = getErrorMessage(requestError)
     }
@@ -65,7 +60,7 @@ export const useGrammarStore = defineStore('grammar', () => {
     previewMode,
     status,
     error,
-    fetchAll,
+    fetchPage,
     reset,
   }
 })
