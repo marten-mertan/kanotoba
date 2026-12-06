@@ -43,12 +43,11 @@ watch(grammarId, () => {
 
 <template>
   <main :class="[$style.ContentPage, 'container']">
-    <NuxtLink
+    <LayoutBack
       to="/grammar/"
-      :class="$style.backLink"
     >
-      ← Back to grammar
-    </NuxtLink>
+      Back to grammar
+    </LayoutBack>
 
     <LayoutLoader
       :status="grammarItemStore.status"
@@ -77,19 +76,6 @@ watch(grammarId, () => {
   @include respond-to(mobile) {
     padding-top: 2.4rem;
     padding-bottom: 2.4rem;
-  }
-}
-
-.backLink {
-  display: inline-block;
-  margin-bottom: 2.4rem;
-  color: $text-secondary;
-  font-size: 1.4rem;
-  text-decoration: none;
-
-  &:hover {
-    color: $text-primary;
-    text-decoration: underline;
   }
 }
 </style>
