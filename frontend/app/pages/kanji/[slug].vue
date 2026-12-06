@@ -32,6 +32,12 @@ watch(slug, () => {
 
 <template>
   <section :class="[$style.ContentPage, 'container']">
+    <LayoutBack
+      to="/kanji/"
+    >
+      Back to kanji
+    </LayoutBack>
+
     <LayoutLoader
       :status="kanjiItemStore.status"
       :is-empty="!kanjiItemStore.item"
