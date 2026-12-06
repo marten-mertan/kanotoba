@@ -181,6 +181,49 @@ async function readGrammar(db, id, preview) {
   };
 }
 
+const JLPT_LEVELS = ["N5", "N4", "N3", "N2", "N1"];
+
+async function readGrammarSpecs(db, preview) {
+  const visibility = visibilityWhere("p", preview);
+
+  const [categoriesResult, tagsResult] = await Promise.all([
+    db.prepare(`
+      SELECT DISTINCT c.slug, c.name_en, c.name_ru, c.sort_order
+      FROM grammar_patterns p
+      JOIN grammar_categories c ON c.id = p.category_id
+      WHERE ${visibility}
+      ORDER BY c.sort_order, c.name_en
+    `).all(),
+    db.prepare(`
+      SELECT DISTINCT t.slug, t.label_en, t.label_ru, t.sort_order
+      FROM grammar_patterns p
+      JOIN grammar_pattern_tags pt ON pt.grammar_id = p.id
+      JOIN grammar_tags t ON t.id = pt.tag_id
+      WHERE ${visibility}
+      ORDER BY t.sort_order, t.label_en
+    `).all(),
+  ]);
+
+  const response = {
+    jlptLevels: JLPT_LEVELS,
+    formalities: FORMALITY_LEVELS,
+    coreValues: [true, false],
+    categories: (categoriesResult.results || []).map((item) => ({
+      slug: item.slug,
+      nameEn: item.name_en,
+      nameRu: item.name_ru,
+    })),
+    tags: (tagsResult.results || []).map((item) => ({
+      slug: item.slug,
+      labelEn: item.label_en,
+      labelRu: item.label_ru,
+    })),
+  };
+
+  if (preview) response.previewMode = true;
+  return response;
+}
+
 function readOptionalFilter(url, name, maxLength = 100) {
   const value = url.searchParams.get(name);
   if (value === null) return { value: null };
@@ -198,14 +241,13 @@ function isSlug(value) {
   return /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(value);
 }
 
-async function listGrammar(db, url, preview) {
+function parseGrammarFilters(url) {
   const queryFilter = readOptionalFilter(url, "q", 100);
   const categoryFilter = readOptionalFilter(url, "category");
   const levelFilter = readOptionalFilter(url, "level", 2);
   const tagFilter = readOptionalFilter(url, "tag");
   const formalityFilter = readOptionalFilter(url, "formality", 20);
   const coreFilter = readOptionalFilter(url, "core", 5);
-  const { limit, offset } = getPaginationParams(url, { defaultLimit: 50 });
 
   for (const filter of [queryFilter, categoryFilter, levelFilter, tagFilter, formalityFilter, coreFilter]) {
     if (filter.error) return filter;
@@ -224,7 +266,7 @@ async function listGrammar(db, url, preview) {
   if (tag && !isSlug(tag)) {
     return { error: "invalid_tag", status: 400 };
   }
-  if (level && !["N1", "N2", "N3", "N4", "N5"].includes(level)) {
+  if (level && !JLPT_LEVELS.includes(level)) {
     return { error: "invalid_level", status: 400 };
   }
   if (formality && !FORMALITY_LEVELS.includes(formality)) {
@@ -238,40 +280,51 @@ async function listGrammar(db, url, preview) {
     else return { error: "invalid_core", status: 400 };
   }
 
+  return {
+    filters: { query, category, level, tag, formality, coreValue },
+  };
+}
+
+/**
+ * Builds a common visibility + filter predicate. Facet queries omit their own
+ * filter while retaining every other active filter (disjunctive faceting).
+ */
+function buildGrammarWhere(filters, preview, excludedFacet = null) {
   const conditions = [visibilityWhere("p", preview)];
   const params = [];
 
-  if (category) {
+  if (filters.category && excludedFacet !== "category") {
     conditions.push("c.slug = ?");
-    params.push(category);
+    params.push(filters.category);
   }
 
-  if (level) {
+  if (filters.level && excludedFacet !== "level") {
     conditions.push("p.jlpt_level = ?");
-    params.push(level);
+    params.push(filters.level);
   }
 
-  if (coreValue !== null) {
+  if (filters.coreValue !== null && excludedFacet !== "core") {
     conditions.push("p.is_core = ?");
-    params.push(coreValue);
+    params.push(filters.coreValue);
   }
 
-  if (tag) {
+  if (filters.tag && excludedFacet !== "tag") {
     conditions.push(`EXISTS (
       SELECT 1
       FROM grammar_pattern_tags pt
       JOIN grammar_tags t ON t.id = pt.tag_id
       WHERE pt.grammar_id = p.id AND t.slug = ?
     )`);
-    params.push(tag);
+    params.push(filters.tag);
   }
 
-  if (formality) {
+  if (filters.formality && excludedFacet !== "formality") {
     conditions.push("p.formality = ?");
-    params.push(formality);
+    params.push(filters.formality);
   }
 
-  if (query) {
+  // Search is not a facet, so it remains active for every facet calculation.
+  if (filters.query) {
     const searchableColumns = [
       "p.slug",
       "p.pattern",
@@ -301,14 +354,26 @@ async function listGrammar(db, url, preview) {
       ...searchableColumns.map((column) => `instr(lower(COALESCE(${column}, '')), lower(?)) > 0`),
       tagSearch,
     ].join(" OR ")})`);
-    params.push(...searchableColumns.map(() => query), query, query, query);
+    params.push(...searchableColumns.map(() => filters.query), filters.query, filters.query, filters.query);
   }
 
-  const fromWhere = `
-    FROM grammar_patterns p
-    LEFT JOIN grammar_categories c ON c.id = p.category_id
-    WHERE ${conditions.join(" AND ")}
-  `;
+  return {
+    fromWhere: `
+      FROM grammar_patterns p
+      LEFT JOIN grammar_categories c ON c.id = p.category_id
+      WHERE ${conditions.join(" AND ")}
+    `,
+    conditions,
+    params,
+  };
+}
+
+async function listGrammar(db, url, preview) {
+  const parsed = parseGrammarFilters(url);
+  if (parsed.error) return parsed;
+
+  const { limit, offset } = getPaginationParams(url, { defaultLimit: 50 });
+  const { fromWhere, params } = buildGrammarWhere(parsed.filters, preview);
 
   const [result, countResult] = await Promise.all([
     db.prepare(`
@@ -373,19 +438,130 @@ async function listGrammar(db, url, preview) {
   return response;
 }
 
+async function listGrammarFacets(db, url, preview) {
+  const parsed = parseGrammarFilters(url);
+  if (parsed.error) return parsed;
+
+  const filters = parsed.filters;
+  const queries = [
+    {
+      name: "jlptLevels",
+      filter: "level",
+      sql: `
+        SELECT p.jlpt_level AS value, COUNT(DISTINCT p.id) AS count
+        FROM grammar_patterns p
+        LEFT JOIN grammar_categories c ON c.id = p.category_id
+        WHERE %s AND p.jlpt_level IS NOT NULL
+        GROUP BY p.jlpt_level
+        ORDER BY CASE p.jlpt_level
+          WHEN 'N5' THEN 1 WHEN 'N4' THEN 2 WHEN 'N3' THEN 3 WHEN 'N2' THEN 4 WHEN 'N1' THEN 5 ELSE 6
+        END
+      `,
+    },
+    {
+      name: "categories",
+      filter: "category",
+      sql: `
+        SELECT c.slug AS value, COUNT(DISTINCT p.id) AS count
+        FROM grammar_patterns p
+        JOIN grammar_categories c ON c.id = p.category_id
+        WHERE %s
+        GROUP BY c.id, c.slug
+        ORDER BY MIN(c.sort_order), c.slug
+      `,
+    },
+    {
+      name: "tags",
+      filter: "tag",
+      sql: `
+        SELECT t.slug AS value, COUNT(DISTINCT p.id) AS count
+        FROM grammar_patterns p
+        LEFT JOIN grammar_categories c ON c.id = p.category_id
+        JOIN grammar_pattern_tags pt ON pt.grammar_id = p.id
+        JOIN grammar_tags t ON t.id = pt.tag_id
+        WHERE %s
+        GROUP BY t.id, t.slug
+        ORDER BY MIN(t.sort_order), t.slug
+      `,
+    },
+    {
+      name: "formalities",
+      filter: "formality",
+      sql: `
+        SELECT p.formality AS value, COUNT(DISTINCT p.id) AS count
+        FROM grammar_patterns p
+        LEFT JOIN grammar_categories c ON c.id = p.category_id
+        WHERE %s
+        GROUP BY p.formality
+        ORDER BY CASE p.formality
+          WHEN 'very_casual' THEN 1 WHEN 'casual' THEN 2 WHEN 'neutral' THEN 3 WHEN 'polite' THEN 4 WHEN 'formal' THEN 5 ELSE 6
+        END
+      `,
+    },
+    {
+      name: "core",
+      filter: "core",
+      sql: `
+        SELECT p.is_core AS value, COUNT(DISTINCT p.id) AS count
+        FROM grammar_patterns p
+        LEFT JOIN grammar_categories c ON c.id = p.category_id
+        WHERE %s
+        GROUP BY p.is_core
+        ORDER BY p.is_core DESC
+      `,
+    },
+  ];
+
+  const results = await Promise.all(queries.map(async (query) => {
+    const { conditions, params } = buildGrammarWhere(filters, preview, query.filter);
+    const where = conditions.join(" AND ");
+    const result = await db.prepare(query.sql.replace("%s", where)).bind(...params).all();
+    return [query.name, (result.results || []).map((row) => ({
+      value: query.name === "core" ? Boolean(row.value) : row.value,
+      count: Number(row.count) || 0,
+    }))];
+  }));
+
+  const response = Object.fromEntries(results);
+  if (preview) response.previewMode = true;
+  return response;
+}
+
 export async function handleGrammar({ request, env, url, segments, corsHeaders }) {
   const access = await resolvePreviewMode(request, url, env);
   if (access.error) return json({ error: access.error }, access.status, { ...corsHeaders, "Cache-Control": "no-store" });
+
   const preview = access.preview;
-  const cacheHeaders = preview ? { ...corsHeaders, "Cache-Control": "no-store" } : corsHeaders;
+  const noStoreHeaders = { ...corsHeaders, "Cache-Control": "no-store" };
+  const specsHeaders = preview
+    ? noStoreHeaders
+    : { ...corsHeaders, "Cache-Control": "public, max-age=300" };
+  const facetsHeaders = preview
+    ? noStoreHeaders
+    : { ...corsHeaders, "Cache-Control": "public, max-age=30" };
+  const listHeaders = preview ? noStoreHeaders : corsHeaders;
+
+  if (segments.length === 2 && segments[1] === "specs") {
+    const result = await readGrammarSpecs(env.DB, preview);
+    return json(result, 200, specsHeaders);
+  }
+
+  if (segments.length === 2 && segments[1] === "facets") {
+    const result = await listGrammarFacets(env.DB, url, preview);
+    if (result.error) {
+      const { status, ...error } = result;
+      return json(error, status, facetsHeaders);
+    }
+    return json(result, 200, facetsHeaders);
+  }
 
   if (segments.length === 1) {
     const result = await listGrammar(env.DB, url, preview);
     if (result.error) {
       const { status, ...error } = result;
-      return json(error, status, cacheHeaders);
+      return json(error, status, listHeaders);
     }
-    return json(result, 200, cacheHeaders);
+    return json(result, 200, listHeaders);
   }
   if (segments.length !== 2) return null;
 
@@ -393,6 +569,6 @@ export async function handleGrammar({ request, env, url, segments, corsHeaders }
   if (!id) return json({ error: "invalid_grammar_id" }, 400, corsHeaders);
 
   const pattern = await readGrammar(env.DB, id, preview);
-  if (!pattern) return json({ error: "grammar_not_found", id }, 404, cacheHeaders);
-  return json(pattern, 200, cacheHeaders);
+  if (!pattern) return json({ error: "grammar_not_found", id }, 404, listHeaders);
+  return json(pattern, 200, listHeaders);
 }

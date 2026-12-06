@@ -1,15 +1,38 @@
 <script setup lang="ts">
+type UiSelectOption = string | { value: string, label: string, disabled?: boolean }
+
+type UiSelectSize = 'regular' | 'compact'
+
 const props = withDefaults(defineProps<{
   modelValue: string
-  options: string[]
+  options: UiSelectOption[]
+  id?: string
+  name?: string
   placeholder?: string
+  emptyOptionLabel?: string
+  disabled?: boolean
+  size?: UiSelectSize
 }>(), {
   placeholder: 'Please select an option',
+  disabled: false,
+  size: 'regular',
 })
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string): void
 }>()
+
+function getOptionValue(option: UiSelectOption): string {
+  return typeof option === 'string' ? option : option.value
+}
+
+function getOptionLabel(option: UiSelectOption): string {
+  return typeof option === 'string' ? option : option.label
+}
+
+function isOptionDisabled(option: UiSelectOption): boolean {
+  return typeof option === 'string' ? false : option.disabled ?? false
+}
 
 const value = computed({
   get: () => props.modelValue,
@@ -20,10 +43,20 @@ const value = computed({
 <template>
   <div :class="$style.UiSelect">
     <select
+      :id="id"
       v-model="value"
-      :class="$style.select"
+      :class="[$style.select, props.size === 'compact' && $style.compact]"
+      :name="name"
+      :disabled="disabled"
     >
       <option
+        v-if="emptyOptionLabel"
+        value=""
+      >
+        {{ emptyOptionLabel }}
+      </option>
+      <option
+        v-else
         value=""
         disabled
         hidden
@@ -32,14 +65,18 @@ const value = computed({
       </option>
       <option
         v-for="option in props.options"
-        :key="option"
-        :value="option"
+        :key="getOptionValue(option)"
+        :value="getOptionValue(option)"
+        :disabled="isOptionDisabled(option)"
       >
-        {{ option }}
+        {{ getOptionLabel(option) }}
       </option>
     </select>
 
-    <div :class="$style.arrow">
+    <div
+      :class="[$style.arrow, props.size === 'compact' && $style.compactArrow]"
+      aria-hidden="true"
+    >
       ▼
     </div>
   </div>
@@ -77,6 +114,25 @@ const value = computed({
   &::-ms-expand {
     display: none;
   }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+  }
+}
+
+.compact {
+  padding: .9rem 3.2rem .9rem 1.2rem;
+  border-radius: .8rem;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select:disabled + .arrow {
+  opacity: .6;
 }
 
 .arrow {
@@ -93,6 +149,11 @@ const value = computed({
   .select:focus + & {
     color: $accent;
   }
+}
+
+.compactArrow {
+  right: 1.2rem;
+  font-size: .9rem;
 }
 
 .select option:disabled {

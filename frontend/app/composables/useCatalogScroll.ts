@@ -1,42 +1,34 @@
-import { nextTick, ref, watch, type ComputedRef } from 'vue'
+import { nextTick, ref } from 'vue'
 
 /**
- * Scrolls to the catalog results when the route-backed query changes.
- * Call enable() after the initial catalog request so opening a deep link
- * does not cause an unexpected scroll.
+ * Exposes explicit scrolling to catalog results.
+ *
+ * Scrolling is intentionally imperative: catalog query changes can come from
+ * filter editing, applying filters, browser history, URL normalization, or
+ * pagination. Only the pagination interaction should move the viewport.
  */
-export function useCatalogScroll(queryKey: ComputedRef<string>) {
+export function useCatalogScroll() {
   const target = ref<HTMLElement | null>(null)
-  let isEnabled = false
-  let scrollSequence = 0
 
-  watch(queryKey, async (currentKey, previousKey) => {
-    if (!isEnabled || currentKey === previousKey) {
-      return
-    }
-
-    const currentSequence = ++scrollSequence
-
+  async function scrollToResults(): Promise<void> {
     await nextTick()
 
-    if (currentSequence !== scrollSequence || !target.value) {
+    const element = target.value
+
+    if (!element) {
       return
     }
 
     const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 
-    target.value.scrollIntoView({
+    element.scrollIntoView({
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
       block: 'start',
     })
-  }, { flush: 'post' })
-
-  function enable(): void {
-    isEnabled = true
   }
 
   return {
     target,
-    enable,
+    scrollToResults,
   }
 }

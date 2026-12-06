@@ -33,6 +33,17 @@ function makeGrammarEnv() {
             throw new Error(`Unexpected first() SQL: ${sql}`);
           },
           async all() {
+            if (sql.includes("SELECT DISTINCT c.slug")) return { results: [
+              { slug: "possibility-opinion", name_en: "Possibility & opinions", name_ru: "Возможность и мнения", sort_order: 1 },
+            ] };
+            if (sql.includes("SELECT DISTINCT t.slug")) return { results: [
+              { slug: "uncertainty", label_en: "Uncertainty", label_ru: "Неуверенность", sort_order: 1 },
+            ] };
+            if (sql.includes("GROUP BY p.jlpt_level")) return { results: [{ value: "N4", count: 1 }] };
+            if (sql.includes("GROUP BY c.id, c.slug")) return { results: [{ value: "possibility-opinion", count: 1 }] };
+            if (sql.includes("GROUP BY t.id, t.slug")) return { results: [{ value: "uncertainty", count: 1 }] };
+            if (sql.includes("GROUP BY p.formality")) return { results: [{ value: "neutral", count: 1 }] };
+            if (sql.includes("GROUP BY p.is_core")) return { results: [{ value: 1, count: 1 }] };
             if (sql.includes("FROM grammar_pattern_tags pt")) return { results: [
               { grammar_id: 1, slug: "uncertainty", label_en: "Uncertainty", label_ru: "Неуверенность" },
             ] };
@@ -95,6 +106,76 @@ test("public grammar list returns localized fields and editorial status", async 
     hasPrevious: false,
     hasMore: false,
   });
+});
+
+test("grammar specs return visible dictionaries and fixed filter vocabularies", async () => {
+  const response = await worker.fetch(new Request("https://api.example/api/public/grammar/specs"), makeGrammarEnv());
+  const body = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(body.categories, [{
+    slug: "possibility-opinion",
+    nameEn: "Possibility & opinions",
+    nameRu: "Возможность и мнения",
+  }]);
+  assert.deepEqual(body.tags, [{
+    slug: "uncertainty",
+    labelEn: "Uncertainty",
+    labelRu: "Неуверенность",
+  }]);
+  assert.deepEqual(body.jlptLevels, ["N5", "N4", "N3", "N2", "N1"]);
+  assert.deepEqual(body.formalities, ["very_casual", "casual", "neutral", "polite", "formal"]);
+  assert.deepEqual(body.coreValues, [true, false]);
+  assert.equal("previewMode" in body, false);
+  assert.equal(response.headers.get("Cache-Control"), "public, max-age=300");
+});
+
+test("grammar specs support preview visibility", async () => {
+  const response = await worker.fetch(new Request("https://api.example/api/public/grammar/specs?preview=1", {
+    headers: { "X-Kanotoba-Preview-Key": previewKey },
+  }), makeGrammarEnv());
+  const body = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.equal(body.previewMode, true);
+  assert.ok(body.categories.length > 0);
+  assert.equal(response.headers.get("Cache-Control"), "no-store");
+});
+
+test("grammar specs and facets require the preview key", async () => {
+  const specsResponse = await worker.fetch(new Request("https://api.example/api/public/grammar/specs?preview=1"), makeGrammarEnv());
+  const facetsResponse = await worker.fetch(new Request("https://api.example/api/public/grammar/facets?preview=1"), makeGrammarEnv());
+
+  assert.equal(specsResponse.status, 403);
+  assert.deepEqual(await specsResponse.json(), { error: "preview_access_denied" });
+  assert.equal(facetsResponse.status, 403);
+  assert.deepEqual(await facetsResponse.json(), { error: "preview_access_denied" });
+});
+
+test("grammar facets return counts and use preview visibility", async () => {
+  const publicResponse = await worker.fetch(new Request("https://api.example/api/public/grammar/facets?level=N4"), makeGrammarEnv());
+  const publicBody = await publicResponse.json();
+  assert.equal(publicResponse.status, 200);
+  assert.deepEqual(publicBody.jlptLevels, [{ value: "N4", count: 1 }]);
+  assert.deepEqual(publicBody.categories, [{ value: "possibility-opinion", count: 1 }]);
+  assert.deepEqual(publicBody.tags, [{ value: "uncertainty", count: 1 }]);
+  assert.deepEqual(publicBody.formalities, [{ value: "neutral", count: 1 }]);
+  assert.deepEqual(publicBody.core, [{ value: true, count: 1 }]);
+  assert.equal(publicResponse.headers.get("Cache-Control"), "public, max-age=30");
+
+  const previewResponse = await worker.fetch(new Request("https://api.example/api/public/grammar/facets?preview=1&level=N4", {
+    headers: { "X-Kanotoba-Preview-Key": previewKey },
+  }), makeGrammarEnv());
+  const previewBody = await previewResponse.json();
+  assert.equal(previewResponse.status, 200);
+  assert.equal(previewBody.previewMode, true);
+  assert.equal(previewResponse.headers.get("Cache-Control"), "no-store");
+});
+
+test("grammar facets validate filter values", async () => {
+  const response = await worker.fetch(new Request("https://api.example/api/public/grammar/facets?formality=sparkly"), makeGrammarEnv());
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { error: "invalid_formality" });
 });
 
 test("grammar detail returns bilingual nested fields and source attribution", async () => {

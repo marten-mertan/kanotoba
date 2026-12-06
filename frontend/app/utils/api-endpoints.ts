@@ -5,6 +5,8 @@
 export const API_ENDPOINTS = {
   kanji: '/api/public/kanji',
   grammar: '/api/public/grammar',
+  grammarSpecs: '/api/public/grammar/specs',
+  grammarFacets: '/api/public/grammar/facets',
   kanjiItem: (kanjiId: string) => `/api/public/kanji/${kanjiId}`,
   grammarItem: (grammarId: string) => `/api/public/grammar/${grammarId}`,
 } as const

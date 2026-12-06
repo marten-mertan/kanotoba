@@ -1,19 +1,26 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 import { useGrammarStore } from '~/stores/grammar'
+import type { CatalogQueryValue } from '~/types/catalog'
+import type { GrammarFilterChange, GrammarFilterKey } from '~/types/grammar'
+import { GRAMMAR_FILTER_KEYS, normalizeGrammarFilterState, serializeGrammarFilters } from '~/utils/grammar-filters'
 
 const GRAMMAR_PAGE_SIZE = 12
-
 const grammarStore = useGrammarStore()
 const catalogQuery = useCatalogQuery({
   pageSize: GRAMMAR_PAGE_SIZE,
-  filterKeys: ['q', 'level', 'category', 'tag', 'formality', 'core'] as const,
+  filterKeys: GRAMMAR_FILTER_KEYS,
 })
-const { target: resultsStart, enable: enableResultsScroll } = useCatalogScroll(catalogQuery.queryKey)
+const { target: resultsStart, scrollToResults } = useCatalogScroll()
 
 const pagination = computed(() => grammarStore.pagination)
+const activeFilters = computed(() => catalogQuery.filters.value)
+const filtersKey = computed(() => serializeGrammarFilters(catalogQuery.filters.value))
+const currentFacets = computed(() => (
+  grammarStore.facetsFiltersKey === filtersKey.value ? grammarStore.facets : null
+))
+
 let catalogInitialized = false
-let initialQueryKey: string | null = null
 
 useSeoMeta({
   title: 'Kanotoba / Grammar',
@@ -29,7 +36,6 @@ async function loadGrammar(): Promise<void> {
 
   await grammarStore.fetchPage(request)
 
-  // A newer route query may have started another request while this one was pending.
   if (catalogQuery.queryKey.value !== requestKey || grammarStore.status !== 'success') {
     return
   }
@@ -37,27 +43,110 @@ async function loadGrammar(): Promise<void> {
   await catalogQuery.clampPage(grammarStore.pagination?.totalPages ?? 0)
 }
 
-function handlePageChange(page: number): void {
-  void catalogQuery.setPage(page)
+async function loadFacets(force = false): Promise<void> {
+  const requestKey = filtersKey.value
+  const filters = { ...catalogQuery.filters.value }
+
+  await grammarStore.fetchFacets(filters, force)
+
+  // Ignore completions for filter combinations that are no longer active.
+  if (filtersKey.value !== requestKey) {
+    return
+  }
 }
 
-watch(catalogQuery.queryKey, (nextQueryKey) => {
-  // The initial URL normalization is followed by one explicit initial request.
-  // A changed key during that request is different: it can be a server-side page clamp.
-  if (!catalogInitialized && (initialQueryKey === null || nextQueryKey === initialQueryKey)) {
+async function normalizeAvailableFilters(): Promise<void> {
+  if (!grammarStore.specs) {
     return
   }
 
-  void loadGrammar()
+  const normalized = normalizeGrammarFilterState(catalogQuery.filters.value, grammarStore.specs)
+  const updates: Partial<Record<GrammarFilterKey, CatalogQueryValue>> = {}
+
+  for (const key of GRAMMAR_FILTER_KEYS) {
+    const currentValue = catalogQuery.filters.value[key]
+    const normalizedValue = normalized[key]
+
+    if (currentValue !== normalizedValue) {
+      updates[key] = normalizedValue ?? null
+    }
+  }
+
+  if (Object.keys(updates).length > 0) {
+    await catalogQuery.setFilters(updates, { replace: true })
+  }
+}
+
+function handleFilterChange(filter: GrammarFilterChange): void {
+  const updates: Partial<Record<GrammarFilterKey, CatalogQueryValue>> = {
+    [filter.key]: filter.value,
+  }
+
+  void catalogQuery.setFilters(updates, {
+    replace: filter.key === 'q',
+  })
+}
+
+function handleClearFilters(): void {
+  void catalogQuery.clearFilters()
+}
+
+function handlePageChange(page: number): void {
+  const previousPage = catalogQuery.page.value
+
+  void catalogQuery.setPage(page).then(async () => {
+    if (catalogQuery.page.value !== previousPage) {
+      await scrollToResults()
+    }
+  })
+}
+
+async function retrySpecs(): Promise<void> {
+  await grammarStore.fetchSpecs(true)
+  await normalizeAvailableFilters()
+}
+
+async function retryFacets(): Promise<void> {
+  await loadFacets(true)
+}
+
+watch(catalogQuery.queryKey, () => {
+  if (catalogInitialized) {
+    void loadGrammar()
+  }
+})
+
+watch(filtersKey, () => {
+  if (catalogInitialized) {
+    void loadFacets()
+  }
 })
 
 onMounted(async () => {
   await catalogQuery.normalizeQueryInUrl()
-  initialQueryKey = catalogQuery.queryKey.value
-  await loadGrammar()
+
+  const initialQueryKey = catalogQuery.queryKey.value
+  const initialFiltersKey = filtersKey.value
+
+  await Promise.all([
+    grammarStore.fetchSpecs(),
+    loadGrammar(),
+    loadFacets(),
+  ])
+
+  await normalizeAvailableFilters()
+
+  // Deep links can contain values that are no longer present in the specs.
+  // Fetch the normalized result set and facets once before enabling watchers.
+  if (catalogQuery.queryKey.value !== initialQueryKey) {
+    await loadGrammar()
+  }
+
+  if (filtersKey.value !== initialFiltersKey) {
+    await loadFacets()
+  }
 
   catalogInitialized = true
-  enableResultsScroll()
 })
 </script>
 
@@ -74,6 +163,20 @@ onMounted(async () => {
     </header>
 
     <section :class="$style.catalog">
+      <GrammarFilters
+        :filters="activeFilters"
+        :specs="grammarStore.specs"
+        :specs-status="grammarStore.specsStatus"
+        :specs-error="grammarStore.specsError"
+        :facets="currentFacets"
+        :facets-status="grammarStore.facetsStatus"
+        :facets-error="grammarStore.facetsError"
+        @change="handleFilterChange"
+        @clear="handleClearFilters"
+        @retry-specs="retrySpecs"
+        @retry-facets="retryFacets"
+      />
+
       <div
         ref="resultsStart"
         :class="$style.resultsHeader"

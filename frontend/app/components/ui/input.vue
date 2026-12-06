@@ -1,34 +1,80 @@
 <script setup lang="ts">
+type UiInputSize = 'regular' | 'compact'
+
 const props = withDefaults(defineProps<{
   modelValue: string
+  id?: string
+  name?: string
+  type?: 'text' | 'search'
+  maxLength?: number
   placeholder?: string
+  ariaLabel?: string
+  disabled?: boolean
+  size?: UiInputSize
 }>(), {
+  type: 'text',
   placeholder: 'Please enter text',
+  disabled: false,
+  size: 'regular',
 })
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', value: string): void
+  (event: 'update:modelValue' | 'composition-end', value: string): void
+  (event: 'composition-start'): void
 }>()
 
-const value = computed({
-  get: () => props.modelValue,
-  set: (val: string) => emit('update:modelValue', val),
-})
+let isComposing = false
+
+function handleInput(event: Event): void {
+  if (isComposing) {
+    return
+  }
+
+  const target = event.target
+
+  if (target instanceof HTMLInputElement) {
+    emit('update:modelValue', target.value)
+  }
+}
+
+function handleCompositionStart(): void {
+  isComposing = true
+  emit('composition-start')
+}
+
+function handleCompositionEnd(event: CompositionEvent): void {
+  isComposing = false
+  const target = event.target
+
+  if (target instanceof HTMLInputElement) {
+    emit('update:modelValue', target.value)
+    emit('composition-end', target.value)
+  }
+}
 </script>
 
 <template>
   <div :class="$style.UiInput">
     <input
-      v-model="value"
-      :class="$style.input"
-      :placeholder="placeholder"
+      :id="props.id"
+      :value="props.modelValue"
+      :class="[$style.input, props.size === 'compact' && $style.compact]"
+      :name="props.name"
+      :type="props.type"
+      :maxlength="props.maxLength"
+      :placeholder="props.placeholder"
+      :aria-label="props.ariaLabel"
+      :disabled="props.disabled"
+      @input="handleInput"
+      @compositionstart="handleCompositionStart"
+      @compositionend="handleCompositionEnd"
     >
   </div>
 </template>
 
 <style lang="scss" module>
 .UiInput {
-  //
+  min-width: 0;
 }
 
 .input {
@@ -41,13 +87,25 @@ const value = computed({
   font-size: 1.6rem;
   outline: none;
   transition: all $default-transition;
+
+  &:focus {
+    border-color: $accent;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+  }
+
+  &::placeholder {
+    color: $text-muted;
+  }
 }
 
-.input:focus {
-  border-color: $accent;
-}
-
-.input::placeholder {
-  color: $text-muted;
+.compact {
+  padding: .9rem 1.2rem;
+  border-radius: .8rem;
+  font-size: 1.4rem;
+  line-height: 1.4;
 }
 </style>

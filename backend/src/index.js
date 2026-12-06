@@ -29,6 +29,8 @@ function availableEndpoints() {
     "GET /api/public/kanji/{character}",
     "GET /api/public/kanji?q=日&grade=6&limit=25&offset=0",
     "GET /api/public/grammar?q=日&level=N4&category=...&tag=...&formality=...&core=true&limit=50&offset=0",
+    "GET /api/public/grammar/specs",
+    "GET /api/public/grammar/facets?q=...&level=N4&category=...&tag=...&formality=...&core=true",
     "GET /api/public/grammar/{id}",
     "GET /api/public/quiz?grammarId=11 | kanjiId=...",
     "POST /api/public/quiz/{id}/answer",

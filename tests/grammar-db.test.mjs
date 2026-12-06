@@ -64,6 +64,21 @@ test("grammar list: tags, formality filter and tag search work in SQL", { skip }
   const byTag = await get("/api/public/grammar?preview=1&tag=uncertainty");
   assert.ok(byTag.body.items.some((item) => item.slug === "kamo-shirenai"));
 
+  const filterSpecs = await get("/api/public/grammar/specs?preview=1");
+  const categorySlug = filterSpecs.body.categories[0].slug;
+  const byCategory = await get(`/api/public/grammar?preview=1&category=${encodeURIComponent(categorySlug)}`);
+  assert.ok(byCategory.body.items.length > 0);
+  assert.ok(byCategory.body.items.every((item) => item.category.slug === categorySlug));
+
+  const level = filterSpecs.body.jlptLevels[0];
+  const byLevel = await get(`/api/public/grammar?preview=1&level=${level}`);
+  assert.ok(byLevel.body.items.length > 0);
+  assert.ok(byLevel.body.items.every((item) => item.jlptLevel === level));
+
+  const core = await get("/api/public/grammar?preview=1&core=true");
+  assert.ok(core.body.items.length > 0);
+  assert.ok(core.body.items.every((item) => item.isCore));
+
   const polite = await get("/api/public/grammar?preview=1&formality=polite");
   assert.ok(polite.body.items.length >= 1);
   assert.ok(polite.body.items.every((item) => item.formality === "polite"));
@@ -73,6 +88,73 @@ test("grammar list: tags, formality filter and tag search work in SQL", { skip }
 
   const search = await get("/api/public/grammar?preview=1&q=" + encodeURIComponent("Неуверенность"));
   assert.ok(search.body.items.some((item) => item.slug === "kamo-shirenai"), "search covers tag labels");
+});
+
+test("grammar specs expose dynamic dictionaries and fixed filter values with visibility rules", { skip }, async () => {
+  const preview = await get("/api/public/grammar/specs?preview=1");
+  assert.equal(preview.status, 200);
+  assert.equal(preview.body.previewMode, true);
+  assert.ok(preview.body.categories.length > 0);
+  assert.ok(preview.body.tags.length > 0);
+  assert.deepEqual(preview.body.jlptLevels, ["N5", "N4", "N3", "N2", "N1"]);
+  assert.deepEqual(preview.body.formalities, ["very_casual", "casual", "neutral", "polite", "formal"]);
+  assert.deepEqual(preview.body.coreValues, [true, false]);
+  assert.ok(preview.body.categories.every((item) => item.slug && item.nameEn && item.nameRu));
+  assert.ok(preview.body.tags.every((item) => item.slug && item.labelEn && item.labelRu));
+
+  // The current seed is draft content, so dynamic dictionaries must not leak into public specs.
+  const publicSpecs = await get("/api/public/grammar/specs");
+  assert.equal(publicSpecs.status, 200);
+  assert.equal("previewMode" in publicSpecs.body, false);
+  assert.deepEqual(publicSpecs.body.categories, []);
+  assert.deepEqual(publicSpecs.body.tags, []);
+  assert.deepEqual(publicSpecs.body.jlptLevels, ["N5", "N4", "N3", "N2", "N1"]);
+  assert.deepEqual(publicSpecs.body.formalities, ["very_casual", "casual", "neutral", "polite", "formal"]);
+});
+
+test("grammar facets calculate disjunctive counts and ignore pagination parameters", { skip }, async () => {
+  const specs = await get("/api/public/grammar/specs?preview=1");
+  const selectedCategory = specs.body.categories[0].slug;
+  const selectedTag = specs.body.tags[0].slug;
+
+  const categoryFacets = await get(`/api/public/grammar/facets?preview=1&category=${selectedCategory}`);
+  assert.equal(categoryFacets.status, 200);
+  assert.equal(categoryFacets.body.previewMode, true);
+  assert.ok(categoryFacets.body.categories.some((item) => item.value === selectedCategory && item.count > 0));
+  assert.ok(categoryFacets.body.categories.some((item) => item.value !== selectedCategory), "category facet omits its own active filter");
+
+  const tagFacets = await get(`/api/public/grammar/facets?preview=1&tag=${selectedTag}`);
+  assert.ok(tagFacets.body.tags.some((item) => item.value === selectedTag && item.count > 0));
+  assert.ok(tagFacets.body.tags.some((item) => item.value !== selectedTag), "tag facet omits its own active filter");
+
+  const plainFacets = await get(`/api/public/grammar/facets?preview=1&category=${selectedCategory}&tag=${selectedTag}`);
+  const paginatedFacets = await get(`/api/public/grammar/facets?preview=1&category=${selectedCategory}&tag=${selectedTag}&page=3&limit=1&offset=2`);
+  assert.deepEqual(paginatedFacets.body, plainFacets.body, "facets are independent of page, limit and offset");
+
+  assert.ok(categoryFacets.body.jlptLevels.every((item) => item.count > 0));
+  assert.ok(categoryFacets.body.categories.every((item) => Number.isInteger(item.count) && item.count > 0));
+  assert.ok(categoryFacets.body.tags.every((item) => Number.isInteger(item.count) && item.count > 0));
+  assert.ok(categoryFacets.body.formalities.every((item) => Number.isInteger(item.count) && item.count > 0));
+  assert.ok(categoryFacets.body.core.every((item) => typeof item.value === "boolean" && Number.isInteger(item.count)));
+
+  // Seed records are drafts: public facets must be empty, not leak draft counts.
+  const publicFacets = await get("/api/public/grammar/facets");
+  assert.equal(publicFacets.status, 200);
+  assert.deepEqual(publicFacets.body.jlptLevels, []);
+  assert.deepEqual(publicFacets.body.categories, []);
+  assert.deepEqual(publicFacets.body.tags, []);
+  assert.deepEqual(publicFacets.body.formalities, []);
+  assert.deepEqual(publicFacets.body.core, []);
+});
+
+test("grammar facets validate filter values", { skip }, async () => {
+  const invalidFormality = await get("/api/public/grammar/facets?preview=1&formality=sparkly");
+  assert.equal(invalidFormality.status, 400);
+  assert.deepEqual(invalidFormality.body, { error: "invalid_formality" });
+
+  const invalidCategory = await get("/api/public/grammar/facets?preview=1&category=bad%20slug");
+  assert.equal(invalidCategory.status, 400);
+  assert.deepEqual(invalidCategory.body, { error: "invalid_category" });
 });
 
 test("grammar detail: forms carry their examples", { skip }, async () => {

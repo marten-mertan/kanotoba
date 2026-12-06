@@ -13,7 +13,7 @@ const catalogQuery = useCatalogQuery({
   pageSize: KANJI_PAGE_SIZE,
   filterKeys: ['q', 'grade'] as const,
 })
-const { target: resultsStart, enable: enableResultsScroll } = useCatalogScroll(catalogQuery.queryKey)
+const { target: resultsStart, scrollToResults } = useCatalogScroll()
 
 const pagination = computed(() => kanjiStore.pagination)
 let catalogInitialized = false
@@ -37,7 +37,13 @@ async function loadKanji(): Promise<void> {
 }
 
 function handlePageChange(page: number): void {
-  void catalogQuery.setPage(page)
+  const previousPage = catalogQuery.page.value
+
+  void catalogQuery.setPage(page).then(async () => {
+    if (catalogQuery.page.value !== previousPage) {
+      await scrollToResults()
+    }
+  })
 }
 
 watch(catalogQuery.queryKey, (nextQueryKey) => {
@@ -54,7 +60,6 @@ onMounted(async () => {
   await loadKanji()
 
   catalogInitialized = true
-  enableResultsScroll()
 })
 </script>
 

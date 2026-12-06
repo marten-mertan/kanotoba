@@ -1,3 +1,12 @@
+import type {
+  ContentTier,
+  EditorialReviewStatus,
+  Formality,
+  JlptLevel,
+  Pagination,
+  PublicationStatus,
+} from '~/types/general'
+
 export type GrammarTagLabel = {
   slug: string
   labelEn: string
@@ -108,4 +117,36 @@ export type GrammarCollectionResponse = {
   items: GrammarItemData[]
   pagination: Pagination
   previewMode?: boolean
+}
+
+export type GrammarFilterSpecsResponse = {
+  categories: GrammarCategory[]
+  tags: GrammarTagLabel[]
+  jlptLevels: JlptLevel[]
+  formalities: Formality[]
+  coreValues: boolean[]
+  previewMode?: boolean
+}
+
+export type GrammarFacetCount<TValue extends string | boolean> = {
+  value: TValue
+  count: number
+}
+
+export type GrammarFacetsResponse = {
+  jlptLevels: GrammarFacetCount<JlptLevel>[]
+  categories: GrammarFacetCount<string>[]
+  tags: GrammarFacetCount<string>[]
+  formalities: GrammarFacetCount<Formality>[]
+  core: GrammarFacetCount<boolean>[]
+  previewMode?: boolean
+}
+
+export type GrammarFilterKey = 'q' | 'level' | 'category' | 'tag' | 'formality' | 'core'
+
+export type GrammarFilterState = Partial<Record<GrammarFilterKey, string>>
+
+export type GrammarFilterChange = {
+  key: GrammarFilterKey
+  value: string | null
 }
