@@ -64,7 +64,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section :class="[$style.ContentPage, 'container']">
+  <UiContainer
+    as="section"
+    :class="$style.ContentPage"
+  >
     <header
       ref="resultsStart"
       :class="$style.header"
@@ -127,7 +130,7 @@ onMounted(async () => {
       aria-label="Kanji pages"
       @change="handlePageChange"
     />
-  </section>
+  </UiContainer>
 </template>
 
 <style lang="scss" module>

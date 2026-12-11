@@ -42,7 +42,10 @@ watch(grammarId, () => {
 </script>
 
 <template>
-  <main :class="[$style.ContentPage, 'container']">
+  <UiContainer
+    as="main"
+    :class="$style.ContentPage"
+  >
     <LayoutBack
       to="/grammar/"
     >
@@ -60,7 +63,7 @@ watch(grammarId, () => {
         :item="grammarItemStore.item"
       />
     </LayoutLoader>
-  </main>
+  </UiContainer>
 </template>
 
 <style lang="scss" module>

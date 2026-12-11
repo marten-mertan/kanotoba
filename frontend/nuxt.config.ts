@@ -48,6 +48,12 @@ export default defineNuxtConfig({
         },
       ],
       link: [
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Manrope:wght@400..800&family=Shippori+Mincho:wght@400;600;800&display=swap',
+        },
         /* Favicons */
         { rel: 'icon', type: 'image/x-icon', href: '/kanotoba/favicons/favicon.ico' },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/kanotoba/favicons/favicon-32x32.png' },

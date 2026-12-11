@@ -31,7 +31,10 @@ watch(slug, () => {
 </script>
 
 <template>
-  <section :class="[$style.ContentPage, 'container']">
+  <UiContainer
+    as="section"
+    :class="$style.ContentPage"
+  >
     <LayoutBack
       to="/kanji/"
     >
@@ -68,7 +71,7 @@ watch(slug, () => {
         :item="kanjiItemStore.item"
       />
     </LayoutLoader>
-  </section>
+  </UiContainer>
 </template>
 
 <style lang="scss" module>

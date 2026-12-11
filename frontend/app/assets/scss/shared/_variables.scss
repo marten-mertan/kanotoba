@@ -38,21 +38,24 @@ $color-ink-watermark: color.change($color-ink, $alpha: .16);
 $color-surface-shimmer: color.change($color-surface, $alpha: .82);
 
 /* Typography */
-$font-family: 'Montserrat', sans-serif;
+$font-family-sans: 'Manrope', 'Shippori Mincho', sans-serif;
+$font-family-display: 'Fraunces', 'Shippori Mincho', serif;
+$font-family-jp: 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+$font-family: $font-family-sans;
 $font-size: 1.6rem;
 $line-height: 2.1rem;
 
-/* Grid */
-$container-w: 136rem;
+/* Layout */
+$layout-gutter-x: 4rem;
+$layout-gutter-x-tablet: 2.4rem;
+$layout-gutter-x-mobile: 1.6rem;
 $header-h: 7.1rem;
 $header-h-m: 6rem;
 $footer-h: 3.2rem;
 $burger-line-h: .3rem;
 $burger-line-w: 2.4rem;
 
-/* Spacing */
-$padding: 2.4rem;
-$padding-m: 1.6rem;
 
 /* Transitions */
 $default-transition: .2s ease;
+$ease-editorial: cubic-bezier(.2, .8, .2, 1);

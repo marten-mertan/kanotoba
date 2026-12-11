@@ -151,7 +151,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <main :class="[$style.GrammarPage, 'container']">
+  <UiContainer
+    as="main"
+    :class="$style.GrammarPage"
+  >
     <header :class="$style.header">
       <h1 :class="$style.title">
         Japanese Grammar
@@ -245,7 +248,7 @@ onMounted(async () => {
         @change="handlePageChange"
       />
     </section>
-  </main>
+  </UiContainer>
 </template>
 
 <style lang="scss" module>

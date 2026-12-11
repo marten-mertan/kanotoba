@@ -6,7 +6,7 @@ const inputSliderValue = ref(50)
 
 <template>
   <div :class="[$style.UiPage, 'page']">
-    <div :class="[$style.container, 'container']">
+    <UiContainer :class="$style.content">
       <UiButton>
         Test Button
       </UiButton>
@@ -41,7 +41,7 @@ const inputSliderValue = ref(50)
       <UiTag size="small">
         Test Tag
       </UiTag>
-    </div>
+    </UiContainer>
   </div>
 </template>
 
@@ -50,7 +50,7 @@ const inputSliderValue = ref(50)
   //
 }
 
-.container {
+.content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;

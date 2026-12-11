@@ -4,7 +4,7 @@
 
 <template>
   <footer :class="$style.Footer">
-    <div :class="[$style.wrapper, 'container']">
+    <UiContainer :class="$style.wrapper">
       created by
       <NuxtLink
         :class="$style.link"
@@ -13,7 +13,7 @@
       >
         Mertan
       </NuxtLink>
-    </div>
+    </UiContainer>
   </footer>
 </template>
 
@@ -30,7 +30,6 @@
     align-items: center;
     justify-content: flex-end;
     height: $footer-h;
-    padding: 0 1.2rem;
     color: $color-text-secondary;
     font-size: 1.2rem;
     font-weight: 300;

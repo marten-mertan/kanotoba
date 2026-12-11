@@ -4,7 +4,7 @@
 
 <template>
   <header :class="$style.Header">
-    <div :class="[$style.wrapper, 'container']">
+    <UiContainer :class="$style.wrapper">
       <div :class="$style.title">
         <NuxtLink
           to="/"
@@ -14,7 +14,7 @@
         </NuxtLink>
       </div>
       <LayoutHeaderMenu />
-    </div>
+    </UiContainer>
   </header>
 </template>
 
@@ -34,13 +34,15 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
     height: $header-h;
     padding-top: 1.8rem;
     padding-bottom: 1.8rem;
 
     @include respond-to(mobile) {
       height: $header-h-m;
-      padding: 0 0 0 $padding-m;
+      padding-top: 0;
+      padding-bottom: 0;
     }
   }
 
