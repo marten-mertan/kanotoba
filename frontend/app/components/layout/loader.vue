@@ -131,15 +131,15 @@ function retry(): void {
   align-items: center;
   gap: 1.2rem;
   padding-top: 2rem;
-  color: $text-secondary;
+  color: $color-text-secondary;
 }
 
 .visuallyHidden {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: .1rem;
+  height: .1rem;
   padding: 0;
-  margin: -1px;
+  margin: -.1rem;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;

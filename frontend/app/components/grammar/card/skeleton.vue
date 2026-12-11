@@ -113,7 +113,7 @@
   gap: .6rem;
   margin-top: auto;
   padding-top: 1.2rem;
-  border-top: .1rem solid $border;
+  border-top: .1rem solid $color-border;
 }
 
 .tags {

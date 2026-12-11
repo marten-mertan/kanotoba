@@ -80,16 +80,16 @@ function handleCompositionEnd(event: CompositionEvent): void {
 .input {
   width: 100%;
   padding: 1.4rem 1.8rem;
-  background: $bg-secondary;
-  border: .1rem solid $border;
+  background: $color-surface;
+  border: .1rem solid $color-border;
   border-radius: 1.4rem;
-  color: $text-primary;
+  color: $color-text-primary;
   font-size: 1.6rem;
   outline: none;
   transition: all $default-transition;
 
   &:focus {
-    border-color: $accent;
+    border-color: $color-accent;
   }
 
   &:disabled {
@@ -98,7 +98,7 @@ function handleCompositionEnd(event: CompositionEvent): void {
   }
 
   &::placeholder {
-    color: $text-muted;
+    color: $color-text-muted;
   }
 }
 

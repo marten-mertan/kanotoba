@@ -35,8 +35,8 @@ const classList = computed(() => {
 
 <style lang="scss" module>
 .UiCard {
-  background-color: $bg-tertiary;
-  border: .1rem solid $border;
+  background-color: $color-surface-muted;
+  border: .1rem solid $color-border;
   border-radius: .8rem;
 }
 
@@ -46,8 +46,8 @@ const classList = computed(() => {
   transition: background-color $default-transition, transform $default-transition;
 
   &:hover {
-    background-color: $bg-secondary;
-    border-color: $border-hover;
+    background-color: $color-surface;
+    border-color: $color-border-hover;
     transform: translateY(-.2rem);
   }
 

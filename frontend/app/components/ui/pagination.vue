@@ -207,7 +207,7 @@ function selectPage(page: number): void {
 }
 
 .summary {
-  color: $text-secondary;
+  color: $color-text-secondary;
   font-size: 1.3rem;
   line-height: 1.5;
   white-space: nowrap;
@@ -238,7 +238,7 @@ function selectPage(page: number): void {
   border: .1rem solid transparent;
   border-radius: .6rem;
   background: transparent;
-  color: $text-primary;
+  color: $color-text-primary;
   font-size: 1.3rem;
   font-weight: 600;
   line-height: 1;
@@ -246,12 +246,12 @@ function selectPage(page: number): void {
   transition: background-color $default-transition, border-color $default-transition, color $default-transition;
 
   &:hover:not(:disabled) {
-    border-color: $border-hover;
-    background: $bg-tertiary;
+    border-color: $color-border-hover;
+    background: $color-surface-muted;
   }
 
   &:focus-visible {
-    outline: .2rem solid $accent;
+    outline: .2rem solid $color-accent;
     outline-offset: .2rem;
   }
 
@@ -279,9 +279,9 @@ function selectPage(page: number): void {
 }
 
 .active {
-  border-color: $border;
-  background: $bg-tertiary;
-  color: $text-primary;
+  border-color: $color-border;
+  background: $color-surface-muted;
+  color: $color-text-primary;
 }
 
 .ellipsis {
@@ -290,13 +290,13 @@ function selectPage(page: number): void {
   justify-content: center;
   width: 2.8rem;
   height: 3.6rem;
-  color: $text-muted;
+  color: $color-text-muted;
   font-size: 1.4rem;
 }
 
 .mobileStatus {
   display: none;
-  color: $text-secondary;
+  color: $color-text-secondary;
   font-size: 1.3rem;
   white-space: nowrap;
 

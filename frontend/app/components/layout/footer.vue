@@ -21,8 +21,8 @@
   .Footer {
     position: relative;
     z-index: 10;
-    background: $bg-secondary;
-    border-top: .1rem solid $border;
+    background: $color-surface;
+    border-top: .1rem solid $color-border;
   }
 
   .wrapper {
@@ -31,14 +31,14 @@
     justify-content: flex-end;
     height: $footer-h;
     padding: 0 1.2rem;
-    color: $text-secondary;
+    color: $color-text-secondary;
     font-size: 1.2rem;
     font-weight: 300;
     letter-spacing: .2rem;
   }
 
   .link {
-    color: $accent;
+    color: $color-accent;
     font-size: 1.2rem;
     font-weight: 600;
     letter-spacing: .2rem;

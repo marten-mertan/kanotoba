@@ -91,10 +91,10 @@ const value = computed({
 .select {
   width: 100%;
   padding: 1.4rem 4.2rem 1.4rem 1.8rem;
-  background: $bg-tertiary;
-  border: .1rem solid $border;
+  background: $color-surface-muted;
+  border: .1rem solid $color-border;
   border-radius: 1.2rem;
-  color: $text-primary;
+  color: $color-text-primary;
   font-size: 1.6rem;
   font-weight: 500;
   appearance: none;
@@ -102,12 +102,12 @@ const value = computed({
   transition: all $default-transition;
 
   &:hover {
-    border-color: $accent;
-    background: $bg-secondary;
+    border-color: $color-accent;
+    background: $color-surface;
   }
 
   &:focus {
-    border-color: $accent;
+    border-color: $color-accent;
     outline: none;
   }
 
@@ -141,13 +141,13 @@ const value = computed({
   top: 50%;
   transform: translateY(-48%);
   font-size: 1.1rem;
-  color: $text-muted;
+  color: $color-text-muted;
   pointer-events: none;
   transition: color $default-transition;
 
   .select:hover + &,
   .select:focus + & {
-    color: $accent;
+    color: $color-accent;
   }
 }
 
@@ -157,6 +157,6 @@ const value = computed({
 }
 
 .select option:disabled {
-  color: $text-muted;
+  color: $color-text-muted;
 }
 </style>

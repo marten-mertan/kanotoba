@@ -48,7 +48,7 @@ const emit = defineEmits<{
 }
 
 .label {
-  color: $text-secondary;
+  color: $color-text-secondary;
   font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.3;

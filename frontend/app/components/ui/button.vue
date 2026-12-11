@@ -38,7 +38,7 @@ const classList = computed(() => $style[`_${props.type}`])
   line-height: 1.5;
   padding: 1rem 1.6rem;
   cursor: pointer;
-  border: .1rem solid $border;
+  border: .1rem solid $color-border;
   border-radius: .6rem;
   transition: color $default-transition, background-color $default-transition, border-color $default-transition;
 
@@ -48,34 +48,34 @@ const classList = computed(() => $style[`_${props.type}`])
   }
 
   &._primary {
-      background: $bg-tertiary;
-      color: $text-primary;
+      background: $color-surface-muted;
+      color: $color-text-primary;
   }
   &._primary:hover {
-      border-color: $text-primary;
-      background: $bg-tertiary;
+      border-color: $color-text-primary;
+      background: $color-surface-muted;
   }
 
   &._secondary {
       background: transparent;
-      border: 1px solid $border;
-      color: $text-primary;
+      border: .1rem solid $color-border;
+      color: $color-text-primary;
   }
   &._secondary:hover {
-      border-color: $text-primary;
-      background: $bg-tertiary;
+      border-color: $color-text-primary;
+      background: $color-surface-muted;
   }
 
   &._danger {
-      background: $danger;
-      color: white;
+      background: $color-danger;
+      color: $color-paper;
 
     &:focus-visible {
-      outline-color: $danger;
+      outline-color: $color-danger;
     }
   }
   &._danger:hover {
-      background: $danger-hover;
+      background: $color-danger-hover;
   }
 }
 </style>

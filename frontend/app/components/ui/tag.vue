@@ -22,7 +22,7 @@ const classList = computed(() => {
 
 <style lang="scss" module>
 .UiTag {
-  border: .1rem solid $border;
+  border: .1rem solid $color-border;
   border-radius: .6rem;
 
   &._medium {

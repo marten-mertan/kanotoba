@@ -24,8 +24,8 @@ body {
     font-family: $font-family;
     font-size: $font-size;
     line-height: $line-height;
-    color: $body-color;
-    background-color: $body-bg;
+    color: $color-text-primary;
+    background-color: $color-background;
 }
 
 .page {
@@ -55,7 +55,7 @@ body {
         padding-right: 0;
         padding-bottom: 2.4rem;
         margin-bottom: 2.4rem;
-        border-bottom: .1rem solid $border;
+        border-bottom: .1rem solid $color-border;
     }
 }
 

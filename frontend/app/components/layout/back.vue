@@ -20,12 +20,12 @@ const props = withDefaults(defineProps<{
 .LayoutBack {
   display: inline-block;
   margin-bottom: 2.4rem;
-  color: $text-secondary;
+  color: $color-text-secondary;
   font-size: 1.4rem;
   text-decoration: none;
 
   &:hover {
-    color: $text-primary;
+    color: $color-text-primary;
     text-decoration: underline;
   }
 }

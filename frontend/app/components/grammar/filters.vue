@@ -330,8 +330,8 @@ onBeforeUnmount(clearSearchTimer)
   gap: 1rem;
   margin-bottom: 2rem;
   padding: 1.4rem;
-  background: $bg-tertiary;
-  border: .1rem solid $border;
+  background: $color-surface-muted;
+  border: .1rem solid $color-border;
   border-radius: .8rem;
 
   @include respond-to(mobile) {
@@ -363,7 +363,7 @@ onBeforeUnmount(clearSearchTimer)
 }
 
 .status {
-  color: $text-secondary;
+  color: $color-text-secondary;
   font-size: 1.1rem;
   line-height: 1.3;
 }
@@ -372,17 +372,17 @@ onBeforeUnmount(clearSearchTimer)
   flex: 0 0 auto;
   padding: .3rem 0;
   background: transparent;
-  color: $text-secondary;
+  color: $color-text-secondary;
   font-size: 1.2rem;
   font-weight: 600;
   cursor: pointer;
 
   &:hover {
-    color: $text-primary;
+    color: $color-text-primary;
   }
 
   &:focus-visible {
-    outline: .2rem solid $accent;
+    outline: .2rem solid $color-accent;
     outline-offset: .2rem;
   }
 }
@@ -416,7 +416,7 @@ onBeforeUnmount(clearSearchTimer)
 }
 
 .label {
-  color: $text-secondary;
+  color: $color-text-secondary;
   font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.3;
@@ -427,7 +427,7 @@ onBeforeUnmount(clearSearchTimer)
   flex-wrap: wrap;
   align-items: center;
   gap: .8rem;
-  color: $danger;
+  color: $color-danger;
   font-size: 1.2rem;
 }
 </style>

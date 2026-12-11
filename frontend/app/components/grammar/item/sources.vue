@@ -154,7 +154,7 @@ function relationshipLabel(value: string | null): string {
 
 <style lang="scss" module>
 .GrammarItemSources {
-  border-top: .1rem solid $border;
+  border-top: .1rem solid $color-border;
   padding-top: 1.6rem;
 }
 
@@ -180,9 +180,9 @@ function relationshipLabel(value: string | null): string {
   min-width: 2.4rem;
   min-height: 2.4rem;
   padding: .2rem .7rem;
-  border: .1rem solid $border;
+  border: .1rem solid $color-border;
   border-radius: .6rem;
-  color: $text-secondary;
+  color: $color-text-secondary;
   font-size: 1.2rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -226,7 +226,7 @@ function relationshipLabel(value: string | null): string {
 
 .relationship,
 .metadataLabel {
-  color: $text-muted;
+  color: $color-text-muted;
   font-size: 1.2rem;
   font-weight: 600;
 }
@@ -239,7 +239,7 @@ function relationshipLabel(value: string | null): string {
 }
 
 .metadata {
-  color: $text-secondary;
+  color: $color-text-secondary;
 }
 
 .modifications {

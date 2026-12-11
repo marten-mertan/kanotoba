@@ -166,7 +166,7 @@ const formStructures = computed(() =>
 }
 
 .exampleNumber {
-  color: $text-muted;
+  color: $color-text-muted;
   font-size: 1.2rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -193,7 +193,7 @@ const formStructures = computed(() =>
   overflow-wrap: anywhere;
 
   rt {
-    color: $text-muted;
+    color: $color-text-muted;
     font-size: .5em;
     font-weight: 400;
   }
@@ -210,8 +210,8 @@ const formStructures = computed(() =>
 
 .context {
   padding-top: 1rem;
-  border-top: .1rem solid $border;
-  color: $text-secondary;
+  border-top: .1rem solid $color-border;
+  color: $color-text-secondary;
   font-size: 1.3rem;
   line-height: 1.6;
 }

@@ -73,7 +73,7 @@ withDefaults(defineProps<{
   width: 12rem;
   min-height: 12rem;
   margin: 0;
-  border-right: .1rem solid $border;
+  border-right: .1rem solid $color-border;
   font-size: 8rem;
   font-weight: 700;
   line-height: 1;
@@ -138,7 +138,7 @@ withDefaults(defineProps<{
   min-width: 8rem;
   min-height: 8rem;
   padding: 1rem;
-  border: .1rem solid $border;
+  border: .1rem solid $color-border;
   border-radius: .8rem;
 
   @include respond-to(mobile) {

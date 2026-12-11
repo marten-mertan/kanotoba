@@ -66,7 +66,7 @@ defineProps<{
 }
 
 .senseNumber {
-  color: $text-muted;
+  color: $color-text-muted;
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: .03em;
@@ -80,7 +80,7 @@ defineProps<{
 }
 
 .nuance {
-  color: $text-secondary;
+  color: $color-text-secondary;
   font-size: 1.4rem;
   line-height: 1.6;
 }

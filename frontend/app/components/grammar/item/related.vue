@@ -110,7 +110,7 @@ function relationLabel(value: string): string {
 }
 
 .note {
-  color: $text-secondary;
+  color: $color-text-secondary;
   font-size: 1.3rem;
   line-height: 1.6;
 }

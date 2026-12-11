@@ -3,7 +3,10 @@
 </script>
 
 <template>
-  <header :class="$style.HeaderMenu">
+  <nav
+    :class="$style.HeaderMenu"
+    aria-label="Primary navigation"
+  >
     <NuxtLink
       to="/grammar/"
       :class="$style.link"
@@ -22,7 +25,7 @@
     >
       UI
     </NuxtLink>
-  </header>
+  </nav>
 </template>
 
 <style lang="scss" module>
@@ -44,7 +47,7 @@
     transition: border-bottom $default-transition;
 
     &:hover {
-      border-bottom: .1rem solid $text-primary;
+      border-bottom: .1rem solid $color-text-primary;
     }
   }
 </style>

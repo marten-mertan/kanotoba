@@ -40,11 +40,11 @@ export default defineNuxtConfig({
         },
         {
           name: 'msapplication-TileColor',
-          content: '#e7609e',
+          content: '#e5391b',
         },
         {
           name: 'theme-color',
-          content: '#ffffff',
+          content: '#eee6d4',
         },
       ],
       link: [
@@ -54,7 +54,7 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/kanotoba/favicons/favicon-16x16.png' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/kanotoba/favicons/apple-touch-icon.png' },
         { rel: 'manifest', href: '/kanotoba/favicons/site.webmanifest' },
-        { rel: 'mask-icon', href: '/kanotoba/favicons/safari-pinned-tab.svg', color: '#e7609e' },
+        { rel: 'mask-icon', href: '/kanotoba/favicons/safari-pinned-tab.svg', color: '#e5391b' },
       ],
     },
   },

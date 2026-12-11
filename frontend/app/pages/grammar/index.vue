@@ -266,7 +266,7 @@ onMounted(async () => {
 
 .header {
   padding-bottom: 4rem;
-  border-bottom: .1rem solid $border;
+  border-bottom: .1rem solid $color-border;
 
   @include respond-to(mobile) {
     padding-bottom: 2.4rem;

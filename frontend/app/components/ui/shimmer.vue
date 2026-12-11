@@ -46,7 +46,7 @@ const shimmerStyle = computed(() => {
     background: linear-gradient(
       105deg,
       transparent 30%,
-      rgba($bg-secondary, .82) 48%,
+      $color-surface-shimmer 48%,
       transparent 66%
     );
     transform: translateX(-100%);
@@ -59,14 +59,14 @@ const shimmerStyle = computed(() => {
   position: relative;
   display: block;
   flex: 0 0 auto;
-  background-color: $border;
+  background-color: $color-border;
 }
 
 .overlay {
   position: absolute;
   z-index: 2;
   inset: 0;
-  background-color: rgba($bg-primary, .48);
+  background-color: $color-paper-overlay;
   pointer-events: none;
 }
 
@@ -75,7 +75,7 @@ const shimmerStyle = computed(() => {
 }
 
 .pill {
-  border-radius: 999px;
+  border-radius: 99.9rem;
 }
 
 .circle {

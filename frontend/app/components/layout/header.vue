@@ -23,11 +23,11 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    padding: 0 1.2rem;
-    background: $bg-secondary;
-    border-bottom: .1rem solid $border;
     z-index: 100;
+    width: 100%;
+    background: $color-paper-glass;
+    border-bottom: .2rem solid $color-ink;
+    backdrop-filter: blur(1.2rem);
   }
 
   .wrapper {

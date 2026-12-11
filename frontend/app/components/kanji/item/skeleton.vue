@@ -179,7 +179,7 @@
   justify-content: space-between;
   gap: 1.6rem;
   padding: 1.2rem 0;
-  border-top: .1rem solid $border;
+  border-top: .1rem solid $color-border;
 
   @include respond-to(mobile) {
     align-items: flex-start;

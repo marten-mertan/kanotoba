@@ -1,27 +1,46 @@
-/* Colors */
-$bg-primary: #f5f6f8;
-$bg-secondary: #ffffff;
-$bg-tertiary: #eef1f4;
+@use "sass:color";
 
-$text-primary: #1f2430;
-$text-secondary: #4b5563;
-$text-muted: #8b93a1;
+/* Basic colors */
+$color-paper: #eee6d4;
+$color-ink: #12131c;
+$color-indigo: #1c2556;
+$color-shu: #e5391b;
+$color-shu-ink: #b8240f;
 
-$accent: #22a06b;
-$accent-hover: #1b8a5c;
+/* Surfaces */
+$color-background: $color-paper;
+$color-surface: color.adjust($color-paper, $lightness: 4%);
+$color-surface-muted: color.adjust($color-paper, $lightness: -4%);
 
-$danger: #dc2626;
-$danger-hover: #b91c1c;
+/* Text */
+$color-text-primary: $color-ink;
+$color-text-secondary: color.change($color-ink, $alpha: .76);
+$color-text-muted: color.change($color-ink, $alpha: .62);
 
-$border: #d7dce3;
-$border-hover: #cbd5e1;
+/* Interactive states */
+$color-accent: $color-shu-ink;
+$color-accent-hover: color.adjust($color-shu-ink, $lightness: -8%);
+$color-danger: $color-shu-ink;
+$color-danger-hover: color.adjust($color-shu-ink, $lightness: -8%);
 
-/* Defaults */
+/* Borders */
+$color-border: color.change($color-ink, $alpha: .16);
+$color-border-hover: color.change($color-ink, $alpha: .3);
+
+/* Translucent brand treatments */
+$color-paper-glass: color.change($color-paper, $alpha: .82);
+$color-paper-overlay: color.change($color-paper, $alpha: .48);
+$color-paper-map-line: color.change($color-paper, $alpha: .3);
+$color-paper-watermark: color.change($color-paper, $alpha: .09);
+$color-paper-glow: color.change($color-paper, $alpha: .06);
+$color-ink-grid-line: color.change($color-ink, $alpha: .11);
+$color-ink-watermark: color.change($color-ink, $alpha: .16);
+$color-surface-shimmer: color.change($color-surface, $alpha: .82);
+
+/* Typography */
 $font-family: 'Montserrat', sans-serif;
 $font-size: 1.6rem;
 $line-height: 2.1rem;
-$body-color: $text-primary;
-$body-bg: $bg-primary;
 
 /* Grid */
 $container-w: 136rem;

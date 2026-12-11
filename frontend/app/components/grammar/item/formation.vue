@@ -88,13 +88,13 @@ const FORMALITY_LABELS: Record<Formality, string> = {
   min-width: 0;
   gap: .7rem;
   padding: 1.6rem;
-  border: .1rem solid $border;
+  border: .1rem solid $color-border;
   border-radius: .8rem;
-  background-color: $bg-tertiary;
+  background-color: $color-surface-muted;
 }
 
 .formLabel {
-  color: $text-muted;
+  color: $color-text-muted;
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: .03em;
@@ -110,7 +110,7 @@ const FORMALITY_LABELS: Record<Formality, string> = {
 
 .attaches,
 .note {
-  color: $text-muted;
+  color: $color-text-muted;
   font-size: 1.3rem;
   line-height: 1.6;
 }

@@ -158,9 +158,9 @@ function formatStatus(value: string): string {
   flex-wrap: wrap;
   gap: 1rem 2rem;
   padding: 1.2rem 1.6rem;
-  border: .1rem solid $border;
+  border: .1rem solid $color-border;
   border-radius: .8rem;
-  background-color: $bg-tertiary;
+  background-color: $color-surface-muted;
 }
 
 .previewCopy {
@@ -176,7 +176,7 @@ function formatStatus(value: string): string {
 
 .previewDescription,
 .previewStatuses {
-  color: $text-secondary;
+  color: $color-text-secondary;
   font-size: 1.2rem;
   line-height: 1.5;
 }
@@ -234,12 +234,12 @@ function formatStatus(value: string): string {
   flex-wrap: wrap;
   align-items: center;
   gap: .6rem;
-  color: $text-secondary;
+  color: $color-text-secondary;
   font-size: 1.4rem;
 }
 
 .readingSeparator {
-  color: $text-muted;
+  color: $color-text-muted;
 }
 
 .primaryTags {
@@ -251,20 +251,20 @@ function formatStatus(value: string): string {
 
 .jlptBasis {
   margin-top: -.8rem;
-  color: $text-muted;
+  color: $color-text-muted;
   font-size: 1.2rem;
   line-height: 1.5;
 }
 
 .meaningBlock {
   padding-top: 1.6rem;
-  border-top: .1rem solid $border;
+  border-top: .1rem solid $color-border;
 }
 
 .eyebrow,
 .detailLabel {
   display: block;
-  color: $text-muted;
+  color: $color-text-muted;
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: .04em;
@@ -313,6 +313,6 @@ function formatStatus(value: string): string {
   flex-wrap: wrap;
   gap: .6rem;
   padding-top: 1.2rem;
-  border-top: .1rem solid $border;
+  border-top: .1rem solid $color-border;
 }
 </style>
