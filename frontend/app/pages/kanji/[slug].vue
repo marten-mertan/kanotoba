@@ -58,8 +58,7 @@ watch(slug, () => {
       <template #error="{ retry }">
         <p>An error occurred while loading kanji.</p>
         <UiButton
-          tag="button"
-          type="secondary"
+          variant="secondary"
           @click="retry"
         >
           Try again

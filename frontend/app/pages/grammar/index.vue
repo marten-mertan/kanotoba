@@ -220,8 +220,7 @@ onMounted(async () => {
             {{ hasContent ? 'Could not update grammar. Showing the previous results.' : 'Could not load grammar.' }}
           </p>
           <UiButton
-            tag="button"
-            type="secondary"
+            variant="secondary"
             @click="retry"
           >
             Try again

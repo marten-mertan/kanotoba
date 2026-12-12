@@ -106,8 +106,7 @@ onMounted(async () => {
           {{ hasContent ? 'Could not update kanji. Showing the previous results.' : 'Could not load kanji.' }}
         </p>
         <UiButton
-          tag="button"
-          type="secondary"
+          variant="secondary"
           @click="retry"
         >
           Try again

@@ -296,8 +296,7 @@ onBeforeUnmount(clearSearchTimer)
         {{ specsError || 'Filter specifications could not be loaded.' }}
       </span>
       <UiButton
-        tag="button"
-        type="secondary"
+        variant="secondary"
         @click="emit('retry-specs')"
       >
         Retry specifications
@@ -313,8 +312,7 @@ onBeforeUnmount(clearSearchTimer)
         {{ facetsError || 'Filter counts could not be updated.' }}
       </span>
       <UiButton
-        tag="button"
-        type="secondary"
+        variant="secondary"
         @click="emit('retry-facets')"
       >
         Retry counts

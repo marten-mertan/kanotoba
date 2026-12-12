@@ -1,30 +1,75 @@
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
 
+defineOptions({ inheritAttrs: false })
+
 const $style = useCssModule()
 
 const props = withDefaults(defineProps<{
   tag?: string | Component
-  type?: 'primary' | 'secondary' | 'danger'
+  type?: 'button' | 'submit' | 'reset'
+  variant?: 'primary' | 'secondary' | 'danger' | 'outline'
+  size?: 'small' | 'medium' | 'large'
   to?: RouteLocationRaw
+  disabled?: boolean
+  raised?: boolean
 }>(), {
   tag: 'button',
-  type: 'primary',
+  type: 'button',
+  variant: 'primary',
+  size: 'medium',
 })
 
 const nuxtLinkComponent = resolveComponent('NuxtLink')
 
-const component = computed(() => {
-  return props.to ? nuxtLinkComponent : props.tag
+const component = computed(() => (
+  props.to ? nuxtLinkComponent : props.tag
+))
+
+const isNativeButton = computed(() => (
+  !props.to && props.tag === 'button'
+))
+
+const componentProps = computed(() => {
+  if (props.to) {
+    return { to: props.to }
+  }
+
+  if (isNativeButton.value) {
+    return {
+      type: props.type,
+      disabled: props.disabled,
+    }
+  }
+
+  return {}
 })
 
-const classList = computed(() => $style[`_${props.type}`])
+const accessibilityAttrs = computed(() => {
+  if (!props.disabled || isNativeButton.value) {
+    return {}
+  }
+
+  return {
+    'aria-disabled': 'true',
+    'tabindex': -1,
+  }
+})
+
+const classList = computed(() => [
+  $style[`_${props.variant}`],
+  $style[`_${props.size}`],
+  {
+    [$style._raised]: props.raised,
+    [$style._disabled]: props.disabled,
+  },
+])
 </script>
 
 <template>
   <component
     :is="component"
-    v-bind="props.to ? { to: props.to } : {}"
+    v-bind="{ ...$attrs, ...componentProps, ...accessibilityAttrs }"
     :class="[$style.UiButton, classList]"
   >
     <slot />
@@ -33,49 +78,138 @@ const classList = computed(() => $style[`_${props.type}`])
 
 <style lang="scss" module>
 .UiButton {
-  font-size: 1.4rem;
-  font-weight: 600;
-  line-height: 1.5;
-  padding: 1rem 1.6rem;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: $border-width-strong solid currentcolor;
+  border-radius: $border-radius-none;
+  font-family: $font-family-sans;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .1rem;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
-  border: .1rem solid $color-border;
-  border-radius: .6rem;
-  transition: color $default-transition, background-color $default-transition, border-color $default-transition;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: translateZ(0);
+  transition:
+    color $default-transition,
+    background-color $default-transition,
+    border-color $default-transition,
+    box-shadow .25s $ease-editorial,
+    transform .25s $ease-editorial;
 
   &:focus-visible {
-    outline: .2rem solid currentColor;
-    outline-offset: .3rem;
+    outline: .3rem solid $color-shu;
+    outline-offset: .4rem;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'],
+  &._disabled {
+    cursor: not-allowed;
+    opacity: .5;
+    pointer-events: none;
   }
 
   &._primary {
-      background: $color-surface-muted;
-      color: $color-text-primary;
-  }
-  &._primary:hover {
-      border-color: $color-text-primary;
-      background: $color-surface-muted;
+    border-color: $color-ink;
+    background: $color-ink;
+    color: $color-paper;
+
+    &:hover {
+      border-color: $color-shu-ink;
+      background: $color-shu-ink;
+    }
   }
 
   &._secondary {
-      background: transparent;
-      border: .1rem solid $color-border;
-      color: $color-text-primary;
-  }
-  &._secondary:hover {
-      border-color: $color-text-primary;
+    border-color: $color-ink;
+    background: transparent;
+    color: $color-ink;
+
+    &:hover {
       background: $color-surface-muted;
+    }
   }
 
   &._danger {
-      background: $color-danger;
-      color: $color-paper;
+    border-color: $color-danger;
+    background: $color-danger;
+    color: $color-paper;
 
-    &:focus-visible {
-      outline-color: $color-danger;
+    &:hover {
+      border-color: $color-danger-hover;
+      background: $color-danger-hover;
     }
   }
-  &._danger:hover {
-      background: $color-danger-hover;
+
+  &._outline {
+    border-color: currentcolor;
+    background: transparent;
+    color: inherit;
+
+    &:hover {
+      border-color: $color-ink;
+      background: $color-ink;
+      color: $color-paper;
+    }
+  }
+
+  &._small {
+    padding: 1rem 1.6rem;
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  &._medium {
+    padding: 1.2rem 2rem;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  &._large {
+    padding: 1.6rem 2.4rem;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  &._raised {
+    &:hover {
+      transform: translate(.3rem, .3rem);
+    }
+  }
+
+  &._raised._primary {
+    box-shadow: .5rem .5rem 0 $color-shu;
+
+    &:hover {
+      box-shadow: .2rem .2rem 0 $color-shu;
+      background: $color-ink;
+      border-color: $color-ink;
+      color: $color-paper;
+    }
+  }
+
+  &._raised._secondary {
+    box-shadow: .5rem .5rem 0 $color-ink;
+
+    &:hover {
+      box-shadow: .2rem .2rem 0 $color-ink;
+      background: transparent;
+      color: $color-ink;
+    }
+  }
+
+  &._disabled {
+    box-shadow: none;
+    transform: none;
   }
 }
 </style>

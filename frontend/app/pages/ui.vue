@@ -7,16 +7,43 @@ const inputSliderValue = ref(50)
 <template>
   <div :class="[$style.UiPage, 'page']">
     <UiContainer :class="$style.content">
+      <UiButton
+        size="small"
+      >
+        Test Button
+      </UiButton>
       <UiButton>
         Test Button
       </UiButton>
       <UiButton
-        type="secondary"
+        size="large"
       >
         Test Button
       </UiButton>
       <UiButton
-        type="danger"
+        variant="secondary"
+      >
+        Test Button
+      </UiButton>
+      <UiButton
+        variant="danger"
+      >
+        Test Button
+      </UiButton>
+      <UiButton
+        variant="outline"
+      >
+        Test Button
+      </UiButton>
+      <UiButton
+        variant="primary"
+        raised
+      >
+        Test Button
+      </UiButton>
+      <UiButton
+        variant="secondary"
+        raised
       >
         Test Button
       </UiButton>

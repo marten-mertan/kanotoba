@@ -23,7 +23,11 @@ $color-accent-hover: color.adjust($color-shu-ink, $lightness: -8%);
 $color-danger: $color-shu-ink;
 $color-danger-hover: color.adjust($color-shu-ink, $lightness: -8%);
 
-/* Borders */
+/* Borders and geometry */
+$border-width-strong: .2rem;
+$border-width-subtle: .1rem;
+$border-radius-none: 0;
+
 $color-border: color.change($color-ink, $alpha: .16);
 $color-border-hover: color.change($color-ink, $alpha: .3);
 
