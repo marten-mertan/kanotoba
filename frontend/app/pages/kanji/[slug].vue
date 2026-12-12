@@ -32,7 +32,7 @@ watch(slug, () => {
 
 <template>
   <UiContainer
-    as="section"
+    tag="section"
     :class="$style.ContentPage"
   >
     <LayoutBack

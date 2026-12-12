@@ -43,7 +43,7 @@ watch(grammarId, () => {
 
 <template>
   <UiContainer
-    as="main"
+    tag="main"
     :class="$style.ContentPage"
   >
     <LayoutBack

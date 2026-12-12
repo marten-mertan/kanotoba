@@ -4,15 +4,15 @@ type ContainerElement = 'div' | 'main' | 'section' | 'article' | 'header' | 'foo
 defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<{
-  as?: ContainerElement
+  tag?: ContainerElement
 }>(), {
-  as: 'div',
+  tag: 'div',
 })
 </script>
 
 <template>
   <component
-    :is="props.as"
+    :is="props.tag"
     v-bind="$attrs"
     :class="$style.UiContainer"
   >

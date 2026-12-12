@@ -152,7 +152,7 @@ onMounted(async () => {
 
 <template>
   <UiContainer
-    as="main"
+    tag="main"
     :class="$style.GrammarPage"
   >
     <header :class="$style.header">

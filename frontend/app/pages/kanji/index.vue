@@ -65,7 +65,7 @@ onMounted(async () => {
 
 <template>
   <UiContainer
-    as="section"
+    tag="section"
     :class="$style.ContentPage"
   >
     <header
